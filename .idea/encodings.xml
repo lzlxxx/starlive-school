@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding" native2AsciiForPropertiesFiles="true" defaultCharsetForPropertiesFiles="UTF-8">
+    <file url="file://$PROJECT_DIR$/starlive-chat/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-chat/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-framework/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-framework/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-live/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-live/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-mq/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-mq/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-msg-interface/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-msg-interface/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-msg-provider/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-msg-provider/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-user/src/main/java/com/easyarch/starlive/project/starliveuser/StarliveUserApplication.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-user/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

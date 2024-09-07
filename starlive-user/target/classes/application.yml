@@ -1,0 +1,12 @@
+server:
+  port: 8089
+spring:
+    application:
+      name: "starlive-user-service"
+    cloud:
+      nacos:
+        username: nacos
+        password: nacos
+        discovery:
+#          nacos.server\u914D\u7F6E\u5728dockerfile\u4E2D
+          server-addr: nacos.server:8848

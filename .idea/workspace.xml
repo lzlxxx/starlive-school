@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="feature:更新docker文件">
+      <change afterPath="$PROJECT_DIR$/starlive-chat/docker/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/easyarch/starlive/project/starlivechat/controller/CharController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-chat/src/test/java/com/easyarch/starlive/project/starlivechat/NacosTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-framework/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-gateway/docker/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-gateway/docker/docker-compose.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-gateway/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-interface/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-interface/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-interface/src/main/java/com/easyarch/starlive/project/starlivemsginterface/StarliveMsgInterfaceApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-interface/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-interface/src/test/java/com/easyarch/starlive/project/starlivemsginterface/StarliveMsgInterfaceApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-provider/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-provider/src/main/java/com/easyarch/starlive/project/starlivemessagequeue/StarliveMessagequeueApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-provider/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg-provider/src/test/java/com/easyarch/starlive/project/starlivemessagequeue/StarliveMessagequeueApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/test/java/com/easyarch/starlive/project/starlivechat/StarliveChatApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/test/java/com/easyarch/starlive/project/starlivechat/StarliveChatApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-framework/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/resources/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-gateway/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/docker/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-live/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-live/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/resources/application.yml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$/starlive-mq">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand />
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="spring-beans.schema" />
+        <option value="XML Properties File" />
+        <option value="Dockerfile" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/starlive-user/src/main/resources/application.properties" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="localRepository" value="$USER_HOME$/tools/maven/repository" />
+        <option name="mavenHome" value="Use Maven wrapper" />
+        <option name="userSettingsFile" value="$USER_HOME$/tools/maven/apache-maven-3.9.6/conf/settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2jY4xGmAToFxCAmSo5iMjHfU1lL" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Docker.resources.mysql: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AppTest.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.StarliveUserApplicationTests.contextLoads.executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;Spring Boot.StarliveChatApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveGatewayApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveMqApplication.executor&quot;: &quot;Debug&quot;,
+    &quot;Spring Boot.StarliveUserApplication.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;1.8&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/illumwang/MyProject/StarLive/starlive-framework/src/main/resources&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;Docker&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/starlive-framework/src/main/resources" />
+      <recent name="$PROJECT_DIR$/starlive-gateway/src/main" />
+      <recent name="$PROJECT_DIR$/starlive-live/src/main" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/starlive-live/src/main/resources" />
+      <recent name="$PROJECT_DIR$/starlive-gateway/src/main/resources" />
+    </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
+  </component>
+  <component name="RunManager" selected="Spring Boot.StarliveGatewayApplication">
+    <configuration name="StarliveChatApplicationTests.testGetAppName" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="starlive-chat" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.easyarch.starlive.project.starlivechat.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.easyarch.starlive.project.starlivechat" />
+      <option name="MAIN_CLASS_NAME" value="com.easyarch.starlive.project.starlivechat.StarliveChatApplicationTests" />
+      <option name="METHOD_NAME" value="testGetAppName" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveUserApplicationTests.contextLoads" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="starlive-user" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.easyarch.starlive.project.starliveuser.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.easyarch.starlive.project.starliveuser" />
+      <option name="MAIN_CLASS_NAME" value="com.easyarch.starlive.project.starliveuser.StarliveUserApplicationTests" />
+      <option name="METHOD_NAME" value="contextLoads" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveChatApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-chat" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivechat.StarliveChatApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveFrameworkApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-framework" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starliveframework.StarliveFrameworkApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-gateway" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivegateway.StarliveGatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveLiveApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-live" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivelive.StarliveLiveApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveMessagequeueApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-msg-provider" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivemessagequeue.StarliveMessagequeueApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveUserApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-user" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starliveuser.StarliveUserApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="resources: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="resources/docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="resources.mysql: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="mysql" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="resources/docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.StarliveChatApplicationTests.testGetAppName" />
+        <item itemvalue="Docker.resources.mysql: Compose Deployment" />
+        <item itemvalue="Docker.resources: Compose Deployment" />
+        <item itemvalue="JUnit.StarliveUserApplicationTests.contextLoads" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-1.8.0_402-corretto-1.8.0_402-4caba194b151-a39a91d7" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="" />
+      <created>1721550923105</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1721550923105</updated>
+      <workItem from="1721550924879" duration="1269000" />
+      <workItem from="1721655568861" duration="1127000" />
+      <workItem from="1722153136323" duration="632000" />
+      <workItem from="1723645290650" duration="2477000" />
+      <workItem from="1723870212933" duration="1417000" />
+      <workItem from="1724047957698" duration="757000" />
+      <workItem from="1724120283358" duration="51000" />
+      <workItem from="1724565040287" duration="85000" />
+      <workItem from="1724565130689" duration="1630000" />
+      <workItem from="1724644182461" duration="2560000" />
+      <workItem from="1724737654324" duration="18000" />
+      <workItem from="1724833776129" duration="363000" />
+      <workItem from="1724897914387" duration="2636000" />
+      <workItem from="1724904883941" duration="5585000" />
+      <workItem from="1724940324899" duration="2442000" />
+      <workItem from="1725031148334" duration="993000" />
+      <workItem from="1725102953540" duration="34000" />
+      <workItem from="1725103283167" duration="2309000" />
+      <workItem from="1725172728495" duration="3911000" />
+      <workItem from="1725202342188" duration="605000" />
+      <workItem from="1725208355060" duration="664000" />
+      <workItem from="1725240052732" duration="1200000" />
+      <workItem from="1725291289192" duration="599000" />
+      <workItem from="1725297241682" duration="1429000" />
+      <workItem from="1725327154683" duration="2338000" />
+      <workItem from="1725349743792" duration="1650000" />
+      <workItem from="1725355517018" duration="600000" />
+      <workItem from="1725473017867" duration="2464000" />
+      <workItem from="1725516877958" duration="602000" />
+      <workItem from="1725605982260" duration="1546000" />
+      <workItem from="1725635149898" duration="1518000" />
+      <workItem from="1725692172471" duration="3149000" />
+      <workItem from="1725697944956" duration="613000" />
+    </task>
+    <task id="LOCAL-00001" summary="feature:初始化项目架构">
+      <option name="closed" value="true" />
+      <created>1723645824568</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1723645824568</updated>
+    </task>
+    <task id="LOCAL-00002" summary="feature:更新nacos配置">
+      <option name="closed" value="true" />
+      <created>1724940361036</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1724940361036</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <MESSAGE value="feature:初始化项目架构" />
+    <MESSAGE value="feature:更新nacos配置" />
+    <MESSAGE value="feature:更新docker文件" />
+    <option name="LAST_COMMIT_MESSAGE" value="feature:更新docker文件" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/search/src/test/java/com/dealvault/couponcloud/elysium/project/AppTest.java</url>
+          <line>41</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/admin/src/test/java/com/dealvault/couponcloud/elysium/project/AppTest.java</url>
+          <line>36</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/admin/src/test/java/com/dealvault/couponcloud/elysium/project/AppTest.java</url>
+          <line>41</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="starlive-msg-interface" />
+        <module name="starlive-user" />
+        <module name="starlive-framework" />
+        <module name="starlive-chat" />
+        <module name="starlive-gateway" />
+        <module name="starlive-live" />
+        <module name="starlive-msg-provider" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="cache" target="17" />
+      <module name="comment-service" target="17" />
+      <module name="config" target="17" />
+      <module name="gateway-service" target="17" />
+      <module name="good" target="17" />
+      <module name="good-service" target="17" />
+      <module name="messaging-service" target="17" />
+      <module name="search-service" target="17" />
+      <module name="StarLive-admin" target="1.8" />
+      <module name="StarLive-chat" target="1.8" />
+      <module name="StarLive-comment" target="1.8" />
+      <module name="StarLive-distribution" target="17" />
+      <module name="StarLive-engine" target="17" />
+      <module name="StarLive-framework" target="1.8" />
+      <module name="StarLive-gateway" target="1.8" />
+      <module name="StarLive-live" target="1.8" />
+      <module name="starlive-mq" target="1.8" />
+      <module name="StarLive-search" target="1.8" />
+      <module name="StarLive-settlement" target="1.8" />
+      <module name="StarLive-thumbs" target="1.8" />
+      <module name="starlive_frameworks" target="17" />
+      <module name="starlive_services" target="17" />
+      <module name="user-service" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="StarLive" options="" />
+      <module name="StarLive-admin" options="-parameters" />
+      <module name="StarLive-chat" options="-parameters" />
+      <module name="StarLive-comment" options="-parameters" />
+      <module name="StarLive-distribution" options="-parameters" />
+      <module name="StarLive-engine" options="-parameters" />
+      <module name="StarLive-framework" options="-parameters" />
+      <module name="StarLive-gateway" options="-parameters" />
+      <module name="StarLive-live" options="-parameters" />
+      <module name="StarLive-search" options="-parameters" />
+      <module name="StarLive-settlement" options="-parameters" />
+      <module name="StarLive-thumbs" options="-parameters" />
+      <module name="cache" options="-parameters" />
+      <module name="comment-service" options="-parameters" />
+      <module name="config" options="-parameters" />
+      <module name="gateway-service" options="-parameters" />
+      <module name="good" options="-parameters" />
+      <module name="good-service" options="-parameters" />
+      <module name="messaging-service" options="-parameters" />
+      <module name="search-service" options="-parameters" />
+      <module name="starlive_frameworks" options="" />
+      <module name="starlive_services" options="" />
+      <module name="user-service" options="-parameters" />
+    </option>
+  </component>
+</project>
