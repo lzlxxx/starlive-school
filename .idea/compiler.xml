@@ -8,11 +8,11 @@
         <outputRelativeToContentRoot value="true" />
         <module name="starlive-msg-interface" />
         <module name="starlive-user" />
-        <module name="starlive-framework" />
         <module name="starlive-chat" />
         <module name="starlive-gateway" />
         <module name="starlive-live" />
         <module name="starlive-msg-provider" />
+        <module name="starlive-common" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>

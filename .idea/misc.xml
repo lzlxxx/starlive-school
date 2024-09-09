@@ -17,6 +17,7 @@
         <option value="$PROJECT_DIR$/starlive-mq/pom.xml" />
         <option value="$PROJECT_DIR$/starlive-messagequeue/pom.xml" />
         <option value="$PROJECT_DIR$/starlive-msg-interface/pom.xml" />
+        <option value="$PROJECT_DIR$/starlive-msg/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

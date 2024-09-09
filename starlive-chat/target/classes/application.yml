@@ -8,9 +8,3 @@ spring:
 #        服务发现
       discovery:
         server-addr: localhost:8848
-#        配置中心
-      config:
-        server-addr: localhost:8848
-        file-extension: yaml
-  config:
-    import: nacos://localhost:8848

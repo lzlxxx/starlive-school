@@ -4,9 +4,10 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.easyarch.starlive.project</groupId>
-        <artifactId>StarLive</artifactId>
+        <artifactId>starlive-msg</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
+
     <artifactId>starlive-msg-provider</artifactId>
     <description>starlive-messagequeue</description>
     <properties>

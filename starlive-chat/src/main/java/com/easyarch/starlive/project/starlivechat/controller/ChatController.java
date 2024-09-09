@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/chat")
-public class CharController {
+public class ChatController {
     @GetMapping("/test")
     public String test() {
         return "Chat Server is running!";
