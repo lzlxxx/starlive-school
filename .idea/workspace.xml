@@ -4,7 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="feature:更新docker文件" />
+    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了">
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/aws.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-chat/target/classes/com/easyarch/starlive/project/starlivechat/controller/CharController.class0" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-chat/target/classes/com/easyarch/starlive/project/starlivechat/controller/ChatController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common/target/classes/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common/target/classes/com/easyarch/starlive/project/starliveframework/StarliveFrameworkApplication.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-live/target/classes/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-live/target/classes/com/easyarch/starlive/project/starlivelive/StarliveLiveApplication.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg/starlive-msg-interface/target/classes/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg/starlive-msg-interface/target/classes/com/easyarch/starlive/project/starlivemsginterface/StarliveMsgInterfaceApplication.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg/starlive-msg-provider/target/classes/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-msg/starlive-msg-provider/target/classes/com/easyarch/starlive/project/starlivemessagequeue/StarliveMessagequeueApplication.class" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -38,8 +53,19 @@
     </option>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/StarLive" />
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/elysium-w/StarLive.git",
+    "accountId": "c0f47d42-4a88-4ccd-a2d0-fb0d72785df0"
+  }
+}]]></component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/starlive-user/src/main/resources/application.properties" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -95,6 +121,7 @@
     "Spring Boot.StarliveGatewayApplication.executor": "Run",
     "Spring Boot.StarliveMqApplication.executor": "Debug",
     "Spring Boot.StarliveUserApplication.executor": "Run",
+    "git-widget-placeholder": "zzy",
     "jdk.selected.JAVA_MODULE": "1.8",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/illumwang/MyProject/StarLive/starlive-framework/src/main/resources",
@@ -318,6 +345,7 @@
       <workItem from="1725977882121" duration="477000" />
       <workItem from="1725978611523" duration="489000" />
       <workItem from="1725980182900" duration="609000" />
+      <workItem from="1725981831461" duration="302000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -335,18 +363,58 @@
       <option name="project" value="LOCAL" />
       <updated>1724940361036</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了">
+      <option name="closed" value="true" />
+      <created>1725982093355</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1725982093355</updated>
+    </task>
+    <task id="LOCAL-00004" summary="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了">
+      <option name="closed" value="true" />
+      <created>1725982130308</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1725982130308</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/zzy" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="feature:初始化项目架构" />
     <MESSAGE value="feature:更新nacos配置" />
     <MESSAGE value="feature:更新docker文件" />
-    <option name="LAST_COMMIT_MESSAGE" value="feature:更新docker文件" />
+    <MESSAGE value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
+    <option name="LAST_COMMIT_MESSAGE" value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

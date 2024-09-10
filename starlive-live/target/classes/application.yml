@@ -1,0 +1,10 @@
+server:
+  port: 10080
+spring:
+  application:
+    name: chat-service
+  cloud:
+      import:
+        nacos:
+          discovery:
+            server-addr: 192.168.153.170:8848
