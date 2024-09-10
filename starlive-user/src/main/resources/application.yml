@@ -3,3 +3,8 @@ server:
 spring:
   application:
     name: chat-service
+  cloud:
+    nacos:
+      #        服务发现
+      discovery:
+        server-addr: 192.168.153.170:8848

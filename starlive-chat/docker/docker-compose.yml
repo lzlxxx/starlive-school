@@ -15,7 +15,7 @@ services:
       - "9848:9848"
   mysql :
     image: mysql:8.0
-    container_name: mysql
+#    container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_USER: developer
@@ -46,7 +46,6 @@ services:
       - "10909:10909"
     volumes:
       - rocketmq_data:/home/rocketmq/store
-      -
 
 # 部署时需要加上依赖的服务打成的镜像
 volumes:
