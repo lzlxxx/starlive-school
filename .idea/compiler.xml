@@ -8,6 +8,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="starlive-msg-interface" />
         <module name="starlive-user" />
+        <module name="starlive-framework" />
         <module name="starlive-chat" />
         <module name="starlive-gateway" />
         <module name="starlive-live" />
