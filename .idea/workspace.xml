@@ -4,11 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="2024.9.10修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了">
+    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-live/target/classes/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-live/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-live/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-live/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-live/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-user/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-user/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/target/classes/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -352,7 +353,7 @@
       <workItem from="1725980182900" duration="609000" />
       <workItem from="1725981831461" duration="1123000" />
       <workItem from="1725984399602" duration="375000" />
-      <workItem from="1725984784215" duration="416000" />
+      <workItem from="1725984784215" duration="1234000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -394,7 +395,23 @@
       <option name="project" value="LOCAL" />
       <updated>1725982251259</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Merge remote-tracking branch 'origin/zzy' into zzy">
+      <option name="closed" value="true" />
+      <created>1725985503679</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1725985503679</updated>
+    </task>
+    <task id="LOCAL-00007" summary="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了">
+      <option name="closed" value="true" />
+      <created>1725985525722</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1725985525722</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -428,9 +445,10 @@
     <MESSAGE value="feature:初始化项目架构" />
     <MESSAGE value="feature:更新nacos配置" />
     <MESSAGE value="feature:更新docker文件" />
-    <MESSAGE value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
     <MESSAGE value="2024.9.10修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
-    <option name="LAST_COMMIT_MESSAGE" value="2024.9.10修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
+    <MESSAGE value="Merge remote-tracking branch 'origin/zzy' into zzy" />
+    <MESSAGE value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
+    <option name="LAST_COMMIT_MESSAGE" value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

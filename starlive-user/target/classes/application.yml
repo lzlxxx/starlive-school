@@ -3,6 +3,8 @@ server:
 spring:
   application:
     name: chat-service
-  config:
-      import:
-        nacos:
+  cloud:
+    nacos:
+      #        服务发现
+      discovery:
+        server-addr: localhost:8848

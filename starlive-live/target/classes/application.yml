@@ -6,4 +6,4 @@ spring:
   cloud:
       nacos:
           discovery:
-            server-addr: 192.168.153.170:8848
+            server-addr: localhost:8848
