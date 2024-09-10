@@ -4,7 +4,6 @@ spring:
   application:
     name: chat-service
   cloud:
-      import:
-        nacos:
+      nacos:
           discovery:
             server-addr: 192.168.153.170:8848
