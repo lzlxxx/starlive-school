@@ -5,11 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="修改了一些pom文件的依赖缺失">
-      <change afterPath="$PROJECT_DIR$/starlive-common/starlive-common.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -180,7 +175,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.RedisUtilsApplication">
+  <component name="RunManager" selected="JUnit.RedisUtilTest">
     <configuration name="RedisUtilTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RedisUtils" />
       <extension name="coverage">
@@ -196,7 +191,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RedisUtilTest.testStringOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RedisUtilTest.testAsyncOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RedisUtils" />
       <extension name="coverage">
         <pattern>
@@ -206,7 +201,7 @@
       </extension>
       <option name="PACKAGE_NAME" value="org.example.redisutils" />
       <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
-      <option name="METHOD_NAME" value="testStringOperations" />
+      <option name="METHOD_NAME" value="testAsyncOperations" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -314,9 +309,9 @@
     </configuration>
     <list>
       <item itemvalue="Docker.docker.redis: Compose 部署" />
+      <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
       <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
       <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
-      <item itemvalue="JUnit.RedisUtilTest.testStringOperations" />
       <item itemvalue="JUnit.RedisUtilTest" />
       <item itemvalue="Spring Boot.RedisUtilsApplication" />
       <item itemvalue="Spring Boot.StarliveChatApplication" />
@@ -329,10 +324,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.RedisUtilTest" />
+        <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
         <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
         <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
         <item itemvalue="Docker.docker.redis: Compose 部署" />
-        <item itemvalue="JUnit.RedisUtilTest.testStringOperations" />
       </list>
     </recent_temporary>
   </component>
@@ -401,7 +396,7 @@
       <workItem from="1726186406983" duration="2969000" />
       <workItem from="1726190054387" duration="1150000" />
       <workItem from="1726230752040" duration="1552000" />
-      <workItem from="1726237360154" duration="4479000" />
+      <workItem from="1726237360154" duration="7759000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -467,7 +462,15 @@
       <option name="project" value="LOCAL" />
       <updated>1725986100168</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="修改了一些pom文件的依赖缺失">
+      <option name="closed" value="true" />
+      <created>1726243147537</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1726243147537</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
