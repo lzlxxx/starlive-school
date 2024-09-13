@@ -12,6 +12,7 @@
         <module name="starlive-chat" />
         <module name="starlive-gateway" />
         <module name="starlive-live" />
+        <module name="RedisUtils" />
         <module name="starlive-msg-provider" />
         <module name="starlive-common" />
       </profile>
@@ -44,6 +45,7 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="RedisUtils" options="-parameters" />
       <module name="StarLive" options="" />
       <module name="StarLive-admin" options="-parameters" />
       <module name="StarLive-chat" options="-parameters" />
