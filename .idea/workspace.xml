@@ -4,18 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="修改了一些pom文件的依赖缺失">
-      <change afterPath="$PROJECT_DIR$/starlive-common/starlive-common.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="简单实现了配置类，RedisUtil，序列化，线程池">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="module" />
+    </option>
   </component>
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$/starlive-mq">
@@ -113,6 +114,7 @@
     "Docker.resources: Compose Deployment.executor": "Run",
     "JUnit.AppTest.executor": "Debug",
     "JUnit.RedisUtilTest.executor": "Run",
+    "JUnit.RedisUtilTest.testAsyncOperations.executor": "Run",
     "JUnit.RedisUtilTest.testListOperations.executor": "Run",
     "JUnit.RedisUtilTest.testStringOperations.executor": "Run",
     "JUnit.RedisUtilTest.testTransaction.executor": "Run",
@@ -142,11 +144,11 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "project.structure.last.edited": "SDKs",
+    "project.structure.last.edited": "模块",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "Docker",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -160,6 +162,7 @@
       <recent name="$PROJECT_DIR$/starlive-live/src/main" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="H:\cache\c盘cache\JAVA\项目\git\StarLive\starlive-common\RedisUtils\src\main\java\org\example\redisutils" />
       <recent name="$PROJECT_DIR$/starlive-live/src/main/resources" />
       <recent name="$PROJECT_DIR$/starlive-gateway/src/main/resources" />
     </key>
@@ -180,7 +183,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.RedisUtilsApplication">
+  <component name="RunManager" selected="JUnit.RedisUtilTest">
     <configuration name="RedisUtilTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RedisUtils" />
       <extension name="coverage">
@@ -196,7 +199,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RedisUtilTest.testStringOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RedisUtilTest.testAsyncOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RedisUtils" />
       <extension name="coverage">
         <pattern>
@@ -206,7 +209,7 @@
       </extension>
       <option name="PACKAGE_NAME" value="org.example.redisutils" />
       <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
-      <option name="METHOD_NAME" value="testStringOperations" />
+      <option name="METHOD_NAME" value="testAsyncOperations" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -314,9 +317,9 @@
     </configuration>
     <list>
       <item itemvalue="Docker.docker.redis: Compose 部署" />
+      <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
       <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
       <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
-      <item itemvalue="JUnit.RedisUtilTest.testStringOperations" />
       <item itemvalue="JUnit.RedisUtilTest" />
       <item itemvalue="Spring Boot.RedisUtilsApplication" />
       <item itemvalue="Spring Boot.StarliveChatApplication" />
@@ -329,10 +332,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.RedisUtilTest" />
+        <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
         <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
         <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
         <item itemvalue="Docker.docker.redis: Compose 部署" />
-        <item itemvalue="JUnit.RedisUtilTest.testStringOperations" />
       </list>
     </recent_temporary>
   </component>
@@ -401,7 +404,8 @@
       <workItem from="1726186406983" duration="2969000" />
       <workItem from="1726190054387" duration="1150000" />
       <workItem from="1726230752040" duration="1552000" />
-      <workItem from="1726237360154" duration="4479000" />
+      <workItem from="1726237360154" duration="9619000" />
+      <workItem from="1726251174882" duration="105000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -467,7 +471,23 @@
       <option name="project" value="LOCAL" />
       <updated>1725986100168</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="修改了一些pom文件的依赖缺失">
+      <option name="closed" value="true" />
+      <created>1726243147537</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1726243147537</updated>
+    </task>
+    <task id="LOCAL-00010" summary="简单实现了配置类，RedisUtil，序列化，线程池">
+      <option name="closed" value="true" />
+      <created>1726249546368</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1726249546368</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -498,6 +518,9 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <ignored-roots>
+      <path value="$PROJECT_DIR$/starlive-common/RedisUtils" />
+    </ignored-roots>
     <MESSAGE value="feature:初始化项目架构" />
     <MESSAGE value="feature:更新nacos配置" />
     <MESSAGE value="feature:更新docker文件" />
@@ -505,7 +528,8 @@
     <MESSAGE value="Merge remote-tracking branch 'origin/zzy' into zzy" />
     <MESSAGE value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
     <MESSAGE value="修改了一些pom文件的依赖缺失" />
-    <option name="LAST_COMMIT_MESSAGE" value="修改了一些pom文件的依赖缺失" />
+    <MESSAGE value="简单实现了配置类，RedisUtil，序列化，线程池" />
+    <option name="LAST_COMMIT_MESSAGE" value="简单实现了配置类，RedisUtil，序列化，线程池" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
