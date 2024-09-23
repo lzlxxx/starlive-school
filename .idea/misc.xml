@@ -18,6 +18,7 @@
         <option value="$PROJECT_DIR$/starlive-messagequeue/pom.xml" />
         <option value="$PROJECT_DIR$/starlive-msg-interface/pom.xml" />
         <option value="$PROJECT_DIR$/starlive-msg/pom.xml" />
+        <option value="$PROJECT_DIR$/starlive-common/RedisUtils/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

@@ -4,17 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了">
+    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="简单实现了配置类，RedisUtil，序列化，线程池">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-live/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-live/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-live/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-live/target/classes/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/target/classes/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="module" />
+    </option>
   </component>
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$/starlive-mq">
@@ -103,6 +105,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Docker.docker.redis: Compose 部署.executor": "Run",
     "Docker.docker: Compose 部署.executor": "Run",
     "Docker.resources.mysql: Compose Deployment.executor": "Run",
     "Docker.resources.nacos: Compose 部署.executor": "Run",
@@ -110,6 +113,12 @@
     "Docker.resources.rocketmq: Compose 部署.executor": "Run",
     "Docker.resources: Compose Deployment.executor": "Run",
     "JUnit.AppTest.executor": "Debug",
+    "JUnit.RedisUtilTest.executor": "Run",
+    "JUnit.RedisUtilTest.testAsyncOperations.executor": "Run",
+    "JUnit.RedisUtilTest.testListOperations.executor": "Run",
+    "JUnit.RedisUtilTest.testStringOperations.executor": "Run",
+    "JUnit.RedisUtilTest.testTransaction.executor": "Run",
+    "JUnit.RedisUtilTest.testZSetOperations.executor": "Run",
     "JUnit.StarliveUserApplicationTests.contextLoads.executor": "Run",
     "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
     "RequestMappingsPanelOrder0": "0",
@@ -118,13 +127,15 @@
     "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.RedisUtilsApplication.executor": "Run",
     "Spring Boot.StarliveChatApplication.executor": "Run",
     "Spring Boot.StarliveGatewayApplication.executor": "Run",
     "Spring Boot.StarliveLiveApplication.executor": "Run",
     "Spring Boot.StarliveMqApplication.executor": "Debug",
     "Spring Boot.StarliveUserApplication.executor": "Run",
     "git-widget-placeholder": "zzy",
-    "jdk.selected.JAVA_MODULE": "1.8",
+    "jdk.selected.JAVA_MODULE": "17",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/illumwang/MyProject/StarLive/starlive-framework/src/main/resources",
     "node.js.detected.package.eslint": "true",
@@ -133,14 +144,17 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "project.structure.last.edited": "SDKs",
+    "project.structure.last.edited": "模块",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "Docker",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="ReactorSettings">
+    <option name="notificationShown" value="true" />
+  </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/starlive-framework/src/main/resources" />
@@ -148,6 +162,7 @@
       <recent name="$PROJECT_DIR$/starlive-live/src/main" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="H:\cache\c盘cache\JAVA\项目\git\StarLive\starlive-common\RedisUtils\src\main\java\org\example\redisutils" />
       <recent name="$PROJECT_DIR$/starlive-live/src/main/resources" />
       <recent name="$PROJECT_DIR$/starlive-gateway/src/main/resources" />
     </key>
@@ -168,7 +183,77 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.StarliveLiveApplication">
+  <component name="RunManager" selected="JUnit.RedisUtilTest">
+    <configuration name="RedisUtilTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RedisUtils" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.redisutils.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.example.redisutils" />
+      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RedisUtilTest.testAsyncOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RedisUtils" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.redisutils.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.example.redisutils" />
+      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
+      <option name="METHOD_NAME" value="testAsyncOperations" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RedisUtilTest.testTransaction" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RedisUtils" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.redisutils.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.example.redisutils" />
+      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
+      <option name="METHOD_NAME" value="testTransaction" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RedisUtilTest.testZSetOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RedisUtils" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.redisutils.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.example.redisutils" />
+      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
+      <option name="METHOD_NAME" value="testZSetOperations" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RedisUtilsApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="RedisUtils" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.redisutils.RedisUtilsApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="StarliveChatApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="starlive-chat" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivechat.StarliveChatApplication" />
@@ -217,36 +302,7 @@
       </deployment>
       <method v="2" />
     </configuration>
-    <configuration name="docker: Compose 部署" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
-      <deployment type="docker-compose.yml">
-        <settings>
-          <option name="sourceFilePath" value="starlive-chat/docker/docker-compose.yml" />
-        </settings>
-      </deployment>
-      <method v="2" />
-    </configuration>
-    <configuration name="resources: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
-      <deployment type="docker-compose.yml">
-        <settings>
-          <option name="sourceFilePath" value="resources/docker-compose.yml" />
-        </settings>
-      </deployment>
-      <method v="2" />
-    </configuration>
-    <configuration name="resources.nacos: Compose 部署" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
-      <deployment type="docker-compose.yml">
-        <settings>
-          <option name="services">
-            <list>
-              <option value="nacos" />
-            </list>
-          </option>
-          <option name="sourceFilePath" value="../../StarLive--/resources/docker-compose.yml" />
-        </settings>
-      </deployment>
-      <method v="2" />
-    </configuration>
-    <configuration name="resources.redis: Compose 部署" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+    <configuration name="docker.redis: Compose 部署" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
       <deployment type="docker-compose.yml">
         <settings>
           <option name="services">
@@ -254,30 +310,18 @@
               <option value="redis" />
             </list>
           </option>
-          <option name="sourceFilePath" value="../../StarLive--/resources/docker-compose.yml" />
-        </settings>
-      </deployment>
-      <method v="2" />
-    </configuration>
-    <configuration name="resources.rocketmq: Compose 部署" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
-      <deployment type="docker-compose.yml">
-        <settings>
-          <option name="services">
-            <list>
-              <option value="rocketmq" />
-            </list>
-          </option>
-          <option name="sourceFilePath" value="../../StarLive--/resources/docker-compose.yml" />
+          <option name="sourceFilePath" value="starlive-chat/docker/docker-compose.yml" />
         </settings>
       </deployment>
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Docker.docker: Compose 部署" />
-      <item itemvalue="Docker.resources.nacos: Compose 部署" />
-      <item itemvalue="Docker.resources.redis: Compose 部署" />
-      <item itemvalue="Docker.resources.rocketmq: Compose 部署" />
-      <item itemvalue="Docker.resources: Compose Deployment" />
+      <item itemvalue="Docker.docker.redis: Compose 部署" />
+      <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
+      <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
+      <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
+      <item itemvalue="JUnit.RedisUtilTest" />
+      <item itemvalue="Spring Boot.RedisUtilsApplication" />
       <item itemvalue="Spring Boot.StarliveChatApplication" />
       <item itemvalue="Spring Boot.StarliveFrameworkApplication" />
       <item itemvalue="Spring Boot.StarliveGatewayApplication" />
@@ -287,11 +331,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Docker.docker: Compose 部署" />
-        <item itemvalue="Docker.resources.rocketmq: Compose 部署" />
-        <item itemvalue="Docker.resources.redis: Compose 部署" />
-        <item itemvalue="Docker.resources.nacos: Compose 部署" />
-        <item itemvalue="Docker.resources: Compose Deployment" />
+        <item itemvalue="JUnit.RedisUtilTest" />
+        <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
+        <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
+        <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
+        <item itemvalue="Docker.docker.redis: Compose 部署" />
       </list>
     </recent_temporary>
   </component>
@@ -353,7 +397,15 @@
       <workItem from="1725980182900" duration="609000" />
       <workItem from="1725981831461" duration="1123000" />
       <workItem from="1725984399602" duration="375000" />
-      <workItem from="1725984784215" duration="1234000" />
+      <workItem from="1725984784215" duration="1802000" />
+      <workItem from="1726039728490" duration="3862000" />
+      <workItem from="1726118512721" duration="5859000" />
+      <workItem from="1726155585966" duration="6376000" />
+      <workItem from="1726186406983" duration="2969000" />
+      <workItem from="1726190054387" duration="1150000" />
+      <workItem from="1726230752040" duration="1552000" />
+      <workItem from="1726237360154" duration="9619000" />
+      <workItem from="1726251174882" duration="105000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -411,7 +463,31 @@
       <option name="project" value="LOCAL" />
       <updated>1725985525722</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="修改了一些pom文件的依赖缺失">
+      <option name="closed" value="true" />
+      <created>1725986100168</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1725986100168</updated>
+    </task>
+    <task id="LOCAL-00009" summary="修改了一些pom文件的依赖缺失">
+      <option name="closed" value="true" />
+      <created>1726243147537</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1726243147537</updated>
+    </task>
+    <task id="LOCAL-00010" summary="简单实现了配置类，RedisUtil，序列化，线程池">
+      <option name="closed" value="true" />
+      <created>1726249546368</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1726249546368</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -442,13 +518,18 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <ignored-roots>
+      <path value="$PROJECT_DIR$/starlive-common/RedisUtils" />
+    </ignored-roots>
     <MESSAGE value="feature:初始化项目架构" />
     <MESSAGE value="feature:更新nacos配置" />
     <MESSAGE value="feature:更新docker文件" />
     <MESSAGE value="2024.9.10修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
     <MESSAGE value="Merge remote-tracking branch 'origin/zzy' into zzy" />
     <MESSAGE value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
-    <option name="LAST_COMMIT_MESSAGE" value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
+    <MESSAGE value="修改了一些pom文件的依赖缺失" />
+    <MESSAGE value="简单实现了配置类，RedisUtil，序列化，线程池" />
+    <option name="LAST_COMMIT_MESSAGE" value="简单实现了配置类，RedisUtil，序列化，线程池" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
