@@ -5,19 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="简单实现了配置类，RedisUtil，序列化，线程池">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/RedisUtils/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/RedisUtils/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/RedisUtils/src/main/java/org/example/redisutils/RedisConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/configuration/RedisConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/RedisUtils/src/main/java/org/example/redisutils/RedisUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/RedisUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/RedisUtils/src/test/java/org/example/redisutils/RedisUtilTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/test/java/com/starlive/org/RedisUtilTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/SQL/User/User.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/StringUtil/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/StringUtil/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/StringUtil/src/main/java/StringUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/StringUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/easyarch/starlive/project/starliveframework/StarliveFrameworkApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/StarliveFrameworkApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/src/test/java/com/easyarch/starlive/project/starliveframework/StarliveFrameworkApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/test/java/com/starlive/org/StarliveFrameworkApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common/src/test/java/com/starlive/org/util/StringUtilTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/target/classes/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,13 +43,14 @@
         <option value="XML Properties File" />
         <option value="Dockerfile" />
         <option value="Class" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="devlop_chuboshi_sprint2" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -164,6 +154,7 @@
     "JUnit.RedisUtilTest.testTransaction.executor": "Run",
     "JUnit.RedisUtilTest.testZSetOperations.executor": "Run",
     "JUnit.StarliveUserApplicationTests.contextLoads.executor": "Run",
+    "JUnit.StringUtilTest.TestEncodeUrlUTF_8.executor": "Run",
     "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
     "RequestMappingsPanelOrder0": "0",
     "RequestMappingsPanelOrder1": "1",
@@ -179,6 +170,8 @@
     "Spring Boot.StarliveLiveApplication.executor": "Run",
     "Spring Boot.StarliveMqApplication.executor": "Debug",
     "Spring Boot.StarliveUserApplication.executor": "Run",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
     "git-widget-placeholder": "develop__liuchuang__modify",
     "jdk.selected.JAVA_MODULE": "17",
     "kotlin-language-version-configured": "true",
@@ -213,8 +206,14 @@
       <recent name="$PROJECT_DIR$/starlive-live/src/main/resources" />
       <recent name="$PROJECT_DIR$/starlive-gateway/src/main/resources" />
     </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="com.starlive.org" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="com.starlive.org.util" />
     </key>
   </component>
   <component name="RubyModuleManagerSettings">
@@ -233,7 +232,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.StarliveFrameworkApplication (1)">
+  <component name="RunManager" selected="JUnit.StringUtilTest.TestEncodeUrlUTF_8">
     <configuration name="RedisUtilTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="starlive-common" />
       <extension name="coverage">
@@ -249,17 +248,17 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RedisUtilTest.testAsyncOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="StringUtilTest.TestEncodeUrlUTF_8" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="starlive-common" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.starlive.org.configuration.*" />
+          <option name="PATTERN" value="com.starlive.org.util.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="com.starlive.org" />
-      <option name="MAIN_CLASS_NAME" value="com.starlive.org.RedisUtilTest" />
-      <option name="METHOD_NAME" value="testAsyncOperations" />
+      <option name="PACKAGE_NAME" value="com.starlive.org.util" />
+      <option name="MAIN_CLASS_NAME" value="com.starlive.org.util.StringUtilTest" />
+      <option name="METHOD_NAME" value="TestEncodeUrlUTF_8" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -351,7 +350,7 @@
       <item itemvalue="Docker.resources.redis: Compose Deployment" />
       <item itemvalue="Docker.resources: Compose Deployment" />
       <item itemvalue="Docker.resources.rocketmq: Compose Deployment" />
-      <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
+      <item itemvalue="JUnit.StringUtilTest.TestEncodeUrlUTF_8" />
       <item itemvalue="JUnit.RedisUtilTest" />
       <item itemvalue="Spring Boot.StarliveFrameworkApplication (1)" />
       <item itemvalue="Spring Boot.StarliveChatApplication" />
@@ -362,11 +361,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.StringUtilTest.TestEncodeUrlUTF_8" />
         <item itemvalue="Docker.resources.redis: Compose Deployment" />
         <item itemvalue="Docker.resources: Compose Deployment" />
         <item itemvalue="Docker.resources.rocketmq: Compose Deployment" />
         <item itemvalue="JUnit.RedisUtilTest" />
-        <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
       </list>
     </recent_temporary>
   </component>
