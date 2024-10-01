@@ -1,4 +1,4 @@
-package org.example.redisutils;
+package com.starlive.org.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

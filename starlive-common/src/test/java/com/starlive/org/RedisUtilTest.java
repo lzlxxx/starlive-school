@@ -1,5 +1,6 @@
-package org.example.redisutils;
+package com.starlive.org;
 
+import com.starlive.org.util.RedisUtil;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

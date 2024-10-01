@@ -1,4 +1,4 @@
-package com.easyarch.starlive.project.starliveframework;
+package com.starlive.org;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

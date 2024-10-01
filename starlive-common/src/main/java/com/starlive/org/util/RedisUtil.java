@@ -1,4 +1,4 @@
-package org.example.redisutils;
+package com.starlive.org.util;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;

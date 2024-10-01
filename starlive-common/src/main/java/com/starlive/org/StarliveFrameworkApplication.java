@@ -1,4 +1,4 @@
-package com.easyarch.starlive.project.starliveframework;
+package com.starlive.org;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
