@@ -58,7 +58,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.easyarch.starlive.project.starlivemsginterface.StarliveMsgInterfaceApplication
+                    <mainClass>com.starlive.org.StarliveMsgInterfaceApplication
                     </mainClass>
                     <skip>true</skip>
                 </configuration>

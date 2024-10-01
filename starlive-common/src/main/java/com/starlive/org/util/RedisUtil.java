@@ -14,9 +14,14 @@ import java.util.concurrent.Future;
 public class RedisUtil {
 
     @Autowired
-    private RedisTemplate<String, Object> redisTemplate;
+    private  RedisTemplate<String, Object> redisTemplate;
 
-    // String类型操作
+    /**
+     * String类型操作
+     * @param key
+     * @param value
+     * @return
+     */
     public boolean set(String key, Object value) {
         try {
             redisTemplate.opsForValue().set(key, value);
@@ -101,7 +106,10 @@ public class RedisUtil {
         return redisTemplate.opsForZSet().remove(key, value) > 0;
     }
 
-    // 事务支持
+    /**
+     * 事务支持
+     * @param transactionLogic
+     */
     public void executeTransactionWithCallback(Runnable transactionLogic) {
         redisTemplate.execute(new SessionCallback<Object>() {
             @Override
@@ -119,7 +127,12 @@ public class RedisUtil {
     // 创建固定大小的线程池
     private ExecutorService executorService = Executors.newFixedThreadPool(10);
 
-    // 异步操作: String 类型
+    /**
+     * 异步操作: String 类型
+     * @param key
+     * @param value
+     * @return
+     */
     public Future<Boolean> setAsync(String key, Object value) {
         return executorService.submit(() -> {
             try {
@@ -140,7 +153,12 @@ public class RedisUtil {
         return executorService.submit(() -> redisTemplate.delete(key));
     }
 
-    // 异步操作: List 类型
+    /**
+     * 异步操作: List 类型
+     * @param key
+     * @param value
+     * @return
+     */
     public Future<Long> lpushAsync(String key, Object value) {
         return executorService.submit(() -> redisTemplate.opsForList().leftPush(key, value));
     }
@@ -149,7 +167,12 @@ public class RedisUtil {
         return executorService.submit(() -> redisTemplate.opsForList().leftPop(key));
     }
 
-    // 异步操作: Set 类型
+    /**
+     *  异步操作: Set 类型
+     * @param key
+     * @param value
+     * @return
+     */
     public Future<Boolean> saddAsync(String key, Object value) {
         return executorService.submit(() -> {
             try {
@@ -166,7 +189,9 @@ public class RedisUtil {
         return executorService.submit(() -> redisTemplate.opsForSet().members(key));
     }
 
-    // 关闭线程池
+    /**
+     *  关闭线程池
+     */
     public void shutdown() {
         executorService.shutdown();
     }

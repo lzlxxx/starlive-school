@@ -19,9 +19,11 @@ public class RedisUtilTest {
 	public void testStringOperations() {
 		redisUtil.set("testKey", 10);  // 将值初始化为整数
 		redisUtil.increment("testKey", 1);
+		System.out.println(redisUtil.get("testKey"));
 		assertEquals("11", redisUtil.get("testKey").toString());  // 确保增量正确
 		redisUtil.delete("testKey");
 		assertNull(redisUtil.get("testKey"));
+		System.out.println(redisUtil.get("testKey"));
 	}
 
 	@Test

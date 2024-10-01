@@ -12,22 +12,22 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @Configuration
 public class RedisConfig {
 
-    @Value("${spring.redis.host}")
+    @Value("${spring.data.redis.host}")
     private String redisHost;
 
-    @Value("${spring.redis.port}")
+    @Value("${spring.data.redis.port}")
     private int redisPort;
 
-    @Value("${spring.redis.password}")
+    @Value("${spring.data.redis.password}")
     private String redisPassword;
 
-    @Value("${spring.redis.lettuce.pool.max-active}")
+    @Value("${spring.data.redis.lettuce.pool.max-active}")
     private int maxActive;
 
-    @Value("${spring.redis.lettuce.pool.max-idle}")
+    @Value("${spring.data.redis.lettuce.pool.max-idle}")
     private int maxIdle;
 
-    @Value("${spring.redis.lettuce.pool.min-idle}")
+    @Value("${spring.data.redis.lettuce.pool.min-idle}")
     private int minIdle;
 
     @Bean
@@ -41,10 +41,10 @@ public class RedisConfig {
         RedisTemplate<String, Object> template = new RedisTemplate<>();
         template.setConnectionFactory(redisConnectionFactory);
 
-        // 创建 Jackson2JsonRedisSerializer 实例
+        // 0.创建 Jackson2JsonRedisSerializer 实例
         Jackson2JsonRedisSerializer<Object> jacksonSerializer = new Jackson2JsonRedisSerializer<>(Object.class);
 
-        // 设置序列化器
+        // 1.设置序列化器
         StringRedisSerializer stringSerializer = new StringRedisSerializer();
 
         template.setKeySerializer(stringSerializer);
