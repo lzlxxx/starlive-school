@@ -2,19 +2,25 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="starlive-msg-interface" />
-        <module name="starlive-user" />
         <module name="starlive-framework" />
         <module name="starlive-chat" />
         <module name="starlive-gateway" />
+        <module name="starlive-test" />
         <module name="starlive-live" />
-        <module name="RedisUtils" />
         <module name="starlive-msg-provider" />
         <module name="starlive-common" />
+      </profile>
+      <profile name="Annotation profile for StarLive" enabled="true">
+        <sourceOutputDir name="../starlive-live/target/generated-sources/annotations" />
+        <sourceTestOutputDir name="../starlive-live/target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="starlive-user" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -25,6 +31,7 @@
       <module name="good" target="17" />
       <module name="good-service" target="17" />
       <module name="messaging-service" target="17" />
+      <module name="RedisUtils" target="17" />
       <module name="search-service" target="17" />
       <module name="StarLive-admin" target="1.8" />
       <module name="StarLive-chat" target="1.8" />
@@ -40,6 +47,7 @@
       <module name="StarLive-thumbs" target="1.8" />
       <module name="starlive_frameworks" target="17" />
       <module name="starlive_services" target="17" />
+      <module name="untitled" target="17" />
       <module name="user-service" target="17" />
     </bytecodeTargetLevel>
   </component>

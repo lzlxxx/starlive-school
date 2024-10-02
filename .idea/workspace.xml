@@ -5,7 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="简单实现了配置类，RedisUtil，序列化，线程池">
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/StringUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/StringUtil.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,6 +44,7 @@
         <option value="spring-beans.schema" />
         <option value="XML Properties File" />
         <option value="Dockerfile" />
+        <option value="JUnit5 Test Class" />
         <option value="Class" />
       </list>
     </option>
@@ -48,7 +52,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="devlop_chuboshi_sprint2" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -59,10 +63,39 @@
     &quot;assignee&quot;: &quot;EnderCore&quot;
   }
 }</component>
+  <component name="GitToolBoxStore">
+    <option name="recentBranches">
+      <RecentBranches>
+        <option name="branchesForRepo">
+          <list>
+            <RecentBranchesForRepo>
+              <option name="branches">
+                <list>
+                  <RecentBranch>
+                    <option name="branchName" value="develop_liuchuang_modify" />
+                    <option name="lastUsedInstant" value="1727765616" />
+                  </RecentBranch>
+                  <RecentBranch>
+                    <option name="branchName" value="main" />
+                    <option name="lastUsedInstant" value="1727103708" />
+                  </RecentBranch>
+                  <RecentBranch>
+                    <option name="branchName" value="develop_wangyuan_sprit2" />
+                    <option name="lastUsedInstant" value="1727103707" />
+                  </RecentBranch>
+                </list>
+              </option>
+              <option name="repositoryRootUrl" value="file://$PROJECT_DIR$" />
+            </RecentBranchesForRepo>
+          </list>
+        </option>
+      </RecentBranches>
+    </option>
+  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/elysium-w/StarLive.git&quot;,
-    &quot;accountId&quot;: &quot;c0f47d42-4a88-4ccd-a2d0-fb0d72785df0&quot;
+    &quot;accountId&quot;: &quot;b9bce1cb-3a9d-4516-90ef-a4238280546c&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -96,75 +129,103 @@
 }</component>
   <component name="ProjectId" id="2jY4xGmAToFxCAmSo5iMjHfU1lL" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <OptionsSetting value="false" id="Update" />
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_ADD_EXTERNAL_FILES": "true",
-    "Docker.docker.redis: Compose 部署.executor": "Run",
-    "Docker.docker: Compose 部署.executor": "Run",
-    "Docker.resources.mysql: Compose Deployment.executor": "Run",
-    "Docker.resources.nacos: Compose 部署.executor": "Run",
-    "Docker.resources.redis: Compose 部署.executor": "Run",
-    "Docker.resources.rocketmq: Compose 部署.executor": "Run",
-    "Docker.resources: Compose Deployment.executor": "Run",
-    "JUnit.AppTest.executor": "Debug",
-    "JUnit.RedisUtilTest.executor": "Run",
-    "JUnit.RedisUtilTest.testAsyncOperations.executor": "Run",
-    "JUnit.RedisUtilTest.testListOperations.executor": "Run",
-    "JUnit.RedisUtilTest.testStringOperations.executor": "Run",
-    "JUnit.RedisUtilTest.testTransaction.executor": "Run",
-    "JUnit.RedisUtilTest.testZSetOperations.executor": "Run",
-    "JUnit.StarliveUserApplicationTests.contextLoads.executor": "Run",
-    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Spring Boot.RedisUtilsApplication.executor": "Run",
-    "Spring Boot.StarliveChatApplication.executor": "Run",
-    "Spring Boot.StarliveGatewayApplication.executor": "Run",
-    "Spring Boot.StarliveLiveApplication.executor": "Run",
-    "Spring Boot.StarliveMqApplication.executor": "Debug",
-    "Spring Boot.StarliveUserApplication.executor": "Run",
-    "git-widget-placeholder": "zzy",
-    "jdk.selected.JAVA_MODULE": "17",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/illumwang/MyProject/StarLive/starlive-framework/src/main/resources",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "project.structure.last.edited": "模块",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Docker.docker.redis: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.mysql: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.nacos: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.nacos: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.redis: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.redis: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.rocketmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.rocketmq: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AppTest.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.RedisUtilTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testAsyncOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testListOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testStringOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testTransaction.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testZSetOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserApplicationTests.contextLoads.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StringUtilTest.TestEncodeUrlUTF_8.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TestServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TestServiceTest.testRedisUtil.executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.starlive-test [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Spring Boot.RedisUtilsApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveChatApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveFrameworkApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveGatewayApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveLiveApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveMqApplication.executor&quot;: &quot;Debug&quot;,
+    &quot;Spring Boot.StarliveTestApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveUserApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveUserApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveUtilApplication.executor&quot;: &quot;Run&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop__liuchuang__modify&quot;,
+    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/m1393/tools/maven/repository/org/springframework/spring-beans/5.3.23/spring-beans-5.3.23.jar&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/m1393/IdeaProjects/StarLive/starlive-test/src/main/java/com/starlive/org/Main.java&quot;,
+    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\m1393\IdeaProjects\StarLive\starlive-test\src\main\resources" />
       <recent name="$PROJECT_DIR$/starlive-framework/src/main/resources" />
       <recent name="$PROJECT_DIR$/starlive-gateway/src/main" />
       <recent name="$PROJECT_DIR$/starlive-live/src/main" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\m1393\IdeaProjects\StarLive\starlive-common\src\main\java\com\starlive\org\util" />
+      <recent name="C:\Users\m1393\IdeaProjects\StarLive\sql-script\mysql" />
       <recent name="H:\cache\c盘cache\JAVA\项目\git\StarLive\starlive-common\RedisUtils\src\main\java\org\example\redisutils" />
       <recent name="$PROJECT_DIR$/starlive-live/src/main/resources" />
       <recent name="$PROJECT_DIR$/starlive-gateway/src/main/resources" />
+    </key>
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.starlive.org" />
+    </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="com.starlive.org.service" />
+      <recent name="com.starlive.org.util" />
     </key>
   </component>
   <component name="RubyModuleManagerSettings">
@@ -183,73 +244,62 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.RedisUtilTest">
-    <configuration name="RedisUtilTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="RedisUtils" />
+  <component name="RunManager" selected="JUnit.TestServiceTest.testRedisUtil (1)">
+    <configuration name="StarliveTestApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.starlive.org.StarliveTestApplication" />
+      <module name="starlive-test" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="org.example.redisutils.*" />
+          <option name="PATTERN" value="com.starlive.org.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="org.example.redisutils" />
-      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
-      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RedisUtilTest.testAsyncOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="RedisUtils" />
+    <configuration name="TestServiceTest.testRedisUtil (1)" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="starlive-test" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="org.example.redisutils.*" />
+          <option name="PATTERN" value="com.starlive.org.service.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="org.example.redisutils" />
-      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
-      <option name="METHOD_NAME" value="testAsyncOperations" />
+      <option name="PACKAGE_NAME" value="com.starlive.org.service" />
+      <option name="MAIN_CLASS_NAME" value="com.starlive.org.service.TestServiceTest" />
+      <option name="METHOD_NAME" value="testRedisUtil" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RedisUtilTest.testTransaction" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="RedisUtils" />
+    <configuration name="TestServiceTest.testRedisUtil" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="starlive-user" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="org.example.redisutils.*" />
+          <option name="PATTERN" value="com.starlive.org.service.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="org.example.redisutils" />
-      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
-      <option name="METHOD_NAME" value="testTransaction" />
+      <option name="PACKAGE_NAME" value="com.starlive.org.service" />
+      <option name="MAIN_CLASS_NAME" value="com.starlive.org.service.TestServiceTest" />
+      <option name="METHOD_NAME" value="testRedisUtil" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RedisUtilTest.testZSetOperations" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="RedisUtils" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.redisutils.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="org.example.redisutils" />
-      <option name="MAIN_CLASS_NAME" value="org.example.redisutils.RedisUtilTest" />
-      <option name="METHOD_NAME" value="testZSetOperations" />
-      <option name="TEST_OBJECT" value="method" />
+    <configuration name="StarliveChatApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-chat" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.starlivechat.StarliveChatApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RedisUtilsApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="RedisUtils" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.redisutils.RedisUtilsApplication" />
+    <configuration name="StarliveChatApplication (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-chat" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveChatApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -268,9 +318,58 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="StarliveGatewayApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-gateway" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.starlivegateway.StarliveGatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveGatewayApplication (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-gateway" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveGatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="StarliveGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="starlive-gateway" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivegateway.StarliveGatewayApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveLiveApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-user" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivelive.StarliveLiveApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveLiveApplication (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-user" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.starlivelive.StarliveLiveApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveLiveApplication (3)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-live" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.starlivelive.StarliveLiveApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveLiveApplication (4)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-user" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveLiveApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveLiveApplication (5)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-live" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveLiveApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -282,9 +381,30 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="StarliveMessagequeueApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-msg-provider" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.starlivemessagequeue.StarliveMessagequeueApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="StarliveMessagequeueApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="starlive-msg-provider" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivemessagequeue.StarliveMessagequeueApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveTestApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-test" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveTestApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StarliveUserApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-user" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveUserApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -302,7 +422,20 @@
       </deployment>
       <method v="2" />
     </configuration>
-    <configuration name="docker.redis: Compose 部署" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+    <configuration name="resources.nacos: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="nacos" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="resources/docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="resources.redis: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
       <deployment type="docker-compose.yml">
         <settings>
           <option name="services">
@@ -310,40 +443,51 @@
               <option value="redis" />
             </list>
           </option>
-          <option name="sourceFilePath" value="starlive-chat/docker/docker-compose.yml" />
+          <option name="sourceFilePath" value="resources/docker-compose.yml" />
         </settings>
       </deployment>
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Docker.docker.redis: Compose 部署" />
-      <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
-      <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
-      <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
-      <item itemvalue="JUnit.RedisUtilTest" />
-      <item itemvalue="Spring Boot.RedisUtilsApplication" />
+      <item itemvalue="Application.StarliveTestApplication" />
+      <item itemvalue="Docker.resources.nacos: Compose Deployment" />
+      <item itemvalue="Docker.resources.redis: Compose Deployment" />
+      <item itemvalue="JUnit.TestServiceTest.testRedisUtil" />
+      <item itemvalue="JUnit.TestServiceTest.testRedisUtil (1)" />
+      <item itemvalue="Spring Boot.StarliveLiveApplication (5)" />
+      <item itemvalue="Spring Boot.StarliveChatApplication (2)" />
+      <item itemvalue="Spring Boot.StarliveGatewayApplication (2)" />
+      <item itemvalue="Spring Boot.StarliveLiveApplication (4)" />
+      <item itemvalue="Spring Boot.StarliveChatApplication (1)" />
+      <item itemvalue="Spring Boot.StarliveGatewayApplication (1)" />
+      <item itemvalue="Spring Boot.StarliveLiveApplication (1)" />
+      <item itemvalue="Spring Boot.StarliveLiveApplication (2)" />
+      <item itemvalue="Spring Boot.StarliveLiveApplication (3)" />
+      <item itemvalue="Spring Boot.StarliveMessagequeueApplication" />
+      <item itemvalue="Spring Boot.StarliveMessagequeueApplication (1)" />
+      <item itemvalue="Spring Boot.StarliveTestApplication" />
+      <item itemvalue="Spring Boot.StarliveUserApplication (1)" />
       <item itemvalue="Spring Boot.StarliveChatApplication" />
       <item itemvalue="Spring Boot.StarliveFrameworkApplication" />
       <item itemvalue="Spring Boot.StarliveGatewayApplication" />
       <item itemvalue="Spring Boot.StarliveLiveApplication" />
-      <item itemvalue="Spring Boot.StarliveMessagequeueApplication" />
       <item itemvalue="Spring Boot.StarliveUserApplication" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.RedisUtilTest" />
-        <item itemvalue="JUnit.RedisUtilTest.testAsyncOperations" />
-        <item itemvalue="JUnit.RedisUtilTest.testZSetOperations" />
-        <item itemvalue="JUnit.RedisUtilTest.testTransaction" />
-        <item itemvalue="Docker.docker.redis: Compose 部署" />
+        <item itemvalue="JUnit.TestServiceTest.testRedisUtil (1)" />
+        <item itemvalue="Application.StarliveTestApplication" />
+        <item itemvalue="Docker.resources.redis: Compose Deployment" />
+        <item itemvalue="Docker.resources.nacos: Compose Deployment" />
+        <item itemvalue="JUnit.TestServiceTest.testRedisUtil" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.18034.62" />
-        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-IU-241.18034.62" />
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.21829.142" />
+        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-IU-242.21829.142" />
       </set>
     </attachedChunks>
   </component>
@@ -406,6 +550,8 @@
       <workItem from="1726230752040" duration="1552000" />
       <workItem from="1726237360154" duration="9619000" />
       <workItem from="1726251174882" duration="105000" />
+      <workItem from="1727687486673" duration="4122000" />
+      <workItem from="1727765217211" duration="1920000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -548,6 +694,11 @@
           <url>file://$PROJECT_DIR$/admin/src/test/java/com/dealvault/couponcloud/elysium/project/AppTest.java</url>
           <line>41</line>
           <option name="timeStamp" value="3" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/untitled/src/main/java/com/easyarch/starlive/project/Main.java</url>
+          <line>13</line>
+          <option name="timeStamp" value="7" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

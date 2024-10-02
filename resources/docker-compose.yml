@@ -30,8 +30,11 @@ services:
     container_name: redis
     ports:
       - "6379:6379"
+    environment:
+      - REDIS_PASSWORD=starlive123
     volumes:
       - redis_data:/data
+
   rocketmq:
     image: apache/rocketmq:4.9.3
     container_name: rocketmq
