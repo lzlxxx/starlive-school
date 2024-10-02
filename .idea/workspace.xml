@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="简单实现了配置类，RedisUtil，序列化，线程池">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="2024.10.02 合并web公用返回接口、时间戳，调整项目结构">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/StringUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/StringUtil.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -136,70 +133,72 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;Docker.docker.redis: Compose 部署.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker: Compose 部署.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources.mysql: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources.nacos: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources.nacos: Compose 部署.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources.redis: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources.redis: Compose 部署.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources.rocketmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources.rocketmq: Compose 部署.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.resources: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AppTest.executor&quot;: &quot;Debug&quot;,
-    &quot;JUnit.RedisUtilTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RedisUtilTest.testAsyncOperations.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RedisUtilTest.testListOperations.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RedisUtilTest.testStringOperations.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RedisUtilTest.testTransaction.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RedisUtilTest.testZSetOperations.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StarliveUserApplicationTests.contextLoads.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StringUtilTest.TestEncodeUrlUTF_8.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestServiceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestServiceTest.testRedisUtil.executor&quot;: &quot;Run&quot;,
-    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.starlive-test [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Spring Boot.RedisUtilsApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveChatApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveFrameworkApplication (1).executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveGatewayApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveLiveApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveMqApplication.executor&quot;: &quot;Debug&quot;,
-    &quot;Spring Boot.StarliveTestApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveUserApplication (1).executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveUserApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StarliveUtilApplication.executor&quot;: &quot;Run&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;develop__liuchuang__modify&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/m1393/tools/maven/repository/org/springframework/spring-beans/5.3.23/spring-beans-5.3.23.jar&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/m1393/IdeaProjects/StarLive/starlive-test/src/main/java/com/starlive/org/Main.java&quot;,
-    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Application.StarliveTestApplication.executor": "Run",
+    "Docker.docker.redis: Compose 部署.executor": "Run",
+    "Docker.docker: Compose 部署.executor": "Run",
+    "Docker.resources.mysql: Compose Deployment.executor": "Run",
+    "Docker.resources.nacos: Compose Deployment.executor": "Run",
+    "Docker.resources.nacos: Compose 部署.executor": "Run",
+    "Docker.resources.redis: Compose Deployment.executor": "Run",
+    "Docker.resources.redis: Compose 部署.executor": "Run",
+    "Docker.resources.rocketmq: Compose Deployment.executor": "Run",
+    "Docker.resources.rocketmq: Compose 部署.executor": "Run",
+    "Docker.resources: Compose Deployment.executor": "Run",
+    "JUnit.AppTest.executor": "Debug",
+    "JUnit.RedisUtilTest.executor": "Run",
+    "JUnit.RedisUtilTest.testAsyncOperations.executor": "Run",
+    "JUnit.RedisUtilTest.testListOperations.executor": "Run",
+    "JUnit.RedisUtilTest.testStringOperations.executor": "Run",
+    "JUnit.RedisUtilTest.testTransaction.executor": "Run",
+    "JUnit.RedisUtilTest.testZSetOperations.executor": "Run",
+    "JUnit.StarliveUserApplicationTests.contextLoads.executor": "Run",
+    "JUnit.StringUtilTest.TestEncodeUrlUTF_8.executor": "Run",
+    "JUnit.TestServiceTest.executor": "Run",
+    "JUnit.TestServiceTest.testRedisUtil (1).executor": "Run",
+    "JUnit.TestServiceTest.testRedisUtil.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "Maven.starlive-test [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.RedisUtilsApplication.executor": "Run",
+    "Spring Boot.StarliveChatApplication.executor": "Run",
+    "Spring Boot.StarliveFrameworkApplication (1).executor": "Run",
+    "Spring Boot.StarliveGatewayApplication.executor": "Run",
+    "Spring Boot.StarliveLiveApplication.executor": "Run",
+    "Spring Boot.StarliveMqApplication.executor": "Debug",
+    "Spring Boot.StarliveTestApplication.executor": "Run",
+    "Spring Boot.StarliveUserApplication (1).executor": "Run",
+    "Spring Boot.StarliveUserApplication.executor": "Run",
+    "Spring Boot.StarliveUtilApplication.executor": "Run",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "develop__liuchuang__modify",
+    "jdk.selected.JAVA_MODULE": "17",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/m1393/tools/maven/repository/org/springframework/spring-beans/5.3.23/spring-beans-5.3.23.jar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/m1393/IdeaProjects/StarLive/starlive-test/src/main/java/com/starlive/org/Main.java",
+    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
@@ -552,6 +551,7 @@
       <workItem from="1726251174882" duration="105000" />
       <workItem from="1727687486673" duration="4122000" />
       <workItem from="1727765217211" duration="1920000" />
+      <workItem from="1727852445675" duration="1107000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -633,7 +633,15 @@
       <option name="project" value="LOCAL" />
       <updated>1726249546368</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="2024.10.02 合并web公用返回接口、时间戳，调整项目结构">
+      <option name="closed" value="true" />
+      <created>1727853067794</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1727853067794</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -675,7 +683,8 @@
     <MESSAGE value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
     <MESSAGE value="修改了一些pom文件的依赖缺失" />
     <MESSAGE value="简单实现了配置类，RedisUtil，序列化，线程池" />
-    <option name="LAST_COMMIT_MESSAGE" value="简单实现了配置类，RedisUtil，序列化，线程池" />
+    <MESSAGE value="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
+    <option name="LAST_COMMIT_MESSAGE" value="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
