@@ -5,6 +5,7 @@ import java.net.URLEncoder;
 import java.util.HashSet;
 
 public class StringUtil {
+    public static  final String EMPTY = "";
     /**
      * 判断字符串是否为空或者为空字符串
      * @param s 目标字符串
