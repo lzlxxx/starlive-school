@@ -11,7 +11,9 @@
         <module name="starlive-framework" />
         <module name="starlive-chat" />
         <module name="starlive-gateway" />
+        <module name="starlive-user (1)" />
         <module name="starlive-test" />
+        <module name="starlive-user (2)" />
         <module name="starlive-live" />
         <module name="starlive-msg-provider" />
         <module name="starlive-common" />

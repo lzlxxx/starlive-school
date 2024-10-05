@@ -7,9 +7,11 @@ CREATE TABLE users (
                        avatar_url VARCHAR(255) comment '头像的URL地址',
                        location  POINT not null comment '地理位置信息（经纬度）',
                        ip_address VARCHAR(45) comment '用户IP地址（IPv6兼容）',
+                       is_test  boolean comment '是否是管理员（测试）账户' ,
                        bio TEXT comment '用户简介',
                        created TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '注册时间',
                        updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
+
 );
 create  index user_id_idx on users(user_id);
 create  index username_idx on users(username);
@@ -36,6 +38,15 @@ CREATE TABLE friends (
                          PRIMARY KEY (user_id, friend_id),
                          FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
                          FOREIGN KEY (friend_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+CREATE TABLE companion (
+                           user_id BIGINT comment '用户ID',
+                           companion_id BIGINT comment '搭子ID',
+                           companion_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '搭子关系创建时间',
+                           companion_end TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '搭子关系结束时间',
+                           PRIMARY KEY (user_id, companion_id),
+                           FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+                           FOREIGN KEY (companion_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 create  index user_id_idx on friends(user_id);
 create  index friend_id_idx on friends(friend_id);
