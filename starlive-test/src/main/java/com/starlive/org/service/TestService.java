@@ -14,6 +14,9 @@ public class TestService {
     @Autowired
     RedisUtil redisUtil;
 
+    /**
+     * 业务
+     */
     public void testRedisUtil() {
         redisUtil.set("aaa","bbb");
         log.info( (String)redisUtil.get("aaa"));
