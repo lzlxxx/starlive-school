@@ -9,8 +9,8 @@ CREATE TABLE users (
                        ip_address VARCHAR(45) comment '用户IP地址（IPv6兼容）',
                        is_test  boolean comment '是否是管理员（测试）账户' ,
                        bio TEXT comment '用户简介',
-                       created TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '注册时间',
-                       updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
+                       create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '注册时间',
+                       update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
 
 );
 create  index user_id_idx on users(user_id);
@@ -22,7 +22,8 @@ create spatial index location_idx on users(location);
 CREATE TABLE followers (
                            follower_id BIGINT comment '关注者ID',
                            followed_id BIGINT comment '被关注者ID',
-                           created TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '关注时间',
+                           create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '关注时间',
+                           update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
                            PRIMARY KEY (follower_id, followed_id),
                            FOREIGN KEY (follower_id) REFERENCES users(user_id) ON DELETE CASCADE,
                            FOREIGN KEY (followed_id) REFERENCES users(user_id) ON DELETE CASCADE
@@ -34,7 +35,7 @@ create  index followed_id_idx on followers(followed_id);
 CREATE TABLE friends (
                          user_id BIGINT comment '用户ID',
                          friend_id BIGINT comment '好友ID',
-                         created TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '好友关系创建时间',
+                         create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '好友关系创建时间',
                          PRIMARY KEY (user_id, friend_id),
                          FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
                          FOREIGN KEY (friend_id) REFERENCES users(user_id) ON DELETE CASCADE
@@ -42,8 +43,8 @@ CREATE TABLE friends (
 CREATE TABLE companion (
                            user_id BIGINT comment '用户ID',
                            companion_id BIGINT comment '搭子ID',
-                           companion_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '搭子关系创建时间',
-                           companion_end TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '搭子关系结束时间',
+                           create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '搭子关系创建时间',
+                           end_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '搭子关系结束时间',
                            PRIMARY KEY (user_id, companion_id),
                            FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
                            FOREIGN KEY (companion_id) REFERENCES users(user_id) ON DELETE CASCADE
