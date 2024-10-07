@@ -6,6 +6,7 @@ CREATE TABLE video (
     description TEXT COMMENT '视频描述',
     file_path VARCHAR(255) NOT NULL COMMENT '视频文件的存储路径',
     thumbnail_path VARCHAR(255) COMMENT '视频缩略图的存储路径',
+    create_time    datetime NOT NULL COMMENT '创建时间',
     upload_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '视频上传时间，默认为当前时间',
     duration INT COMMENT '视频时长（秒）',
     views INT DEFAULT 0 COMMENT '视频观看次数',
