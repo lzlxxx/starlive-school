@@ -1,10 +1,12 @@
+create database StarLive;
+use StarLive;
 
 CREATE TABLE users (
                        user_id BIGINT AUTO_INCREMENT PRIMARY KEY comment '用户唯一ID',
                        username VARCHAR(50) NOT NULL UNIQUE comment '用户名',
                        password VARCHAR(255) NOT NULL comment '密码（需加密处理）',
                        email VARCHAR(100) NOT NULL UNIQUE comment '邮箱',
-                       avatar_url VARCHAR(255) comment '头像的URL地址',
+                       avatar_url TEXT comment '头像的URL地址',
                        location  POINT not null comment '地理位置信息（经纬度）',
                        ip_address VARCHAR(45) comment '用户IP地址（IPv6兼容）',
                        is_test  boolean comment '是否是管理员（测试）账户' ,
@@ -13,17 +15,23 @@ CREATE TABLE users (
                        update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
 
 );
+
 create  index user_id_idx on users(user_id);
 create  index username_idx on users(username);
 create spatial index location_idx on users(location);
 
+alter table users add column phone varchar(50) UNIQUE comment '用户手机号';
+ALTER TABLE users
+    MODIFY COLUMN password VARCHAR(255) comment '密码（需加密处理）',
+    MODIFY COLUMN email VARCHAR(100) comment '邮箱';
+ALTER TABLE users ADD UNIQUE (phone);
 #改后缀加索引
 
 CREATE TABLE followers (
                            follower_id BIGINT comment '关注者ID',
                            followed_id BIGINT comment '被关注者ID',
                            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '关注时间',
-                           update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
+                           update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间',
                            PRIMARY KEY (follower_id, followed_id),
                            FOREIGN KEY (follower_id) REFERENCES users(user_id) ON DELETE CASCADE,
                            FOREIGN KEY (followed_id) REFERENCES users(user_id) ON DELETE CASCADE
