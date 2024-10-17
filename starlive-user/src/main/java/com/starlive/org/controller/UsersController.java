@@ -1,5 +1,7 @@
 package com.starlive.org.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.Vo.ExistVo;
 import com.starlive.org.Vo.UserVo;
 import com.starlive.org.result.Result;
@@ -16,6 +18,8 @@ import net.sf.jsqlparser.statement.select.KSQLWindow;
 import org.bouncycastle.cms.PasswordRecipient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.connection.ReturnType;
+import org.springframework.data.redis.core.RedisCallback;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.RequestAttributes;
@@ -93,9 +97,21 @@ public class UsersController {
                 Thread.currentThread().interrupt();
             } finally {
                 //释放锁，使用 Lua 脚本保证原子性
-                if (lockValue.equals(redisTemplate.opsForValue().get(lockKey))) {
-                    redisTemplate.delete(lockKey);
-                }
+                // Lua 脚本
+                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
+                        "return redis.call('del', KEYS[1]) " +
+                        "else return 0 end";
+
+                // 执行 Lua 脚本
+                redisTemplate.execute((RedisCallback<Long>) connection -> {
+                    return connection.eval(
+                            luaScript.getBytes(),           // Lua 脚本
+                            ReturnType.INTEGER,             // 返回类型
+                            1,                              // 键的数量
+                            lockKey.getBytes(),             // 锁的 Key
+                            lockValue.getBytes()            // 锁的 Value
+                    );
+                });
 
             }
         }
@@ -105,12 +121,18 @@ public class UsersController {
 
     @GetMapping("info")
     @Operation(summary = "用户信息")
-        public WebResult info(@RequestParam("tel") String phone) {
+    public WebResult info(@RequestParam("tel") String phone) throws JsonProcessingException {
         String cacheKey = "userinfo:" + phone;
-        UserVo userVo = (UserVo) redisTemplate.opsForValue().get(cacheKey);
-        if (userVo != null) {
-            return WebResultUtil.success(userVo);
+        ObjectMapper objectMapper = new ObjectMapper();
+        UserVo userVo=null;
+        String userVoJson = (String) redisTemplate.opsForValue().get(cacheKey);
+        if(userVoJson != null) {
+            userVo = objectMapper.readValue(userVoJson, UserVo.class);
+            if (userVo != null) {
+                return WebResultUtil.success(userVo);
+            }
         }
+
         String lockKey = "lockinfo:" + phone;
         String lockValue=UUID.randomUUID().toString();
         try {
@@ -122,10 +144,11 @@ public class UsersController {
                 }
                 userVo=usersService.getInfo(phone);
                 if(userVo==null) {
-                    redisTemplate.opsForValue().set(cacheKey, new UserVo(),10,TimeUnit.MINUTES);
+                    redisTemplate.opsForValue().set(cacheKey, new UserVo(),5,TimeUnit.MINUTES);
                     return WebResultUtil.failure("400","用户不存在");
                 }
-                redisTemplate.opsForValue().set(cacheKey, userVo, 60, TimeUnit.MINUTES);
+                userVoJson = objectMapper.writeValueAsString(userVo);
+                redisTemplate.opsForValue().set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
             }else {
                 for(int i=0;i<5;i++){
                     Thread.sleep(100);
@@ -138,10 +161,23 @@ public class UsersController {
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-        }finally {
-            if (lockValue.equals(redisTemplate.opsForValue().get(lockKey))) {
-                redisTemplate.delete(lockKey);
-            }
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        } finally {
+            // Lua 脚本
+            String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
+                    "return redis.call('del', KEYS[1]) " +
+                    "else return 0 end";
+            // 执行 Lua 脚本
+            redisTemplate.execute((RedisCallback<Long>) connection -> {
+                return connection.eval(
+                        luaScript.getBytes(),           // Lua 脚本
+                        ReturnType.INTEGER,             // 返回类型
+                        1,                              // 键的数量
+                        lockKey.getBytes(),             // 锁的 Key
+                        lockValue.getBytes()            // 锁的 Value
+                );
+            });
         }
 
 
