@@ -86,9 +86,8 @@ public class UsersController {
                         if (cacheValue != null && cacheValue == 1) {
                             return WebResultUtil.success(new ExistVo(cacheValue));
                         }
-
-                        return WebResultUtil.failure("500", "服务繁忙，请稍等");
                     }
+                    return WebResultUtil.failure("500", "服务繁忙，请稍等");
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
