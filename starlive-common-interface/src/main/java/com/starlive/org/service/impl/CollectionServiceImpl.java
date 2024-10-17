@@ -36,8 +36,6 @@ public class CollectionServiceImpl extends ServiceImpl<CollectionMapper, Collect
 
     @Override
     public FavoriteResult Collection(FavoriteRequest favoriteRequest) {
-
-
         Long userId = Long.parseLong(favoriteRequest.getUserId());
         int action = favoriteRequest.getAction();
         String type = favoriteRequest.getType();

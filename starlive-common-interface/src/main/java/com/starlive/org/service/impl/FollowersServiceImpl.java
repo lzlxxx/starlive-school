@@ -21,7 +21,6 @@ public class FollowersServiceImpl extends MppServiceImpl<FollowersMapper, Follow
     private UsersMapper usersMapper;
     @Override                                                     //被关注者
     public LikeAndFollowResult follow(FollowRequest followRequest) {
-        System.out.println("关注ing");
         //1.先判断是否已经关注
         //2.如果已经关注则取消关注
         //3.如果未关注则进行关注
