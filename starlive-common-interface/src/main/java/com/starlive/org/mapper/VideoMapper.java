@@ -1,0 +1,18 @@
+package com.starlive.org.mapper;
+
+import com.starlive.org.Pojo.Video;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+
+/**
+* @author nan
+* @description 针对表【video】的数据库操作Mapper
+* @createDate 2024-10-14 18:05:28
+* @Entity com.starlive.org.Pojo.Video
+*/
+public interface VideoMapper extends BaseMapper<Video> {
+
+}
+
+
+
+
