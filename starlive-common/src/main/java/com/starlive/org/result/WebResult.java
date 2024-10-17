@@ -34,7 +34,7 @@ public class WebResult<T> implements Serializable {
     /**
      * 响应数据
      */
-    private T data;
+    private T result;
 
     /**
      * 请求ID
