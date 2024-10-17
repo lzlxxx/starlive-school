@@ -2,6 +2,7 @@ package com.starlive.org.service.impl;
 
 import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.starlive.org.Vo.ExistVo;
 import com.starlive.org.Vo.UserVo;
 import com.starlive.org.entity.Followers;
 import com.starlive.org.entity.GeoPoint;
@@ -45,23 +46,23 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
     private String bucketName;
 
     @Override
-    public int exist(String phone) {
+    public ExistVo exist(String phone) {
 
 
-        Integer n=1,y=0;//存在1；不存在0
+        int n=1,y=0;//存在1；不存在0
 
         Random random=new Random();
         LambdaQueryWrapper<Users> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Users::getPhone, phone);
         Users u=baseMapper.selectOne(wrapper);
         if(u!=null){
-            return  n;
+            return  new ExistVo(n);
 
         }else {
             Users user = new Users();
             user.setPhone(phone);
             String name="用户"+random.nextInt(1000);
-            user.setUsername(phone);
+            user.setUsername(name);
             double longitude = 116.4074; // 示例经度
             double latitude = 39.9042;    // 示例纬度
 
@@ -73,7 +74,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
             followers.setFollowerId(u.getUserId());
             followers.setFollowedId(u.getUserId());
             followersMapper.insert(followers);
-            return  y;
+            return  new ExistVo(n);
         }
     }
 
@@ -145,7 +146,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                 // 返回文件的 URL
                 return url;
             }else {
-                return "error-图片格式不对";
+                return "error";
             }
 
         } catch (MinioException e) {

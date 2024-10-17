@@ -2,7 +2,7 @@ package com.starlive.org.mapper;
 
 import com.starlive.org.entity.Users;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.*;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -15,8 +15,17 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface UsersMapper extends BaseMapper<Users> {
+    @Insert("INSERT INTO users (username, location, create_time, update_time, phone) " +
+            "VALUES (#{username}, #{location, typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, NOW(), NOW(), #{phone})")
     void addUser(Users users);
+    @Select("SELECT user_id, username, password, email, phone, avatar_url, location, ip_address, is_test, bio, create_time, update_time " +
+            "FROM users WHERE user_id = #{userId}")
+    @Results({
+            @Result(property = "userId", column = "user_id", id = true),
+            @Result(property = "location", column = "location", typeHandler = com.starlive.org.handler.GeoPointTypeHandler.class)
+    })
     Users getUser(@Param("userId") Long userId);
+    @Update("UPDATE users SET avatar_url = #{url} WHERE user_id = #{userId}")
     int updateUser(@Param("userId") Long userId,@Param("url") String url);
 
 

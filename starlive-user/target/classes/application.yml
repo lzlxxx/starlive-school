@@ -17,11 +17,11 @@ spring:
       connection-timeout: 30000
 
 
-#  cloud:
-#    nacos:
-#      #        服务发现
-#      discovery:
-#        server-addr: localhost:8848
+  cloud:
+    nacos:
+      #        服务发现
+      discovery:
+        server-addr: localhost:8848
 
   data:
     redis:
@@ -35,6 +35,8 @@ spring:
           max-idle: 8
           min-idle: 0
           max-wait: -1ms
+cache:
+  ttl: 3600 # 缓存滞留时间 1小时
 
 
 mybatis-plus:

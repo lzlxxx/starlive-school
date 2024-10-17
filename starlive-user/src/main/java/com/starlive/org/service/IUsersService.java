@@ -1,5 +1,6 @@
 package com.starlive.org.service;
 
+import com.starlive.org.Vo.ExistVo;
 import com.starlive.org.Vo.UserVo;
 import com.starlive.org.entity.Users;
 import com.baomidou.mybatisplus.extension.service.IService;
@@ -15,7 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
  */
 public interface IUsersService extends IService<Users> {
 
-    int exist(String phone);
+    ExistVo exist(String phone);
 
 
     Users getUser(Long userId);
