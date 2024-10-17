@@ -1,7 +1,7 @@
 package com.starlive.org.Utils;
 
 
-import com.starlive.org.Pojo.GeoPoint;
+import com.starlive.org.pojo.GeoPoint;
 import com.vividsolutions.jts.geom.*;
 import com.vividsolutions.jts.geom.impl.CoordinateArraySequence;
 import com.vividsolutions.jts.geom.impl.CoordinateArraySequenceFactory;

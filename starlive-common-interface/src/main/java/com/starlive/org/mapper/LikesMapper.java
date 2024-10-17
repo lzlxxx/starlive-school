@@ -1,6 +1,6 @@
 package com.starlive.org.mapper;
 
-import com.starlive.org.Pojo.Likes;
+import com.starlive.org.pojo.Likes;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;

@@ -11,7 +11,9 @@
         <module name="starlive-framework" />
         <module name="starlive-chat" />
         <module name="starlive-gateway" />
+        <module name="starlive-user (1)" />
         <module name="starlive-test" />
+        <module name="starlive-user (2)" />
         <module name="starlive-live" />
         <module name="starlive-msg-provider" />
         <module name="starlive-common" />
@@ -22,13 +24,6 @@
         <sourceTestOutputDir name="../starlive-live/target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="starlive-user" />
-        <module name="starlive-user (2)" />
-      </profile>
-      <profile name="Annotation profile for starlive-user (1)" enabled="true">
-        <sourceOutputDir name="../starlive-user/target/generated-sources/annotations" />
-        <sourceTestOutputDir name="../starlive-user/target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <module name="starlive-user (1)" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>

@@ -5,54 +5,70 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="2024.10.02 合并web公用返回接口、时间戳，调整项目结构">
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/handler/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/FollowersService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/LiveLikeStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LikeService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/live-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/live-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/video-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/video-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Controller/FunctionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Controller/FunctionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/CollectionFolderInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/CollectionFolderInfo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FavoriteRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FavoriteRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FavoriteResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FavoriteResult.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FollowRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FollowRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/LikeAndFollowResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/LikeAndFollowResult.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/LikeRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/LikeRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/Result.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/Result.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Followers.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Followers.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/GeoPoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/GeoPoint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/LiveCount.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/LiveCount.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Location.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Location.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Video.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Video.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/FollowersService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/FollowersService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/FollowersServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/FollowersServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LikeServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LikeServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveCountServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveCountServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveLikeStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveLikeStrategy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/VideoLikeStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/VideoLikeStrategy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/VideoServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/VideoServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/LikeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/LikeService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/LiveCountService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/LiveCountService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/VideoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/VideoService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Controller/FunctionController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/CollectionFolderInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/CollectionFolderInfo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FavoriteRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/FavoriteRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FavoriteResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/FavoriteResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/FollowRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/FollowRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/LikeAndFollowResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/LikeAndFollowResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/LikeRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/LikeRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Dto/Result.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Collection.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Collection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/CollectionFolder.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/CollectionFolder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Followers.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Followers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/GeoPoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/GeoPoint.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Likes.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Likes.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/LiveCount.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/LiveCount.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Location.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Location.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Users.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Users.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Pojo/Video.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Video.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/CollectionFolderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionFolderService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/CollectionService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/FollowersService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/CollectionFolderServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/CollectionFolderServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/CollectionServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/CollectionServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/FollowersServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/FollowersServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LikeServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/LikeServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LikesServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/LikesServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveCountServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/LiveCountServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveLikeStrategy.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/LiveServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/LiveServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/UsersServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/UsersServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/VideoLikeStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/VideoLikeStrategy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/Impl/VideoServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/Impl/VideoServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/LikeService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/LikesService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LikesService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/LiveCountService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LiveCountService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/UsersService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/UsersService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Service/VideoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/VideoService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/StarliveCommonInterfaceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/StarliveCommonInterfaceApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Utils/GeoPointConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/Utils/GeoPointConverter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/handler/GeoPointTypeHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/handler/GeoPointTypeHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionFolderMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionFolderMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/FollowersMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/FollowersMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LikesMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LikesMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LiveCountMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LiveCountMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/UsersMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/UsersMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/VideoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/VideoMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/CollectionFolderMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/CollectionFolderMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/CollectionMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/CollectionMapper.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/FollowersMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/FollowersMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/LikesMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/LikesMapper.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/LiveCountMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/LiveCountMapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/VideoMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/VideoMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/UsersMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/mapper/UsersMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/static/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/static/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/test/java/com/starlive/org/StarliveCommonInterfaceApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/test/java/com/starlive/org/StarliveCommonInterfaceApplicationTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/target/classes/com/easyarch/starlive/project/starliveframework/StarliveFrameworkApplication.class" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,7 +114,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="ad99978587479c736fee741ed631edde25bbbcba" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -290,6 +306,9 @@
       <recent name="com.starlive.org.service" />
       <recent name="com.starlive.org.util" />
     </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.starlive.org.handler" />
+    </key>
   </component>
   <component name="RubyModuleManagerSettings">
     <option name="blackListedRootsPaths">
@@ -445,6 +464,8 @@
       </method>
     </configuration>
     <configuration name="StarliveCommonInterfaceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="1.8" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <module name="starlive-common-interface" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveCommonInterfaceApplication" />
       <extension name="coverage">
@@ -521,7 +542,7 @@
       </method>
     </configuration>
     <configuration name="StarliveLiveApplication (6)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="starlive-user (2)" />
+      <module name="starlive-user (1)" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveLiveApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -563,7 +584,7 @@
       </method>
     </configuration>
     <configuration name="StarliveUserApplication (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="starlive-user (1)" />
+      <module name="starlive-user (2)" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveUserApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -638,8 +659,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Spring Boot.StarliveCommonInterfaceApplication" />
-        <item itemvalue="JUnit.StarliveCommonInterfaceApplicationTests.hello" />
         <item itemvalue="JUnit.TestServiceTest.testRedisUtil (1)" />
+        <item itemvalue="JUnit.StarliveCommonInterfaceApplicationTests.hello" />
         <item itemvalue="Docker.resources.redis: Compose Deployment" />
         <item itemvalue="Docker.resources.nacos: Compose Deployment" />
       </list>
@@ -754,6 +775,8 @@
       <workItem from="1729141360266" duration="1844000" />
       <workItem from="1729143302362" duration="590000" />
       <workItem from="1729144021294" duration="407000" />
+      <workItem from="1729184288308" duration="302000" />
+      <workItem from="1729184600160" duration="1415000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />

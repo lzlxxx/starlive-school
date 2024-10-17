@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.starlive.org.mapper.LiveCountMapper">
 
-    <resultMap id="BaseResultMap" type="com.starlive.org.Pojo.LiveCount">
+    <resultMap id="BaseResultMap" type="com.starlive.org.pojo.LiveCount">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="roomId" column="room_id" jdbcType="BIGINT"/>
             <result property="userId" column="user_id" jdbcType="BIGINT"/>

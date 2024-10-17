@@ -20,7 +20,6 @@ class StarliveCommonInterfaceApplicationTests {
     @Test
    public void hello(){
 
-     usersMapper.FindUserById((long)1);
      usersMapper.UpdateFollowersCountById((long)1,(long)2);
     }
 

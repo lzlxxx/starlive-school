@@ -1,7 +1,7 @@
 package com.starlive.org.mapper;
 
-import com.starlive.org.Dto.CollectionFolderInfo;
-import com.starlive.org.Pojo.CollectionFolder;
+import com.starlive.org.vo.CollectionFolderInfo;
+import com.starlive.org.pojo.CollectionFolder;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;

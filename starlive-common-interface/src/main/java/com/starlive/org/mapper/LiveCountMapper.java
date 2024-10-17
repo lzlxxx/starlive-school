@@ -1,6 +1,6 @@
 package com.starlive.org.mapper;
 
-import com.starlive.org.Pojo.LiveCount;
+import com.starlive.org.pojo.LiveCount;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 

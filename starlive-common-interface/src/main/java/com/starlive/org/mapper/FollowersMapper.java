@@ -1,7 +1,7 @@
 package com.starlive.org.mapper;
 
 import com.github.jeffreyning.mybatisplus.base.MppBaseMapper;
-import com.starlive.org.Pojo.Followers;
+import com.starlive.org.pojo.Followers;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 

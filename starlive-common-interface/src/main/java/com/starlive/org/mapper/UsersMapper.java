@@ -1,6 +1,6 @@
 package com.starlive.org.mapper;
 
-import com.starlive.org.Pojo.Users;
+import com.starlive.org.pojo.Users;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -15,10 +15,7 @@ import org.apache.ibatis.annotations.Update;
 */
 @Mapper
 public interface UsersMapper extends BaseMapper<Users> {
-//      @Select("  SELECT user_id, username, password, email,avatar_url, location, ip_address, is_test, bio, create_time, update_time, followers_count\n" +
-//              "        FROM users\n" +
-//              "        WHERE user_id = #{userId}")
-//      public Users FindUserById(Long userId);
+
       @Update("update users set followers_count =#{count} where user_id = #{userId}")
       public  void UpdateFollowersCountById(@Param("userId") Long userId,@Param("count") Long count);
 }
