@@ -1,4 +1,4 @@
-package com.starlive.org.Utils;
+package com.starlive.org.utils;
 
 
 import com.starlive.org.pojo.GeoPoint;

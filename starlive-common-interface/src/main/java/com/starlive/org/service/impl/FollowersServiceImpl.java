@@ -1,4 +1,4 @@
-package com.starlive.org.service.Impl;
+package com.starlive.org.service.impl;
 import com.github.jeffreyning.mybatisplus.service.MppServiceImpl;
 import com.starlive.org.dto.FollowRequest;
 import com.starlive.org.vo.LikeAndFollowResult;

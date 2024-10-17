@@ -1,4 +1,4 @@
-package com.starlive.org.service.Impl;
+package com.starlive.org.service.impl;
 
 import com.starlive.org.vo.LikeAndFollowResult;
 import com.starlive.org.dto.LikeRequest;

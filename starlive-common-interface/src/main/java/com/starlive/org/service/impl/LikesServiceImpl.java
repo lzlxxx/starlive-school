@@ -1,4 +1,4 @@
-package com.starlive.org.service.Impl;
+package com.starlive.org.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.starlive.org.pojo.Likes;

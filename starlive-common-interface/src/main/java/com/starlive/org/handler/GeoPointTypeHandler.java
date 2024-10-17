@@ -2,7 +2,7 @@ package com.starlive.org.handler;
 
 
 import com.starlive.org.pojo.GeoPoint;
-import com.starlive.org.Utils.GeoPointConverter;
+import com.starlive.org.utils.GeoPointConverter;
 import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.MappedTypes;

@@ -5,7 +5,7 @@ import com.starlive.org.result.WebResult;
 import com.starlive.org.result.WebResultUtil;
 import com.starlive.org.service.*;
 
-import com.starlive.org.service.Impl.LikeServiceImpl;
+import com.starlive.org.service.impl.LikeServiceImpl;
 import com.starlive.org.vo.CollectionFolderInfo;
 import com.starlive.org.vo.FavoriteResult;
 import com.starlive.org.vo.LikeAndFollowResult;
