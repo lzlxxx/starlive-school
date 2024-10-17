@@ -8,6 +8,7 @@ CREATE TABLE users (
                        location  POINT not null comment '地理位置信息（经纬度）',
                        ip_address VARCHAR(45) comment '用户IP地址（IPv6兼容）',
                        is_test  boolean comment '是否是管理员（测试）账户' ,
+                       followers_count BIGINT DEFAULT 0 COMMENT '粉丝数',
                        bio TEXT comment '用户简介',
                        create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '注册时间',
                        update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
@@ -22,8 +23,9 @@ create spatial index location_idx on users(location);
 CREATE TABLE followers (
                            follower_id BIGINT comment '关注者ID',
                            followed_id BIGINT comment '被关注者ID',
+                           status TINYINT DEFAULT 1 COMMENT '关注状态，1表示关注，0表示取消关注',
                            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '关注时间',
-                           update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间'
+                           update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP comment '更新时间',
                            PRIMARY KEY (follower_id, followed_id),
                            FOREIGN KEY (follower_id) REFERENCES users(user_id) ON DELETE CASCADE,
                            FOREIGN KEY (followed_id) REFERENCES users(user_id) ON DELETE CASCADE
@@ -56,4 +58,38 @@ CREATE TABLE user_data (
                            data JSON comment '使用JSON格式存储用户动态数据',
                            FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
-create  index user_id_idx on user_data(user_id)
+create  index user_id_idx on user_data(user_id);
+CREATE TABLE collection_folder (
+                                    folder_id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '收藏夹的唯一标识符',
+                                    user_id BIGINT NOT NULL COMMENT '用户ID',
+                                    collection_count INT DEFAULT 0 COMMENT '收藏夹中收藏内容的数量',
+                                    folder_name VARCHAR(255) NOT NULL DEFAULT '默认收藏夹' COMMENT '收藏夹名称',
+                                    folder_type ENUM('video', 'live') NOT NULL DEFAULT 'video' COMMENT '收藏夹类型，video 表示仅存视频，live 表示仅存直播',
+                                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+                                    UNIQUE (user_id, folder_name),
+                                    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+
+);
+CREATE TABLE collection (
+                            collection_id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '收藏记录的唯一标识符',
+                            user_id BIGINT NOT NULL COMMENT '用户ID',
+                            content_id BIGINT NOT NULL COMMENT '视频或直播的唯一标识符',
+                            content_type ENUM('video', 'live') NOT NULL DEFAULT 'video' COMMENT '内容类型，区分是视频还是直播间',
+                            folder_id BIGINT NOT NULL COMMENT '收藏夹ID，指向用户收藏夹表',
+                            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+                            FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+                            FOREIGN KEY (folder_id) REFERENCES collection_folder(folder_id) ON DELETE CASCADE,
+                            UNIQUE INDEX unique_collection (user_id, content_id, folder_id, content_type)
+);
+CREATE TABLE likes (
+         like_id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '点赞记录的唯一标识符',
+         user_id BIGINT NOT NULL COMMENT '用户ID',
+         content_id BIGINT NOT NULL COMMENT '视频ID',
+         status TINYINT DEFAULT 1 COMMENT '点赞状态默认为1点赞',
+         create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '点赞时间',
+         FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+         UNIQUE INDEX unique_like (user_id, content_id)
+     );
+
+

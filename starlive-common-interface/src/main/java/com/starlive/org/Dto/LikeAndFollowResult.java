@@ -5,11 +5,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
 
-@Component
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class LikeResult {
-    public String likeCount;//点赞总数
-    public boolean status;//用户的点赞状态
+public class LikeAndFollowResult {
+    private Object likeCount;//点赞 关注 总数
+    private boolean status;//用户的点赞 关注状态
 }

@@ -1,4 +1,4 @@
-package com.starlive.org.Pojo;
+package com.starlive.org.Dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 //                "contentId": "abc123",          // 点赞对象的ID
 //                "userId": "user456",            // 用户ID（可选）
 //
-@Component
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
@@ -19,4 +19,5 @@ public class Result<T> {
     public T data;
     public String message;
     public String code;
+
 }

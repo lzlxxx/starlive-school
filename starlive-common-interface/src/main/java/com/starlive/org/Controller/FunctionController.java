@@ -1,25 +1,53 @@
 package com.starlive.org.Controller;
 
-import com.starlive.org.Pojo.LikeRequest;
-import com.starlive.org.Pojo.Result;
-import com.starlive.org.Service.LikeServiceRegistry;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.starlive.org.Dto.*;
+import com.starlive.org.Service.*;
+
+import com.starlive.org.Service.Impl.LikeServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/function")
-public class LikeController {
-   @GetMapping("/xxx")
-    public Result xxx(@RequestBody LikeRequest likeRequest) {
+@Validated
+public class FunctionController {
+
+    @Autowired
+    public VideoService videoService;
+    @Autowired
+    public LiveCountService liveCountService;
+    @Autowired
+    public FollowersService followService;
+    @Autowired
+    public CollectionService collectionService;
+    @Autowired
+    public CollectionFolderService collectionFolderService;
+    @Autowired
+    public LikeServiceImpl likeService;
+   @PostMapping("/like")
+    public Result<LikeAndFollowResult> like(@RequestBody LikeRequest likeRequest) {
        String userId = likeRequest.getUserId();
        String contentId = likeRequest.getContentId();
        int isCancel = likeRequest.getIsCancel();
        int num = likeRequest.getNum();
        String type = likeRequest.getType();
-       return  LikeServiceRegistry.serviceMap.get(type).Likes(contentId, num, isCancel);
+       return likeService.Likes(Long.parseLong(userId),contentId, num, isCancel,type);
     }
-
+    @PostMapping("/follow")
+   public Result<LikeAndFollowResult> follow(@RequestBody FollowRequest followRequest) {
+       String userId = followRequest.getUserId();
+       String authorId = followRequest.getAuthorId();
+       return followService.follow(userId, authorId);
+    }
+    @PostMapping("/favorite")
+    public Result<FavoriteResult> favorite(@RequestBody FavoriteRequest favoriteRequest){
+       return collectionService.Collection(favoriteRequest);
+    }
+    @PostMapping("/getList")
+    public Result<List<CollectionFolderInfo>> getCollectionFolderList(String userId){
+       return collectionFolderService.getCollectionFolderList(Long.parseLong(userId.trim()));
+    }
 }

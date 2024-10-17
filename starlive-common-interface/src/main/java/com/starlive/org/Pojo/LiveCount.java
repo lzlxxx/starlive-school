@@ -24,21 +24,26 @@ public class LiveCount implements Serializable {
     /**
      * ç›´æ’­é—´id
      */
+
+    @TableField("room_id")
     private Long roomId;
 
     /**
      * ä¸»æ’­id
      */
+    @TableField("user_id")
     private Long userId;
 
     /**
      * è§‚çœ‹äººæ•°å³°å€¼
      */
+    @TableField("max_people")
     private Long maxPeople;
 
     /**
      * ç›´æ’­é—´ç‚¹èµžæ€»æ•°
      */
+    @TableField("live_likes")
     private Long liveLikes;
 
     /**
@@ -49,22 +54,32 @@ public class LiveCount implements Serializable {
     /**
      * ç‚¹å‡»å•†å“é“¾æŽ¥æ€»æ•°
      */
+    @TableField("click_commodity")
     private Long clickCommodity;
 
     /**
      * ç‚¹å‡»æ´»åŠ¨é“¾æŽ¥æ€»æ•°
      */
+    @TableField("click_activity")
     private Long clickActivity;
 
     /**
      * å¼€æ’­æ—¶é—´
      */
+    @TableField("create_time")
     private Date createTime;
 
     /**
      * ä¸‹æ’­æ—¶é—´
      */
+    @TableField("update_time")
     private Date updateTime;
+
+    /**
+     * 
+     */
+    @TableField("live_follows")
+    private Long liveFollows;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;

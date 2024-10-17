@@ -1,0 +1,25 @@
+package com.starlive.org.mapper;
+
+import com.starlive.org.Pojo.Collection;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+
+/**
+* @author nan
+* @description 针对表【collection】的数据库操作Mapper
+* @createDate 2024-10-15 09:20:24
+* @Entity com.starlive.org.Pojo.Collection
+*/
+@Mapper
+public interface CollectionMapper extends BaseMapper<Collection> {
+    @Select("select collection_id , user_id ,content_id ,content_type ,folder_id ,create_time  from collection where collection_id = #{collectionId}")
+    public Collection getByContentId(Long contentId);
+    @Delete("delete from collection where content_id = #{contentId}")
+    public void deleteByContentId(Long contentId);
+}
+
+
+
+

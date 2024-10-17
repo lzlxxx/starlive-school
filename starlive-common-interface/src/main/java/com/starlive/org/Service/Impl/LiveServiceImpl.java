@@ -1,4 +1,7 @@
 package com.starlive.org.Service.Impl;
 
-public class LiveServiceImpl {
-}
+import org.springframework.stereotype.Service;
+
+@Service
+public class LiveServiceImpl  {}
+

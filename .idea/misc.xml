@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="FrameworkDetectionExcludesConfiguration">
@@ -19,6 +18,8 @@
         <option value="$PROJECT_DIR$/starlive-msg-interface/pom.xml" />
         <option value="$PROJECT_DIR$/starlive-msg/pom.xml" />
         <option value="$PROJECT_DIR$/starlive-common/RedisUtils/pom.xml" />
+        <option value="$PROJECT_DIR$/starlive-common-interface/pom.xml" />
+        <option value="$PROJECT_DIR$/starlive-common-interface1/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

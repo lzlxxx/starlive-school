@@ -1,4 +1,4 @@
-package com.starlive.org.Pojo;
+package com.starlive.org.Dto;
 
 
 import lombok.AllArgsConstructor;
@@ -10,11 +10,11 @@ import org.springframework.stereotype.Component;
 //        "userId": "string",  // 用户ID
 //        "authorId": "string", // 被关注ID
 //        }
-@Component
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class FollowRequest {
-    public String userId;
-    public String authorId;
+    private String userId;
+    private String authorId;
 }

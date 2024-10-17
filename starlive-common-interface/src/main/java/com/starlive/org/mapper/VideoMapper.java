@@ -2,6 +2,7 @@ package com.starlive.org.mapper;
 
 import com.starlive.org.Pojo.Video;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
 * @author nan
@@ -9,6 +10,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 * @createDate 2024-10-14 18:05:28
 * @Entity com.starlive.org.Pojo.Video
 */
+@Mapper
 public interface VideoMapper extends BaseMapper<Video> {
 
 }

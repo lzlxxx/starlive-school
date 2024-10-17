@@ -1,4 +1,4 @@
-package com.starlive.org.Pojo;
+package com.starlive.org.Dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,9 +15,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LikeRequest {
-    public String userId;//用户ID
-    public String contentId;//视频或直播ID
-    public int isCancel;//是否取消   0是1否
-    public int num;//点赞数     直播可以多个   视频默认为1
-    public String type;//类型，"video" 或 "live"
+    private String userId;//用户ID
+    private String contentId;//视频或直播ID
+    private int isCancel;//是否取消   0是1否   0不点赞  1点赞
+    private int num;//点赞数     直播可以多个   视频默认为1
+    private String type;//类型，"video" 或 "live"
 }
