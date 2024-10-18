@@ -1,4 +1,4 @@
-package com.starlive.org.Vo;
+package com.starlive.org.vo;
 
 import lombok.Data;
 

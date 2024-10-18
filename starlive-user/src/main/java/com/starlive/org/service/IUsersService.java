@@ -1,7 +1,8 @@
 package com.starlive.org.service;
 
-import com.starlive.org.Vo.ExistVo;
-import com.starlive.org.Vo.UserVo;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.starlive.org.vo.ExistVo;
+import com.starlive.org.vo.UserVo;
 import com.starlive.org.entity.Users;
 import com.baomidou.mybatisplus.extension.service.IService;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,9 +22,9 @@ public interface IUsersService extends IService<Users> {
 
     Users getUser(Long userId);
 
-    UserVo getInfo(String phone);
+    UserVo getInfo(String phone) throws JsonProcessingException;
 
-    void changName(String userId, String newName);
+    String changName(String userId, String newName);
 
     String uploadImage(MultipartFile file,Long userId);
 }

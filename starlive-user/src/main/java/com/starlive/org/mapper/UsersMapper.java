@@ -15,6 +15,13 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface UsersMapper extends BaseMapper<Users> {
+
+    @Select("select * from users where phone=#{phone}")
+    Users selectByPhone(@Param("phone") String phone);
+
+    @Select("select * from users where user_id=#{userId};")
+    Users selectByUserId(@Param("userId") Long userId);
+
     @Insert("INSERT INTO users (username, location, create_time, update_time, phone) " +
             "VALUES (#{username}, #{location, typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, NOW(), NOW(), #{phone})")
     void addUser(Users users);
@@ -25,8 +32,12 @@ public interface UsersMapper extends BaseMapper<Users> {
             @Result(property = "location", column = "location", typeHandler = com.starlive.org.handler.GeoPointTypeHandler.class)
     })
     Users getUser(@Param("userId") Long userId);
+
+    @Update("update users set username= #{username} where user_id = #{userId}")
+    void updateUserName(@Param("username") String username, @Param("userId") Long userId);
+
     @Update("UPDATE users SET avatar_url = #{url} WHERE user_id = #{userId}")
-    int updateUser(@Param("userId") Long userId,@Param("url") String url);
+    void updateUserUrl(@Param("userId") Long userId, @Param("url") String url);
 
 
 }
