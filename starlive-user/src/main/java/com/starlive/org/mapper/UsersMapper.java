@@ -16,10 +16,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UsersMapper extends BaseMapper<Users> {
 
-    @Select("select * from users where phone=#{phone}")
+    @Select("select user_id,username,password,email,avatar_url,location,ip_address,is_test,bio,create_time,update_time,phone from users where phone=#{phone}")
     Users selectByPhone(@Param("phone") String phone);
 
-    @Select("select * from users where user_id=#{userId};")
+    @Select("select user_id,username,password,email,avatar_url,location,ip_address,is_test,bio,create_time,update_time,phone from users where user_id=#{userId};")
     Users selectByUserId(@Param("userId") Long userId);
 
     @Insert("INSERT INTO users (username, location, create_time, update_time, phone) " +
