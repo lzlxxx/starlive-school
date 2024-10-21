@@ -1,6 +1,7 @@
 package com.starlive.org;
 
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.starlive.org.service.IUsersService;
 import org.junit.jupiter.api.Test;
 import org.mybatis.spring.annotation.MapperScan;
@@ -24,12 +25,12 @@ public class StarliveUserTests {
         System.out.println(usersService.getUser(7L).getLocation());
     }
     @Test
-    public void test2() {
+    public void test2() throws JsonProcessingException {
         System.out.println(usersService.getInfo("1254554456"));
     }
     @Test
-    public void test3() {
-        usersService.changName("1254554456","zhangsan");
+    public void test3() throws JsonProcessingException {
+        usersService.changeName("1254554456","zhangsan");
         System.out.println(usersService.getInfo("1254554456"));
     }
 

@@ -24,7 +24,7 @@ public interface IUsersService extends IService<Users> {
 
     UserVo getInfo(String phone) throws JsonProcessingException;
 
-    String changName(String userId, String newName);
+    String changeName(String userId, String newName) throws JsonProcessingException;
 
     String uploadImage(MultipartFile file,Long userId);
 }

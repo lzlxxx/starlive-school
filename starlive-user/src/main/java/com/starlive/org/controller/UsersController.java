@@ -72,8 +72,8 @@ public class UsersController {
 
     @GetMapping("change/name")
     @Operation(summary = "修改用户名")
-    public WebResult changeName(@RequestParam("userId") String userId,@RequestParam("newName") String newName) {
-        String code=usersService.changName(userId,newName);
+    public WebResult changeName(@RequestParam("userId") String userId,@RequestParam("newName") String newName) throws JsonProcessingException {
+        String code=usersService.changeName(userId,newName);
         if(code.equals("200")){
             return WebResultUtil.success();
         }else {

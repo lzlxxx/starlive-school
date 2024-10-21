@@ -174,16 +174,20 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                     }
                     //3.从数据库获取
                     Users u=baseMapper.selectByPhone(phone);
-                    Long id=u.getUserId();
-                    Followers followers=followersMapper.selectFollowers(id);
-                    if(followers != null) {
-                        userVo = new UserVo();
-                        userVo.setUserName(u.getUsername());
-                        userVo.setUserId(u.getUserId());
-                        userVo.setFollowedId(followers.getFollowerId());
-                        userVo.setBio(u.getBio());
-                        userVoJson = objectMapper.writeValueAsString(userVo);
-                        redisTemplate.opsForValue().set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
+                    if(u!=null) {
+                        Long id=u.getUserId();
+                        Followers followers=followersMapper.selectFollowers(id);
+                        if(followers != null) {
+                            userVo = new UserVo();
+                            userVo.setUserName(u.getUsername());
+                            userVo.setUserId(u.getUserId());
+                            userVo.setFollowedId(followers.getFollowerId());
+                            userVo.setBio(u.getBio());
+                            userVoJson = objectMapper.writeValueAsString(userVo);
+                            redisTemplate.opsForValue().set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
+                    }
+                        else return null;
+
                     }
 
                 }else {
@@ -221,25 +225,54 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
     }
 
     @Override
-    public String changName(String userId, String newName) {
-        Long id=  Long.parseLong(userId);
-        Users user=baseMapper.selectByUserId(id);
-        if(user!=null){
-            baseMapper.updateUserName(newName,id);
-            return "200";
-        }else {
-            return "400";
+    public String changeName(String userId, String newName) throws JsonProcessingException {
+        ObjectMapper objectMapper = new ObjectMapper();
+        Long id = Long.parseLong(userId);
+
+        // 1.查询用户
+        Users user = baseMapper.selectByUserId(id);
+        if (user == null) {
+            return "400"; // 用户不存在，直接返回
         }
 
+        // 2.更新用户名
+        baseMapper.updateUserName(newName, id);
 
+        // 通过新名字查询用户
+        user = baseMapper.selectByUserId(id);
+        if (user == null) {
+            return "400"; // 更新失败或用户未找到，直接返回
+        }
+
+        // 查询关注者
+        Followers followers = followersMapper.selectFollowers(id);
+        UserVo userVo = new UserVo();
+        if (followers == null) {
+            userVo.setFollowedId(0L); ; // 没有找到关注信息，返回0ID
+        }
+
+        // 构造 UserVo 并缓存到 Redis
+
+        userVo.setFollowedId(followers.getFollowerId());
+        userVo.setBio(user.getBio());
+        userVo.setUserName(user.getUsername());
+        userVo.setUserId(user.getUserId());
+
+        String cacheKey = "userinfo:" + user.getPhone();
+        String userVoJson = objectMapper.writeValueAsString(userVo);
+        redisTemplate.opsForValue().set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
+
+        return "200";
     }
+
+
 
 
     @Override
     public String uploadImage(MultipartFile file,Long userId) {
         try {
 
-            if("image/png".equals(file.getContentType())||"image/jpeg".equals(file.getContentType())){
+            if("image/png".equals(file.getContentType())||"image/jpeg".equals(file.getContentType())||"image/jpg".equals(file.getContentType())){
                 // 1.生成唯一文件名
                 String dateDir = DateUtil.format(new Date(), "yyyyMMdd");
                 String uFileName = dateDir+"/"+UUID.randomUUID().toString().replace("-", "") + "_" + file.getOriginalFilename();
