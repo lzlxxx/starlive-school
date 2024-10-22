@@ -26,7 +26,7 @@ public final class WebResultUtil {
     public static <T> WebResult<T> success(T data) {
         return new WebResult<T>()
                 .setCode(WebResult.SUCCESS_CODE)
-                .setData(data);
+                .setResult(data);
     }
 
     /**
