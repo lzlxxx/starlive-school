@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.result.WebResultUtil;
+import com.starlive.org.util.RedisUtil;
 import com.starlive.org.vo.ExistVo;
 import com.starlive.org.vo.UserVo;
 import com.starlive.org.entity.Followers;
@@ -49,7 +50,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
     private FollowersMapper followersMapper;
 
     @Autowired
-    private RedisTemplate redisTemplate;
+    private RedisUtil redisUtil;
 
     @Autowired
     private MinioClient minioClient;
@@ -65,19 +66,19 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
 
         String cacheKey = "user:" + phone;
         //1.从缓存获取手机号是否存在
-        Integer cacheValue = (Integer) redisTemplate.opsForValue().get(cacheKey);
+        Integer cacheValue = (Integer) redisUtil.get(cacheKey);
         if (cacheValue != null && cacheValue == 1) {
             return new ExistVo(cacheValue);
         }else {
             //  2.防止缓存击穿，尝试获取分布式锁
             String lockKey = "lock:" + phone;
             String lockValue = UUID.randomUUID().toString();
-            Boolean isLockAcquired = redisTemplate.opsForValue().setIfAbsent(lockKey, lockValue, 10, TimeUnit.SECONDS); // 10秒锁定
+            Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey,lockValue,10,TimeUnit.MINUTES); // 10秒锁定
 
             try {
                 if (Boolean.TRUE.equals(isLockAcquired)) {
                     // 3.再次检查缓存，双重检查，防止多个线程等待锁之后重复查询数据库
-                    cacheValue = (Integer) redisTemplate.opsForValue().get(cacheKey);
+                    cacheValue = (Integer) redisUtil.get(cacheKey);
                     if (cacheValue != null && cacheValue != 0) {
                         return new ExistVo(cacheValue);
                     }
@@ -86,7 +87,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                     if (u != null) {
                         phoneExist = 1;
                         //  5.将结果写入缓存，并设置缓存时间
-                        redisTemplate.opsForValue().set(cacheKey, phoneExist, 60, TimeUnit.MINUTES);
+                        redisUtil.set(cacheKey, phoneExist, 60, TimeUnit.MINUTES);
                     }else {
                         //6.用户不存在，创建用户
                         Users user = new Users();
@@ -105,14 +106,14 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                         followers.setFollowedId(u.getUserId());
                         followersMapper.insertFollowers(followers);
                         phoneExist = 1;
-                        redisTemplate.opsForValue().set(cacheKey, phoneExist, 60, TimeUnit.MINUTES);
+                        redisUtil.set(cacheKey, phoneExist, 60, TimeUnit.MINUTES);
                     }
                     return new ExistVo(phoneExist);
                 } else {
                     //  7.如果获取锁失败，短暂休眠后重试从缓存获取
                     for (int i = 0; i < 5; i++) {
                         Thread.sleep(100);
-                        cacheValue = (Integer) redisTemplate.opsForValue().get(cacheKey);
+                        cacheValue = (Integer) redisUtil.get(cacheKey);
                         if (cacheValue != null && cacheValue == 1) {
                             return new ExistVo(cacheValue);
                         }
@@ -129,15 +130,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                         "else return 0 end";
 
                 // 执行 Lua 脚本
-                redisTemplate.execute((RedisCallback<Long>) connection -> {
-                    return connection.eval(
-                            luaScript.getBytes(),           // Lua 脚本
-                            ReturnType.INTEGER,             // 返回类型
-                            1,                              // 键的数量
-                            lockKey.getBytes(),             // 锁的 Key
-                            lockValue.getBytes()            // 锁的 Value
-                    );
-                });
+                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
             }
             return new ExistVo(phoneExist);
         }
@@ -155,7 +148,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
         ObjectMapper objectMapper = new ObjectMapper();
         UserVo userVo=null;
         //1.从缓存获取
-        String userVoJson = (String) redisTemplate.opsForValue().get(cacheKey);
+        String userVoJson = (String) redisUtil.get(cacheKey);
         if(userVoJson != null) {
             userVo = objectMapper.readValue(userVoJson, UserVo.class);
             if (userVo != null) {
@@ -166,9 +159,9 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
             String lockKey = "lockinfo:" + phone;
             String lockValue=UUID.randomUUID().toString();
             try {
-                Boolean isLockAcquired = redisTemplate.opsForValue().setIfAbsent(lockKey, lockValue, 10, TimeUnit.SECONDS);
+                Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 10, TimeUnit.SECONDS);
                 if (Boolean.TRUE.equals(isLockAcquired)) {
-                    userVo=(UserVo) redisTemplate.opsForValue().get(cacheKey);
+                    userVo=(UserVo) redisUtil.get(cacheKey);
                     if (userVo != null) {
                         return userVo;
                     }
@@ -184,7 +177,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                             userVo.setFollowedId(followers.getFollowerId());
                             userVo.setBio(u.getBio());
                             userVoJson = objectMapper.writeValueAsString(userVo);
-                            redisTemplate.opsForValue().set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
+                            redisUtil.set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
                     }
                         else return null;
 
@@ -193,7 +186,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                 }else {
                     for(int i=0;i<5;i++){
                         Thread.sleep(100);
-                        userVo=(UserVo) redisTemplate.opsForValue().get(cacheKey);
+                        userVo=(UserVo)redisUtil.get(cacheKey);
                         if (userVo != null) {
                             return userVo;
                         }
@@ -210,15 +203,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                         "return redis.call('del', KEYS[1]) " +
                         "else return 0 end";
                 // 执行 Lua 脚本
-                redisTemplate.execute((RedisCallback<Long>) connection -> {
-                    return connection.eval(
-                            luaScript.getBytes(),           // Lua 脚本
-                            ReturnType.INTEGER,             // 返回类型
-                            1,                              // 键的数量
-                            lockKey.getBytes(),             // 锁的 Key
-                            lockValue.getBytes()            // 锁的 Value
-                    );
-                });
+                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
             }
         }
         return userVo;
@@ -260,7 +245,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
 
         String cacheKey = "userinfo:" + user.getPhone();
         String userVoJson = objectMapper.writeValueAsString(userVo);
-        redisTemplate.opsForValue().set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
+        redisUtil.set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
 
         return "200";
     }
