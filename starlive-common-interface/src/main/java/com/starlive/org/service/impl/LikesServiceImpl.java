@@ -21,12 +21,8 @@ public class LikesServiceImpl extends ServiceImpl<LikesMapper, Likes> implements
 private LikesMapper likesMapper;
     @Override
     public void addLikes(Long userId, Long contentId) {
-        Likes likes = new Likes();
-        likes.setUserId(userId);
-        likes.setContentId(contentId);
-        likes.setStatus(1);
-        likes.setCreateTime(new Date());
-        likesMapper.insert(likes);
+        //更新点赞表中的点赞记录：用户点赞了哪些视频
+        likesMapper.insertLikes(userId,contentId,1,new Date());//mapper里实现
     }
     @Override
     public void deleteLikes(Long userId, Long contentId) {

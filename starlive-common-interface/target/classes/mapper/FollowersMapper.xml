@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.starlive.org.mapper.FollowersMapper">
-<select id="findByDoubleId" resultType="com.starlive.org.pojo.Followers">
-#     select follower_id, followed_id, status, create_time, update_time from followers where follower_id = #{userId} and followed_id = #{authorId}
-</select>
-</mapper>

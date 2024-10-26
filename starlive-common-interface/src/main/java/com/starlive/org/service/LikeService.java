@@ -5,5 +5,5 @@ import com.starlive.org.dto.LikeRequest;
 
 
 public interface LikeService {
-    public LikeAndFollowResult Likes(LikeRequest likeRequest);
+    public void Likes(LikeRequest likeRequest);
 }

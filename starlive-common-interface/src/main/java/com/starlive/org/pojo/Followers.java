@@ -1,9 +1,7 @@
 package com.starlive.org.pojo;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -26,15 +24,15 @@ public class Followers implements Serializable {
     /**
      * 关注者ID
      */
-    @TableField("follower_id")
-    @MppMultiId
+    @TableId(value = "follower_id", type =IdType.INPUT)
+//    @MppMultiId
     private Long followerId;
 
     /**
      * 被关注者ID
      */
-    @TableField("followed_id")
-    @MppMultiId
+    @TableField(value = "followed_id",insertStrategy = FieldStrategy.IGNORED)
+//    @MppMultiId
     private Long followedId;
 
     /**

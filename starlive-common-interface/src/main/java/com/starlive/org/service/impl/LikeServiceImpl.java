@@ -25,13 +25,13 @@ public class LikeServiceImpl implements LikeService {
             serviceMap.put(key, strategy);
         }
     }
-    public LikeAndFollowResult Likes(LikeRequest likeRequest) {
+    public void Likes(LikeRequest likeRequest) {
         String type = likeRequest.getType();
         LikeService likeService = serviceMap.get(type);
         if (likeService == null) {
             throw new ServiceException("无效的类型", BaseErrorCode.CLIENT_ERROR);
         }
-        return likeService.Likes(likeRequest);
+        likeService.Likes(likeRequest);
     }
 
 }

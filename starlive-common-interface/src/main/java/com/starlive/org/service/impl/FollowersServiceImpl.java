@@ -1,6 +1,7 @@
 package com.starlive.org.service.impl;
 import com.github.jeffreyning.mybatisplus.service.MppServiceImpl;
 import com.starlive.org.dto.FollowRequest;
+import com.starlive.org.vo.FollowResult;
 import com.starlive.org.vo.LikeAndFollowResult;
 
 import com.starlive.org.pojo.Followers;
@@ -20,32 +21,32 @@ public class FollowersServiceImpl extends MppServiceImpl<FollowersMapper, Follow
     @Autowired
     private UsersMapper usersMapper;
     @Override                                                     //被关注者
-    public LikeAndFollowResult follow(FollowRequest followRequest) {
-        //1.先判断是否已经关注
-        //2.如果已经关注则取消关注
-        //3.如果未关注则进行关注
+    public Long follow(FollowRequest followRequest) {
+        //1.获取所需参数   用户id    被关注者id   当前时间
         long userId = Long.parseLong(followRequest.getUserId());
         long authorId = Long.parseLong(followRequest.getAuthorId());
         Date date = new Date();
-        Followers followers = new Followers(userId, authorId,1,date,date);
-        Followers data = followersMapper.selectByMultiId(followers);
-        if(data!=null){//已经关注就取消关注
-            Date updateTime = new Date();
-            data.setUpdateTime(updateTime);
-            data.setStatus(0);
-            followersMapper.updateByMultiId(data);
-            Users users = usersMapper.selectById(authorId);
+        //2.查询是否已经关注
+        Followers data = followersMapper.findByDoubleId(userId, authorId);
+        //3.如果已经关注就取消关注，否则就关注
+        if(data!=null){
+            //3.1  修改 修改时间    不删除但是两者关系置为0
+            followersMapper.updateStatus(userId,authorId,date,0);
+            //3.2  被关注者粉丝数-1
+            Users users = usersMapper.getByUserIdUser(authorId);
             users.setFollowersCount(Math.max(0,users.getFollowersCount() - 1));
             Long followersCount = users.getFollowersCount();
-            usersMapper.updateById(users);//被关注者粉丝数-1
-            return new LikeAndFollowResult(followersCount, false);
+            usersMapper.updateFollowersCountById(users.getUserId(),followersCount);//mapper里实现
+            return followersCount;
         }
-            followersMapper.insert(followers);
-            Users users = usersMapper.selectById(authorId);
-             users.setFollowersCount(users.getFollowersCount() + 1);
+            //3.1 插入关注数据
+            followersMapper.insertFollowers(userId,authorId,1,date,date);//mapper里实现
+            //3.2  被关注者粉丝数+1
+            Users users = usersMapper.getByUserIdUser(authorId);
+            users.setFollowersCount(users.getFollowersCount() + 1);
             Long followersCount = users.getFollowersCount();
-            usersMapper.updateById(users);//被关注者粉丝数+1
-            return new LikeAndFollowResult(followersCount, true);
+            usersMapper.updateFollowersCountById(users.getUserId(),followersCount);//mapper里实现
+            return followersCount;
     }
 }
 

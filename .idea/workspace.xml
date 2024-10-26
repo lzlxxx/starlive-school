@@ -4,7 +4,48 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
+    <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="2024.10.02 合并web公用返回接口、时间戳，调整项目结构">
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/FollowResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionFolderMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionFolderMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LiveCountMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LiveCountMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/UsersMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/UsersMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/VideoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/VideoMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Followers.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Followers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/FollowersService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/FollowersService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LikeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LikeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LiveCountService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LiveCountService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/VideoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/VideoService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionFolderServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionFolderServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/FollowersServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/FollowersServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LikeServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LikeServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LikesServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LikesServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LiveCountServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LiveCountServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LiveLikeStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LiveLikeStrategy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoLikeStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoLikeStrategy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/mapper/CollectionFolderMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/mapper/CollectionMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/mapper/FollowersMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/mapper/LikesMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/mapper/LiveCountMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/mapper/UsersMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/mapper/VideoMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/static/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/handler/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/handler/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/result/WebResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/result/WebResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/ServiceUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/ServiceUtils.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -111,6 +152,8 @@
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
+        <option name="localRepository" value="C:\Users\nan\.m2\repository" />
+        <option name="mavenHome" value="D:/maven/apache-maven-3.9.9" />
         <option name="userSettingsFile" value="D:\maven\apache-maven-3.9.9\conf\settings.xml" />
       </MavenGeneralSettings>
     </option>
@@ -200,7 +243,7 @@
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
     &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;SQL Dialects&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
   &quot;keyToStringList&quot;: {
@@ -245,6 +288,19 @@
       <recent name="com.starlive.org.handler" />
     </key>
   </component>
+  <component name="RedisHelper">
+    <option name="connections">
+      <list>
+        <ConnectionInfo>
+          <option name="global" value="false" />
+          <option name="id" value="85919a32-0b54-42a8-bcb7-1b2ade093063" />
+          <option name="name" value="redis" />
+          <option name="port" value="6379" />
+          <option name="url" value="localhost" />
+        </ConnectionInfo>
+      </list>
+    </option>
+  </component>
   <component name="RubyModuleManagerSettings">
     <option name="blackListedRootsPaths">
       <list>
@@ -261,7 +317,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.StarliveCommonInterfaceApplication">
+  <component name="RunManager" selected="Docker.resources.redis: Compose Deployment">
     <configuration default="true" type="PythonConfigurationType" factoryName="Python">
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -714,7 +770,22 @@
       <workItem from="1729184600160" duration="1891000" />
       <workItem from="1729186509055" duration="52000" />
       <workItem from="1729186571340" duration="517000" />
-      <workItem from="1729187100345" duration="403000" />
+      <workItem from="1729187100345" duration="505000" />
+      <workItem from="1729187683066" duration="69000" />
+      <workItem from="1729227628246" duration="795000" />
+      <workItem from="1729229626639" duration="987000" />
+      <workItem from="1729231402688" duration="1332000" />
+      <workItem from="1729232760141" duration="1609000" />
+      <workItem from="1729260306626" duration="4138000" />
+      <workItem from="1729574851660" duration="793000" />
+      <workItem from="1729575665705" duration="5345000" />
+      <workItem from="1729609324467" duration="7555000" />
+      <workItem from="1729694110989" duration="1502000" />
+      <workItem from="1729729084957" duration="1340000" />
+      <workItem from="1729872025298" duration="436000" />
+      <workItem from="1729907542577" duration="10351000" />
+      <workItem from="1729922332906" duration="1253000" />
+      <workItem from="1729931860884" duration="10290000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />

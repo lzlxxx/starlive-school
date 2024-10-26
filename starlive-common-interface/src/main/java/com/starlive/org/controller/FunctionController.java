@@ -33,12 +33,12 @@ public class FunctionController {
     @Autowired
     public LikeServiceImpl likeService;
    @PostMapping("/like")
-    public WebResult<LikeAndFollowResult> like(@RequestBody LikeRequest likeRequest) {
-
-       return WebResultUtil.success(likeService.Likes(likeRequest));
+    public WebResult<Void> like(@RequestBody LikeRequest likeRequest) {
+       likeService.Likes(likeRequest);
+       return WebResultUtil.success();
     }
     @PostMapping("/follow")
-   public WebResult<LikeAndFollowResult>  follow(@RequestBody FollowRequest followRequest) {
+   public WebResult<Long>  follow(@RequestBody FollowRequest followRequest) {
        return WebResultUtil.success(followService.follow(followRequest));
     }
     @PostMapping("/favorite")
@@ -49,4 +49,13 @@ public class FunctionController {
     public WebResult<List<CollectionFolderInfo>> getCollectionFolderList(@RequestParam(value = "userId",required = false)   String userId){
        return  WebResultUtil.success(collectionFolderService.getCollectionFolderList(Long.parseLong(userId.trim())));
     }
-}
+    @GetMapping("/getCount")
+    public WebResult<Long> getLiveCount(@RequestParam(value = "contentId",required = false)String contentId,@RequestParam(value = "type",required = false) String type){
+       switch (type){
+           case "video":
+               return WebResultUtil.success(videoService.getVideoCount(contentId));
+           case "live":
+               return WebResultUtil.success(liveCountService.getLiveCount(contentId));
+       }
+       return null;
+   }}

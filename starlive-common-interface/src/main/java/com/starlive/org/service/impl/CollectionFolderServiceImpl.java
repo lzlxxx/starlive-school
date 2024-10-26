@@ -24,6 +24,7 @@ public class CollectionFolderServiceImpl extends ServiceImpl<CollectionFolderMap
     private CollectionFolderMapper collectionFolderMapper;
     @Override
     public List<CollectionFolderInfo> getCollectionFolderList(Long userId) {
+        //根据用户id从数据库中查询收藏夹列表
         List<CollectionFolderInfo> collectionFolderList = collectionFolderMapper.getCollectionFolderById(userId);
         if(collectionFolderList.isEmpty()){
           return null;
