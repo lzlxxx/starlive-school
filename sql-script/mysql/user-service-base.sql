@@ -80,7 +80,7 @@ CREATE TABLE collection (
                             create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
                             FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
                             FOREIGN KEY (folder_id) REFERENCES collection_folder(folder_id) ON DELETE CASCADE,
-                            UNIQUE INDEX unique_collection (user_id, content_id, folder_id, content_type)
+                             UNIQUE INDEX unique_collection (user_id, content_id, folder_id, content_type)
 );
 CREATE TABLE likes (
          like_id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '点赞记录的唯一标识符',

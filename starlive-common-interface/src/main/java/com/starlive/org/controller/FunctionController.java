@@ -46,11 +46,11 @@ public class FunctionController {
        return WebResultUtil.success(collectionService.Collection(favoriteRequest));
     }
     @GetMapping("/getList")
-    public WebResult<List<CollectionFolderInfo>> getCollectionFolderList(@RequestParam(value = "userId",required = false)   String userId){
+    public WebResult<List<CollectionFolderInfo>> getCollectionFolderList(@RequestParam(value = "userId",required = true) String userId){
        return  WebResultUtil.success(collectionFolderService.getCollectionFolderList(Long.parseLong(userId.trim())));
     }
     @GetMapping("/getCount")
-    public WebResult<Long> getLiveCount(@RequestParam(value = "contentId",required = false)String contentId,@RequestParam(value = "type",required = false) String type){
+    public WebResult<Long> getLiveCount(@RequestParam(value = "contentId",required = true)String contentId,@RequestParam(value = "type",required = true) String type){
        switch (type){
            case "video":
                return WebResultUtil.success(videoService.getVideoCount(contentId));
