@@ -5,7 +5,11 @@ import com.starlive.org.vo.ExistVo;
 import com.starlive.org.vo.UserVo;
 import com.starlive.org.entity.Users;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.starlive.org.vo.WorkInfoListVo;
+import com.starlive.org.vo.WorkInfoVo;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
 
 /**
  * <p>
@@ -27,4 +31,6 @@ public interface IUsersService extends IService<Users> {
     String changeName(String userId, String newName) throws JsonProcessingException;
 
     String uploadImage(MultipartFile file,Long userId);
+
+    WorkInfoListVo workInfo(Long id) throws JsonProcessingException;
 }

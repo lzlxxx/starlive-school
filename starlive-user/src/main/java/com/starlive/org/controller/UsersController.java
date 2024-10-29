@@ -102,5 +102,12 @@ public class UsersController {
 
 
     }
+    @GetMapping("/info/id")
+    @Operation(summary = "个人主页作品信息展示")
+    public WebResult workInfo(@RequestParam(value = "userId",required = true) String userId) throws JsonProcessingException {
+        Long id=Long.parseLong(userId);
+
+        return WebResultUtil.success(usersService.workInfo(id));
+    }
 
 }

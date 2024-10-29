@@ -1,10 +1,9 @@
 package com.starlive.org.service.impl;
 
 import cn.hutool.core.date.DateUtil;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.starlive.org.result.WebResultUtil;
+import com.starlive.org.mapper.VideoMapper;
 import com.starlive.org.util.RedisUtil;
 import com.starlive.org.vo.ExistVo;
 import com.starlive.org.vo.UserVo;
@@ -15,19 +14,19 @@ import com.starlive.org.mapper.FollowersMapper;
 import com.starlive.org.mapper.UsersMapper;
 import com.starlive.org.service.IUsersService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.starlive.org.vo.WorkInfoListVo;
+import com.starlive.org.vo.WorkInfoVo;
 import io.minio.*;
 import io.minio.errors.MinioException;
 import io.minio.http.Method;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.connection.ReturnType;
-import org.springframework.data.redis.core.RedisCallback;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.InputStream;
 import java.util.Date;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -48,6 +47,9 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
 
     @Autowired
     private FollowersMapper followersMapper;
+
+    @Autowired
+    private VideoMapper videoMapper;
 
     @Autowired
     private RedisUtil redisUtil;
@@ -161,10 +163,14 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
             try {
                 Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 10, TimeUnit.SECONDS);
                 if (Boolean.TRUE.equals(isLockAcquired)) {
-                    userVo=(UserVo) redisUtil.get(cacheKey);
-                    if (userVo != null) {
-                        return userVo;
+                    userVoJson= (String) redisUtil.get(cacheKey);
+                    if(userVoJson != null) {
+                        userVo = objectMapper.readValue(userVoJson, UserVo.class);
+                        if (userVo != null) {
+                            return userVo;
+                        }
                     }
+
                     //3.从数据库获取
                     Users u=baseMapper.selectByPhone(phone);
                     if(u!=null) {
@@ -186,11 +192,14 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                 }else {
                     for(int i=0;i<5;i++){
                         Thread.sleep(100);
-                        userVo=(UserVo)redisUtil.get(cacheKey);
+                        userVoJson= (String) redisUtil.get(cacheKey);
+                        if(userVoJson == null) {
+                            return null;
+                        }
+                        userVo=objectMapper.readValue(userVoJson, UserVo.class);
                         if (userVo != null) {
                             return userVo;
                         }
-                        return null;
                     }
                 }
             } catch (InterruptedException e) {
@@ -291,6 +300,8 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
         }
     }
 
+
+
     public String getObjectURL(String bucketName, String objectName) throws Exception{
         String url = minioClient.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
                 .bucket(bucketName)
@@ -299,6 +310,55 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                 .build());
         System.out.println(url);
         return url;
+    }
+
+    @Override
+    public WorkInfoListVo workInfo(Long id) throws JsonProcessingException {
+        String cacheKey = "workInfo:" + id;
+        ObjectMapper objectMapper = new ObjectMapper();
+        WorkInfoListVo workInfoListVo = null;
+        String workInfoJson = (String) redisUtil.get(cacheKey);
+        if (workInfoJson == null) {
+            String lockKey = "workInfo:" + id;
+            String lockValue =UUID.randomUUID().toString();
+            Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 2, TimeUnit.SECONDS);
+            try{
+                //防止缓存击穿，尝试获取分布式锁
+                if(Boolean.TRUE.equals(isLockAcquired)) {
+                    workInfoJson=(String) redisUtil.get(cacheKey);
+                    if (workInfoJson == null) {
+                        workInfoListVo.setWorknum(videoMapper.getVideoCount(id));
+                        workInfoListVo.setWorkInfoList(videoMapper.getWorkInfo(id));
+                        workInfoJson=objectMapper.writeValueAsString(workInfoListVo);
+                        //2.设置5秒过期，保证数据一致
+                        redisUtil.set(cacheKey, workInfoJson, 5, TimeUnit.SECONDS);
+                        return workInfoListVo;
+                    }
+                }else {
+                    for(int i=0;i<5;i++){
+                        Thread.sleep(100);
+                        workInfoJson=(String) redisUtil.get(cacheKey);
+                        if (workInfoJson != null) {
+                            return objectMapper.readValue(workInfoJson, WorkInfoListVo.class);
+                        }
+                        return null;
+                    }
+                }
+            }catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            } finally {
+                // Lua 脚本
+                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
+                        "return redis.call('del', KEYS[1]) " +
+                        "else return 0 end";
+                // 执行 Lua 脚本
+                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
+            }
+        }
+
+        return objectMapper.readValue(workInfoJson, WorkInfoListVo.class);
     }
 
 }
