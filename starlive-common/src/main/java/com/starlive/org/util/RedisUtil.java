@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 @Component
 public class RedisUtil {
@@ -25,6 +26,17 @@ public class RedisUtil {
     public boolean set(String key, Object value) {
         try {
             redisTemplate.opsForValue().set(key, value);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean setAndTTL(String key, Object value, long timeOut) {
+        try {
+            redisTemplate.opsForValue().set(key, value);
+            redisTemplate.expire(key, timeOut, TimeUnit.SECONDS);
             return true;
         } catch (Exception e) {
             e.printStackTrace();
