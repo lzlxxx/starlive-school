@@ -32,5 +32,5 @@ public interface IUsersService extends IService<Users> {
 
     String uploadImage(MultipartFile file,Long userId);
 
-    WorkInfoListVo workInfo(Long id) throws JsonProcessingException;
+
 }

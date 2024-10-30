@@ -313,51 +313,5 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
         return url;
     }
 
-    @Override
-    public WorkInfoListVo workInfo(Long id) throws JsonProcessingException {
-        String cacheKey = "workInfo:" + id;
-        ObjectMapper objectMapper = new ObjectMapper();
-        String workInfoJson = (String) redisUtil.get(cacheKey);
-        if (workInfoJson == null) {
-            String lockKey = "workInfo:" + id;
-            String lockValue =UUID.randomUUID().toString();
-            Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 5, TimeUnit.SECONDS);
-            try{
-                //1.防止缓存击穿，尝试获取分布式锁
-                if(Boolean.TRUE.equals(isLockAcquired)) {
-                    WorkInfoListVo workInfoListVo = new WorkInfoListVo();
-                    workInfoListVo.setWorknum(videoMapper.getVideoCount(id));
-                    workInfoListVo.setWorkInfoList(videoMapper.getWorkInfo(id));
-                    workInfoJson=objectMapper.writeValueAsString(workInfoListVo);
-                    //2.设置60秒过期，保证数据一致
-                    redisUtil.set(cacheKey, workInfoJson, Time, TimeUnit.SECONDS);
-                    return workInfoListVo;
-
-                }else {
-                    for(int i=0;i<5;i++){
-                        Thread.sleep(100);
-                        workInfoJson=(String) redisUtil.get(cacheKey);
-                        if (workInfoJson != null) {
-                            return objectMapper.readValue(workInfoJson, WorkInfoListVo.class);
-                        }
-                        return null;
-                    }
-                }
-            }catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
-            } finally {
-                // Lua 脚本
-                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
-                        "return redis.call('del', KEYS[1]) " +
-                        "else return 0 end";
-                // 执行 Lua 脚本
-                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
-            }
-        }
-
-        return objectMapper.readValue(workInfoJson, WorkInfoListVo.class);
-    }
 
 }
