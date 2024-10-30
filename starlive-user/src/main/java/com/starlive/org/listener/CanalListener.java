@@ -171,10 +171,7 @@ public class CanalListener implements InitializingBean {
         }
     }
 
-    private  void Setredis(Long id) throws JsonProcessingException {
 
-
-    }
     private static void printColumn(List<CanalEntry.Column> columns) {
         for (CanalEntry.Column column : columns) {
             System.out.println(column.getName() + " : " + column.getValue() + "    update=" + column.getUpdated());
