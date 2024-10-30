@@ -44,6 +44,7 @@ import java.util.concurrent.TimeUnit;
 public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements IUsersService {
 
     public static final Random random=new Random();
+    private static final int Time=60;
 
     @Autowired
     private FollowersMapper followersMapper;
@@ -108,7 +109,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                         followers.setFollowedId(u.getUserId());
                         followersMapper.insertFollowers(followers);
                         phoneExist = 1;
-                        redisUtil.set(cacheKey, phoneExist, 60, TimeUnit.MINUTES);
+                        redisUtil.set(cacheKey, phoneExist, Time, TimeUnit.MINUTES);
                     }
                     return new ExistVo(phoneExist);
                 } else {
@@ -183,8 +184,8 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
                             userVo.setFollowedId(followers.getFollowerId());
                             userVo.setBio(u.getBio());
                             userVoJson = objectMapper.writeValueAsString(userVo);
-                            redisUtil.set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
-                    }
+                            redisUtil.set(cacheKey, userVoJson, Time, TimeUnit.MINUTES);
+                        }
                         else return null;
 
                     }
@@ -254,7 +255,7 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
 
         String cacheKey = "userinfo:" + user.getPhone();
         String userVoJson = objectMapper.writeValueAsString(userVo);
-        redisUtil.set(cacheKey, userVoJson, 60, TimeUnit.MINUTES);
+        redisUtil.set(cacheKey, userVoJson, Time, TimeUnit.MINUTES);
 
         return "200";
     }
@@ -316,24 +317,22 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
     public WorkInfoListVo workInfo(Long id) throws JsonProcessingException {
         String cacheKey = "workInfo:" + id;
         ObjectMapper objectMapper = new ObjectMapper();
-        WorkInfoListVo workInfoListVo = null;
         String workInfoJson = (String) redisUtil.get(cacheKey);
         if (workInfoJson == null) {
             String lockKey = "workInfo:" + id;
             String lockValue =UUID.randomUUID().toString();
-            Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 2, TimeUnit.SECONDS);
+            Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 5, TimeUnit.SECONDS);
             try{
-                //防止缓存击穿，尝试获取分布式锁
+                //1.防止缓存击穿，尝试获取分布式锁
                 if(Boolean.TRUE.equals(isLockAcquired)) {
-                    workInfoJson=(String) redisUtil.get(cacheKey);
-                    if (workInfoJson == null) {
-                        workInfoListVo.setWorknum(videoMapper.getVideoCount(id));
-                        workInfoListVo.setWorkInfoList(videoMapper.getWorkInfo(id));
-                        workInfoJson=objectMapper.writeValueAsString(workInfoListVo);
-                        //2.设置5秒过期，保证数据一致
-                        redisUtil.set(cacheKey, workInfoJson, 5, TimeUnit.SECONDS);
-                        return workInfoListVo;
-                    }
+                    WorkInfoListVo workInfoListVo = new WorkInfoListVo();
+                    workInfoListVo.setWorknum(videoMapper.getVideoCount(id));
+                    workInfoListVo.setWorkInfoList(videoMapper.getWorkInfo(id));
+                    workInfoJson=objectMapper.writeValueAsString(workInfoListVo);
+                    //2.设置60秒过期，保证数据一致
+                    redisUtil.set(cacheKey, workInfoJson, Time, TimeUnit.SECONDS);
+                    return workInfoListVo;
+
                 }else {
                     for(int i=0;i<5;i++){
                         Thread.sleep(100);
