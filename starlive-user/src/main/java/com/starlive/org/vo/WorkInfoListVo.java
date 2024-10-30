@@ -6,7 +6,7 @@ import java.io.Serializable;
 import java.util.List;
 @Data
 public class WorkInfoListVo implements Serializable {
-    private static final long serialVersionUID = 13545484L;
+    private static final long serialVersionUID = 1234999L;
     private int worknum;
     private List<WorkInfoVo> workInfoList;
 }
