@@ -6,17 +6,14 @@ spring:
     username: root
     password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
-
-bloom:
-  filter:
-    expectedInsertions: 1000       # 预期插入的元素数量
-    falsePositiveProbability: 0.01   # 允许的误判率
+  activemq:
+    broker-url:
 
   data:
     redis:
       host: localhost
       port: 6379
-      password: 'starlive123'
+      password: starlive123
       timeout: 60000
       lettuce:
         pool:

@@ -5,8 +5,42 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="2024.10.02 合并web公用返回接口、时间戳，调整项目结构">
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/target/classes/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/StarliveVideoApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/CommentsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/dto/CommentsRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/handler/GeoPointTypeHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/handler/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/CommentsMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/UsersMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/VideoMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/xml/CommentsMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/xml/UsersMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/xml/VideoMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/pojo/Comments.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/pojo/GeoPoint.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/pojo/Location.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/pojo/Users.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/pojo/Video.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/CommentsService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/CommentsServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/utils/GeoPointConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/vo/CommentsResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/vo/Reply.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/test/java/com/starlive/org/StarliveVideoApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common-interface/target/classes/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/result/WebResultUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/result/WebResultUtil.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -190,10 +224,10 @@
     "WebServerToolWindowFactoryState": "false",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "develop__liuzilong__sprint5",
+    "git-widget-placeholder": "develop__liuzilong__sprint4",
     "jdk.selected.JAVA_MODULE": "17",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/nan/StarLive",
+    "last_opened_file_path": "C:/Users/nan/IdeaProjects/StarLive",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -501,6 +535,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="StarliveLiveApplication (7)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="starlive-user (2)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveLiveApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="StarliveLiveApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="starlive-live" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.easyarch.starlive.project.starlivelive.StarliveLiveApplication" />
@@ -587,6 +628,7 @@
       <item itemvalue="Docker.resources.redis: Compose Deployment" />
       <item itemvalue="JUnit.StarliveCommonInterfaceApplicationTests.hello" />
       <item itemvalue="JUnit.TestServiceTest.testRedisUtil (1)" />
+      <item itemvalue="Spring Boot.StarliveLiveApplication (7)" />
       <item itemvalue="Spring Boot.StarliveLiveApplication (6)" />
       <item itemvalue="Spring Boot.StarliveUserApplication (2)" />
       <item itemvalue="Spring Boot.StarliveChatApplication (1)" />
@@ -750,6 +792,7 @@
       <workItem from="1729931860884" duration="14343000" />
       <workItem from="1730001752023" duration="916000" />
       <workItem from="1730010584602" duration="750000" />
+      <workItem from="1730283619434" duration="1042000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />

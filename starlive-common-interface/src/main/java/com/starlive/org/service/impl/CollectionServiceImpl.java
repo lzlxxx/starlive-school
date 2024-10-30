@@ -39,7 +39,6 @@ public class CollectionServiceImpl extends ServiceImpl<CollectionMapper, Collect
         //1.获取参数信息 用户id 操作类型 收藏内容类型 收藏内容id 收藏夹名称 收藏夹id
               //收藏夹名称不为空的时候代表新建收藏夹  只有收藏夹id的时候代表选择已有的收藏夹
 
-
         Long userId = Long.parseLong(favoriteRequest.getUserId());
         int action = favoriteRequest.getAction();
         String type = favoriteRequest.getType();

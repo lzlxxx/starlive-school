@@ -1,6 +1,7 @@
 package com.starlive.org.controller;
 
 import com.starlive.org.dto.*;
+import com.starlive.org.exception.ServiceException;
 import com.starlive.org.result.WebResult;
 import com.starlive.org.result.WebResultUtil;
 import com.starlive.org.service.*;
@@ -43,7 +44,13 @@ public class FunctionController {
     }
     @PostMapping("/favorite")
     public WebResult<FavoriteResult> favorite(@RequestBody FavoriteRequest favoriteRequest){
-       return WebResultUtil.success(collectionService.Collection(favoriteRequest));
+        FavoriteResult favoriteResult=null;
+        try {
+            favoriteResult = collectionService.Collection(favoriteRequest);
+       }catch (ServiceException e){
+           return WebResultUtil.failure(e);
+       }
+       return WebResultUtil.success(favoriteResult);
     }
     @GetMapping("/getList")
     public WebResult<List<CollectionFolderInfo>> getCollectionFolderList(@RequestParam(value = "userId",required = true) String userId){

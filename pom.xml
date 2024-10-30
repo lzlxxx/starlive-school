@@ -18,8 +18,7 @@
 <!--        聊天模块-->
         <module>starlive-chat</module>
         <module>starlive-test</module>
-        <module>starlive-test</module>
-
+        <module>starlive-video</module>
     </modules>
     <properties>
         <java.version>17</java.version>
