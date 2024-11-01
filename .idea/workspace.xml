@@ -5,61 +5,71 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="2024.10.02 合并web公用返回接口、时间戳，调整项目结构">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/Vo/UserVo.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/config/Knife4jConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/config/MinioConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/controller/CompanionController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/controller/FollowersController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/controller/FriendsController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/controller/UserDataController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/controller/UsersController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/entity/Companion.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/entity/Followers.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/entity/Friends.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/entity/GeoPoint.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/entity/UserData.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/entity/Users.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/handler/GeoPointTypeHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/CompanionMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/FollowersMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/FriendsMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/UserDataMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/UsersMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/xml/CompanionMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/xml/FollowersMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/xml/FriendsMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/xml/UserDataMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/result/Result.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/result/ResultCodeEnum.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/ICompanionService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/IFollowersService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/IFriendsService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/IUserDataService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/IUsersService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/impl/CompanionServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/impl/FollowersServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/impl/FriendsServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/impl/UserDataServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/impl/UsersServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/utils/GeoPointConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/utils/JwtUtil.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/main/resources/mapper/UsersMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/test/java/com/starlive/org/CodeGet/CodeGet.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-user/src/test/java/com/starlive/org/StarliveUserTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/StarliveCommonInterfaceApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/FavoriteRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/FollowRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/LikeRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/handler/GeoPointTypeHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/handler/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionFolderMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/FollowersMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LikesMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LiveCountMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/UsersMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/VideoMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/xml/CollectionFolderMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/xml/CollectionMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/xml/FollowersMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/xml/LikesMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/xml/LiveCountMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/xml/UsersMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/xml/VideoMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Collection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/CollectionFolder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Followers.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/GeoPoint.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Likes.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/LiveCount.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Location.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Users.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Video.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionFolderService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/FollowersService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LikeService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LikesService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/LiveCountService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/UsersService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/VideoService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionFolderServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/FollowersServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LikeServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LikesServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LiveCountServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LiveLikeStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/LiveServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/UsersServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoLikeStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/utils/GeoPointConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/CollectionFolderInfo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/FavoriteResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/FollowResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/LikeAndFollowResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/test/java/com/starlive/org/StarliveCommonInterfaceApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-live/target/classes/application.yml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-live/target/classes/com/easyarch/starlive/project/starlivelive/StarliveLiveApplication.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/StarliveUserApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/StarliveUserApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/target/classes/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/target/classes/com/easyarch/starlive/project/starliveuser/StarliveUserApplication.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/target/test-classes/com/easyarch/starlive/project/starliveuser/ListNode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/target/test-classes/com/easyarch/starlive/project/starliveuser/StarliveUserApplicationTests.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/result/WebResultUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/result/WebResultUtil.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -104,7 +114,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="newzzy" />
+        <entry key="$PROJECT_DIR$" value="devlop_liuzilong_sprint5" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -185,97 +195,97 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_ADD_EXTERNAL_FILES": "true",
-    "Application.CodeGet.executor": "Run",
-    "Application.StarliveTestApplication.executor": "Run",
-    "Docker.docker.redis: Compose 部署.executor": "Run",
-    "Docker.docker: Compose 部署.executor": "Run",
-    "Docker.resources.mysql: Compose Deployment.executor": "Run",
-    "Docker.resources.nacos: Compose Deployment.executor": "Run",
-    "Docker.resources.nacos: Compose 部署.executor": "Run",
-    "Docker.resources.redis: Compose Deployment.executor": "Run",
-    "Docker.resources.redis: Compose 部署.executor": "Run",
-    "Docker.resources.rocketmq: Compose Deployment.executor": "Run",
-    "Docker.resources.rocketmq: Compose 部署.executor": "Run",
-    "Docker.resources: Compose Deployment.executor": "Run",
-    "JUnit.AppTest.executor": "Debug",
-    "JUnit.RedisUtilTest.executor": "Run",
-    "JUnit.RedisUtilTest.testAsyncOperations.executor": "Run",
-    "JUnit.RedisUtilTest.testListOperations.executor": "Run",
-    "JUnit.RedisUtilTest.testStringOperations.executor": "Run",
-    "JUnit.RedisUtilTest.testTransaction.executor": "Run",
-    "JUnit.RedisUtilTest.testZSetOperations.executor": "Run",
-    "JUnit.StarliveUserApplicationTests.contextLoads.executor": "Run",
-    "JUnit.StarliveUserTests.contextLoads.executor": "Run",
-    "JUnit.StarliveUserTests.executor": "Run",
-    "JUnit.StarliveUserTests.getUser.executor": "Run",
-    "JUnit.StarliveUserTests.test.executor": "Run",
-    "JUnit.StarliveUserTests.test2.executor": "Run",
-    "JUnit.StarliveUserTests.test3.executor": "Run",
-    "JUnit.StarliveUserTests.test4.executor": "Run",
-    "JUnit.StringUtilTest.TestEncodeUrlUTF_8.executor": "Run",
-    "JUnit.TestServiceTest.executor": "Run",
-    "JUnit.TestServiceTest.testRedisUtil (1).executor": "Run",
-    "JUnit.TestServiceTest.testRedisUtil.executor": "Run",
-    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
-    "Maven.starlive-test [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
-    "Maven.starlive-user [clean].executor": "Run",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Spring Boot.RedisUtilsApplication.executor": "Run",
-    "Spring Boot.StarliveChatApplication.executor": "Run",
-    "Spring Boot.StarliveFrameworkApplication (1).executor": "Run",
-    "Spring Boot.StarliveGatewayApplication.executor": "Run",
-    "Spring Boot.StarliveLiveApplication.executor": "Run",
-    "Spring Boot.StarliveMqApplication.executor": "Debug",
-    "Spring Boot.StarliveTestApplication.executor": "Run",
-    "Spring Boot.StarliveUserApplication (1).executor": "Run",
-    "Spring Boot.StarliveUserApplication.executor": "Run",
-    "Spring Boot.StarliveUtilApplication.executor": "Run",
-    "WebServerToolWindowFactoryState": "false",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "main",
-    "jdk.selected.JAVA_MODULE": "17",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/Code/Project/StarLive/starlive-user/src/main/resources/mapper",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/m1393/IdeaProjects/StarLive/starlive-test/src/main/java/com/starlive/org/Main.java",
-    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "MavenSettings",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Application.CodeGet.executor&quot;: &quot;Run&quot;,
+    &quot;Application.StarliveTestApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker.redis: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.mysql: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.nacos: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.nacos: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.redis: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.redis: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.rocketmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources.rocketmq: Compose 部署.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.resources: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AppTest.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.RedisUtilTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testAsyncOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testListOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testStringOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testTransaction.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RedisUtilTest.testZSetOperations.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserApplicationTests.contextLoads.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserTests.contextLoads.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserTests.getUser.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserTests.test.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserTests.test2.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserTests.test3.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StarliveUserTests.test4.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.StringUtilTest.TestEncodeUrlUTF_8.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TestServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TestServiceTest.testRedisUtil (1).executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TestServiceTest.testRedisUtil.executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.starlive-test [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.starlive-user [clean].executor&quot;: &quot;Run&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Spring Boot.RedisUtilsApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveChatApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveFrameworkApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveGatewayApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveLiveApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveMqApplication.executor&quot;: &quot;Debug&quot;,
+    &quot;Spring Boot.StarliveTestApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveUserApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveUserApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.StarliveUtilApplication.executor&quot;: &quot;Run&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/nan/IdeaProjects/StarLive&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/m1393/IdeaProjects/StarLive/starlive-test/src/main/java/com/starlive/org/Main.java&quot;,
+    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mysql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\nan\IdeaProjects\StarLive" />
       <recent name="D:\Code\Project\StarLive\starlive-user\src\main\resources\mapper" />
       <recent name="C:\Users\m1393\IdeaProjects\StarLive\starlive-test\src\main\resources" />
       <recent name="$PROJECT_DIR$/starlive-framework/src/main/resources" />
       <recent name="$PROJECT_DIR$/starlive-gateway/src/main" />
-      <recent name="$PROJECT_DIR$/starlive-live/src/main" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\Code\Project\StarLive\starlive-user\src\main\resources\mapper" />
@@ -546,7 +556,7 @@
       </method>
     </configuration>
     <configuration name="StarliveLiveApplication (4)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="starlive-user (2)" />
+      <module name="starlive-user (1)" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.starlive.org.StarliveLiveApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -634,11 +644,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.StarliveUserTests.test4" />
+        <item itemvalue="JUnit.StarliveUserTests.test" />
         <item itemvalue="JUnit.StarliveUserTests.test3" />
         <item itemvalue="JUnit.StarliveUserTests.test2" />
-        <item itemvalue="JUnit.StarliveUserTests.test" />
         <item itemvalue="JUnit.StarliveUserTests.contextLoads" />
+        <item itemvalue="JUnit.StarliveUserTests.test4" />
       </list>
     </recent_temporary>
   </component>
@@ -724,6 +734,7 @@
       <workItem from="1728814188438" duration="9893000" />
       <workItem from="1728830181149" duration="187000" />
       <workItem from="1728916321274" duration="1155000" />
+      <workItem from="1730466153303" duration="1466000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -862,9 +873,9 @@
     <MESSAGE value="修复了之前配置文件的一些docker配置文件的bug和部分application配置的缺失问题,删除了charcontroler文件避免报错，现在拉下来就可以跑了" />
     <MESSAGE value="修改了一些pom文件的依赖缺失" />
     <MESSAGE value="简单实现了配置类，RedisUtil，序列化，线程池" />
-    <MESSAGE value="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
     <MESSAGE value="2024.10.05 添加直播间sql表" />
-    <option name="LAST_COMMIT_MESSAGE" value="2024.10.05 添加直播间sql表" />
+    <MESSAGE value="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
+    <option name="LAST_COMMIT_MESSAGE" value="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
