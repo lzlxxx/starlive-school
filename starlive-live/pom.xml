@@ -7,8 +7,8 @@
         <artifactId>StarLive</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
-    <artifactId>starlive-user</artifactId>
-    <description>starlive-user</description>
+    <artifactId>starlive-live</artifactId>
+    <description>starlive-live</description>
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
