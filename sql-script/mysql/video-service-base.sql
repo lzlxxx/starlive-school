@@ -11,12 +11,13 @@ CREATE TABLE video (
     duration INT COMMENT '视频时长（秒）',
     views INT DEFAULT 0 COMMENT '视频观看次数',
     likes INT DEFAULT 0 COMMENT '视频点赞次数',
+    total_collections INT DEFAULT 0 COMMENT '视频累计收藏总数',
     comments INT DEFAULT 0 COMMENT '视频评论次数',
     tags VARCHAR(255) COMMENT '视频标签，逗号分隔',
     category VARCHAR(255) COMMENT '视频分类',
     status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending' COMMENT '视频状态，如待审核、已通过、已拒绝',
     privacy ENUM('public', 'private', 'unlisted') DEFAULT 'public' COMMENT '视频隐私设置',
-    pv INT DEFAULT 0 COMMENT '页面访问量',
+    pv INT DEFAULT 0 COMMENT '页面访问量'
 )ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 COMMENT='视频信息表'

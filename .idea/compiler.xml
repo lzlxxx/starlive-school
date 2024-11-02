@@ -13,17 +13,9 @@
         <module name="starlive-gateway" />
         <module name="starlive-user (1)" />
         <module name="starlive-test" />
-        <module name="starlive-user (2)" />
-        <module name="starlive-live" />
         <module name="starlive-msg-provider" />
         <module name="starlive-common" />
         <module name="starlive-common-interface" />
-      </profile>
-      <profile name="Annotation profile for StarLive" enabled="true">
-        <sourceOutputDir name="../starlive-live/target/generated-sources/annotations" />
-        <sourceTestOutputDir name="../starlive-live/target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <module name="starlive-user" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -43,11 +35,13 @@
       <module name="StarLive-engine" target="17" />
       <module name="StarLive-framework" target="1.8" />
       <module name="StarLive-gateway" target="1.8" />
+      <module name="starlive-live" target="1.8" />
       <module name="StarLive-live" target="1.8" />
       <module name="starlive-mq" target="1.8" />
       <module name="StarLive-search" target="1.8" />
       <module name="StarLive-settlement" target="1.8" />
       <module name="StarLive-thumbs" target="1.8" />
+      <module name="starlive-user" target="1.7" />
       <module name="starlive-video" target="1.8" />
       <module name="starlive_frameworks" target="17" />
       <module name="starlive_services" target="17" />
