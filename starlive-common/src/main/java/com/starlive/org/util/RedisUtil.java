@@ -2,6 +2,7 @@ package com.starlive.org.util;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.redis.connection.ReturnType;
 import org.springframework.data.redis.core.*;
 import org.springframework.stereotype.Component;
 
@@ -9,6 +10,7 @@ import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 @Component
 public class RedisUtil {
@@ -25,6 +27,29 @@ public class RedisUtil {
     public boolean set(String key, Object value) {
         try {
             redisTemplate.opsForValue().set(key, value);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+    public boolean set(String key, Object value, long time,TimeUnit timeUnit) {
+        try {
+            redisTemplate.opsForValue().set(key, value,time,timeUnit);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+    public boolean setIfAbsent(String lockKey,String lockValue,long time,TimeUnit timeUnit) {
+       return Boolean.TRUE.equals(redisTemplate.opsForValue().setIfAbsent(lockKey, lockValue, time, timeUnit));
+    }
+
+    public boolean setAndTTL(String key, Object value, long timeOut) {
+        try {
+            redisTemplate.opsForValue().set(key, value);
+            redisTemplate.expire(key, timeOut, TimeUnit.SECONDS);
             return true;
         } catch (Exception e) {
             e.printStackTrace();
@@ -119,6 +144,15 @@ public class RedisUtil {
                 return operations.exec();
             }
         });
+    }
+    public void executeLuaScript(String luaScript, String lockKey, String lockValue) {
+        redisTemplate.execute((RedisCallback<Long>) connection -> connection.eval(
+                luaScript.getBytes(),           // Lua 脚本
+                ReturnType.INTEGER,             // 返回类型
+                1,                              // 键的数量
+                lockKey.getBytes(),             // 锁的 Key
+                lockValue.getBytes()            // 锁的 Value
+        ));
     }
 
 

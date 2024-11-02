@@ -40,21 +40,21 @@ public final class WebResultUtil {
     /**
      * 通过 {@link AbstractException} 构建失败响应
      */
-    public static WebResult<Void> failure(AbstractException abstractException) {
+    public static <T> WebResult<T> failure(AbstractException abstractException) {
         String errorCode = Optional.ofNullable(abstractException.getErrorCode())
                 .orElse(BaseErrorCode.SERVICE_ERROR.code());
         String errorMessage = Optional.ofNullable(abstractException.getErrorMessage())
                 .orElse(BaseErrorCode.SERVICE_ERROR.message());
-        return new WebResult<Void>()
+        return new WebResult<T>()
                 .setCode(errorCode)
                 .setMessage(errorMessage);
     }
 
     /**
-     * 通过 errorCode、errorMessage 构建失败响应
+     * 通过 errorCode、errorMessage 构建失败响应，返回指定泛型类型
      */
-    public static WebResult<Void> failure(String errorCode, String errorMessage) {
-        return new WebResult<Void>()
+    public static <T> WebResult<T> failure(String errorCode, String errorMessage) {
+        return new WebResult<T>()
                 .setCode(errorCode)
                 .setMessage(errorMessage);
     }

@@ -17,6 +17,7 @@
         <module name="starlive-live" />
         <module name="starlive-msg-provider" />
         <module name="starlive-common" />
+        <module name="starlive-common-interface" />
       </profile>
       <profile name="Annotation profile for StarLive" enabled="true">
         <sourceOutputDir name="../starlive-live/target/generated-sources/annotations" />
@@ -47,6 +48,7 @@
       <module name="StarLive-search" target="1.8" />
       <module name="StarLive-settlement" target="1.8" />
       <module name="StarLive-thumbs" target="1.8" />
+      <module name="starlive-video" target="1.8" />
       <module name="starlive_frameworks" target="17" />
       <module name="starlive_services" target="17" />
       <module name="untitled" target="17" />
