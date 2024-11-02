@@ -46,6 +46,17 @@ public class RedisUtil {
        return Boolean.TRUE.equals(redisTemplate.opsForValue().setIfAbsent(lockKey, lockValue, time, timeUnit));
     }
 
+    public boolean setAndTTL(String key, Object value, long timeOut) {
+        try {
+            redisTemplate.opsForValue().set(key, value);
+            redisTemplate.expire(key, timeOut, TimeUnit.SECONDS);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public Object get(String key) {
         return redisTemplate.opsForValue().get(key);
     }

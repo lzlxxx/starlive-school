@@ -72,6 +72,7 @@
       <module name="good-service" options="-parameters" />
       <module name="messaging-service" options="-parameters" />
       <module name="search-service" options="-parameters" />
+      <module name="starlive-user (1)" options="" />
       <module name="starlive_frameworks" options="" />
       <module name="starlive_services" options="" />
       <module name="user-service" options="-parameters" />
