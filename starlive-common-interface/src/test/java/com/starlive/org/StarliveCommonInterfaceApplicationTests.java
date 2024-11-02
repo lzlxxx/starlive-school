@@ -19,8 +19,6 @@ class StarliveCommonInterfaceApplicationTests {
 
     @Test
    public void hello(){
-
-     usersMapper.UpdateFollowersCountById((long)1,(long)2);
     }
 
 
