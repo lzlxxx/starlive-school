@@ -35,7 +35,7 @@ public class LiveController {
      * @return 响应结果
      */
     @PostMapping("/create")
-    public WebResult<Void> createLive(@Valid @RequestBody Live liveRequest) {
+    public WebResult<Object> createLive(@Valid @RequestBody Live liveRequest) {
         try {
             liveService.createLive(liveRequest);
             WebResultUtil.success();
@@ -56,7 +56,7 @@ public class LiveController {
      * @return 响应结果
      */
     @PostMapping("/get_live_steam")
-    public WebResult<Void> getLiveStream(@Valid @RequestBody LiveStreamRequest liveStreamRequest) {
+    public WebResult<Object> getLiveStream(@Valid @RequestBody LiveStreamRequest liveStreamRequest) {
         try {
             Live live = liveService.getLiveStream(liveStreamRequest);
             return WebResultUtil.success().setMessage(live.toJson()).setCode("200");

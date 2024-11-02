@@ -34,7 +34,7 @@ public class FunctionController {
     @Autowired
     public LikeServiceImpl likeService;
    @PostMapping("/like")
-    public WebResult<Void> like(@RequestBody LikeRequest likeRequest) {
+    public WebResult<Object> like(@RequestBody LikeRequest likeRequest) {
        likeService.Likes(likeRequest);
        return WebResultUtil.success();
     }

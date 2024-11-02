@@ -14,8 +14,8 @@ public final class WebResultUtil {
     /**
      * 构造成功响应
      */
-    public static WebResult<Void> success() {
-        return new WebResult<Void>()
+    public static <T>WebResult<T> success() {
+        return new WebResult<T>()
                 .setCode(WebResult.SUCCESS_CODE);
     }
 
@@ -31,8 +31,8 @@ public final class WebResultUtil {
     /**
      * 构建服务端失败响应
      */
-    public static WebResult<Void> failure() {
-        return new WebResult<Void>()
+    public static <T>WebResult<T> failure() {
+        return new WebResult<T>()
                 .setCode(BaseErrorCode.SERVICE_ERROR.code())
                 .setMessage(BaseErrorCode.SERVICE_ERROR.message());
     }
