@@ -1,6 +1,5 @@
 package com.starlive.org.result;
 
-;
 
 import com.starlive.org.errcode.BaseErrorCode;
 import com.starlive.org.exception.AbstractException;
