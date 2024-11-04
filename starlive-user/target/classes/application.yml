@@ -48,18 +48,6 @@ mybatis-plus:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: GMT+8
 
-springdoc:
-  swagger-ui:
-    path: /swagger-ui.html
-    tags-sorter: alpha
-    operations-sorter: alpha
-  api-docs:
-    path: /v3/api-docs
-  group-configs:
-    - group: 'user'
-      paths-to-match: '/user/**'
-      packages-to-scan: com.starlive.org.controller
-
 
 knife4j:
   enable: true

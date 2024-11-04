@@ -23,6 +23,9 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+
 /**
  * <p>
  *  前端控制器
@@ -32,7 +35,7 @@ import java.util.concurrent.TimeUnit;
  * @since 2024-10-13
  */
 @RestController
-@Tag(name = "用户接口")
+@Api(value = "用户接口", tags = "用户模块接口")
 @RequestMapping("/user")
 public class UsersController {
 
@@ -44,7 +47,7 @@ public class UsersController {
     private Long cacheTtl;
 
     @GetMapping("exist")
-    @Operation(summary = "手机号是否存在")
+    @ApiOperation(value = "手机号是否存在")
     public WebResult exist(@RequestParam(value = "tel",required = true) String phone) {
         if(StringUtil.isValidPhoneNumber(phone)) {
             //RequestContextHolder.getRequestAttributes().getAttribute("requestId", RequestAttributes.SCOPE_REQUEST);获取请求id
@@ -60,7 +63,7 @@ public class UsersController {
     }
 
     @GetMapping("info")
-    @Operation(summary = "用户信息")
+    @ApiOperation(value = "返回用户信息", notes = "返回用户信息")
     public WebResult info(@RequestParam(value = "tel",required = true) String phone) throws JsonProcessingException {
        UserVo userVo=usersService.getInfo(phone);
        if(userVo!=null) {
@@ -71,7 +74,7 @@ public class UsersController {
     }
 
     @GetMapping("change/name")
-    @Operation(summary = "修改用户名")
+    @ApiOperation(value = "修改用户名", notes = "修改用户名")
     public WebResult changeName(@RequestParam(value = "userId",required = true) String userId,@RequestParam(value = "newName",required = true) String newName)  {
         String code= null;
         try {
@@ -88,7 +91,7 @@ public class UsersController {
     }
 
     @PostMapping("/upload")
-    @Operation(summary = "更改用户头像")
+    @ApiOperation(value = "更改用户头像", notes = "更改用户头像")
     public WebResult uploadFile(@RequestParam(value = "file",required = true) MultipartFile file,@RequestParam("userId") String userId) {
         Long id=Long.parseLong(userId);
         String url = usersService.uploadImage(file,id);
