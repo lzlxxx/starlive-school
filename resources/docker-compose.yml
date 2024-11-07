@@ -48,7 +48,10 @@ services:
       - "10909:10909"
     volumes:
       - rocketmq_data:/home/rocketmq/store
+  elasticsearch:
+
 volumes:
   mysql_data:
   redis_data:
   rocketmq_data:
+
