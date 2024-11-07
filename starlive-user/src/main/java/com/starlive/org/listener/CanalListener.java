@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.mapper.VideoMapper;
 import com.starlive.org.util.RedisUtil;
 import com.starlive.org.vo.WorkInfoListVo;
+import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -160,10 +161,6 @@ public class CanalListener implements InitializingBean {
 
                     }
 
-                    rowChange.getRowDatasList().forEach(rowData -> {
-                        //printColumn(rowData.getBeforeColumnsList());
-                        printColumn(rowData.getAfterColumnsList());
-                    });
                     break;
                 default:
                     break;
@@ -179,6 +176,7 @@ public class CanalListener implements InitializingBean {
     }
 
     // 关闭 ExecutorService 在应用停止时
+    @PreDestroy
     public void shutdown() {
         executorService.shutdown();
     }
