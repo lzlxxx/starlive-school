@@ -25,7 +25,7 @@ public class Swagger2Config {
     }
 
     private ApiInfo apiInfo() {
-        return new ApiInfoBuilder().title("用户模块接口").description("starlive-user 接口")
+        return new ApiInfoBuilder().title("直播模块接口").description("starlive-live 接口")
                 .version("V1.0").build();
     }
 }

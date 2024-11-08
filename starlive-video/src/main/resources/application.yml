@@ -2,6 +2,10 @@ server:
   port: 10087
 
 
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
 spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource

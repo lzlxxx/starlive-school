@@ -40,6 +40,12 @@
             <artifactId>spring-cloud-starter-bootstrap</artifactId>
             <version>3.0.3</version>
         </dependency>
+        <dependency>
+            <groupId>com.starlive.org</groupId>
+            <artifactId>starlive-common</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 
 </project>

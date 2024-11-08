@@ -47,7 +47,7 @@ public class UsersController {
     private Long cacheTtl;
 
     @GetMapping("exist")
-    @ApiOperation(value = "手机号是否存在")
+    @Operation(summary = "手机号是否存在")
     public WebResult exist(@RequestParam(value = "tel",required = true) String phone) {
         if(StringUtil.isValidPhoneNumber(phone)) {
             //RequestContextHolder.getRequestAttributes().getAttribute("requestId", RequestAttributes.SCOPE_REQUEST);获取请求id
@@ -63,6 +63,7 @@ public class UsersController {
     }
 
     @GetMapping("info")
+    @Operation(summary = "返回用户信息")
     @ApiOperation(value = "返回用户信息", notes = "返回用户信息")
     public WebResult info(@RequestParam(value = "tel",required = true) String phone) throws JsonProcessingException {
        UserVo userVo=usersService.getInfo(phone);
@@ -74,6 +75,7 @@ public class UsersController {
     }
 
     @GetMapping("change/name")
+    @Operation(summary = "修改用户名")
     @ApiOperation(value = "修改用户名", notes = "修改用户名")
     public WebResult changeName(@RequestParam(value = "userId",required = true) String userId,@RequestParam(value = "newName",required = true) String newName)  {
         String code= null;
@@ -91,6 +93,7 @@ public class UsersController {
     }
 
     @PostMapping("/upload")
+    @Operation(summary = "更改用户头像")
     @ApiOperation(value = "更改用户头像", notes = "更改用户头像")
     public WebResult uploadFile(@RequestParam(value = "file",required = true) MultipartFile file,@RequestParam("userId") String userId) {
         Long id=Long.parseLong(userId);
