@@ -6,6 +6,8 @@ import com.starlive.org.result.WebResult;
 import com.starlive.org.result.WebResultUtil;
 import com.starlive.org.service.IUserLikesService;
 import com.starlive.org.service.IUserService;
+import io.swagger.annotations.Api;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.annotation.Resource;
 import jakarta.validation.constraints.Min;
 import org.springframework.validation.annotation.Validated;
@@ -18,6 +20,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/video/likes")
+@Api(value = "", tags = "")
 @Validated
 public class UserLikesController {
     @Resource
