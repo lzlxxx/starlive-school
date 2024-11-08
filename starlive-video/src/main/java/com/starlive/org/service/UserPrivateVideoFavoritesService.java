@@ -33,6 +33,7 @@ public class UserPrivateVideoFavoritesService {
         return favoritesMapper.selectByUserId(userId);
     }
 
+
     @CachePut(value = "favoritesByUser", key = "#favorite.userId")
     public void addFavorite(UserPrivateVideoFavorites favorite) {
         favorite.setCreated_At(LocalDateTime.now());
