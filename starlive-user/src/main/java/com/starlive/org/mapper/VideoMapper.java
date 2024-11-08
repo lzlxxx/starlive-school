@@ -24,9 +24,10 @@ import java.util.List;
 @Repository
 public interface VideoMapper extends BaseMapper<Video> {
 
-    @Select("select thumbnail_path,likes,tags from video where  uploader_id=#{userId}")
+    @Select("select file_path, thumbnail_path,likes,tags from video where  uploader_id=#{userId}")
     @Results({
 
+            @Result(property = "file_path",column = "file_path"),
             @Result(property = "thumbnail_path",column = "thumbnail_path"),
             @Result(property = "likes",column = "likes"),
             @Result(property = "tags",column = "tags")
