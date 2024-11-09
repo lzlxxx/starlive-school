@@ -4,7 +4,7 @@ spring:
     name: Starlive
     url: jdbc:mysql://localhost:8888/Starlive?characterEncoding=utf8&useSSL=false&serverTimezone=UTC
     username: root
-    password: 123456
+    password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
   activemq:
     broker-url:

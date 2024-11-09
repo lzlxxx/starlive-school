@@ -27,7 +27,7 @@ public class LiveLikeStrategy implements LikeService {
         //1.获取所需参数  直播间id    点赞数
         String contentId = likeRequest.getContentId();
         int num = likeRequest.getNum();
-        LiveCount liveCount = liveCountMapper.selectById(Long.parseLong(contentId));
+        LiveCount liveCount = liveCountMapper.getLiveCountById(Long.parseLong(contentId));
         if (liveCount == null) {
             throw new ServiceException("没找到直播间", BaseErrorCode.CLIENT_ERROR);
         }
@@ -44,7 +44,7 @@ public class LiveLikeStrategy implements LikeService {
                 try {
                     i++;
                     Integer count=(Integer)redisUtil.get("live:" + contentId); // 获取当前点赞数
-                    int row= liveCountMapper.updateById(liveCount);// 更新数据库中的点赞数    自己实现
+                    int row= liveCountMapper.updateLiveCount(liveCount.getId(),count.longValue());// 更新数据库中的点赞数    自己实现
                     if (row > 0) {
                         success = true;
                     } else {

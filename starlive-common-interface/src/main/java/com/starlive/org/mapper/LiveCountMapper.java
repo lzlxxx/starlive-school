@@ -20,7 +20,7 @@ public interface LiveCountMapper extends BaseMapper<LiveCount> {
     @Select("select id,room_id,user_id,max_people,live_likes,comments,click_commodity,click_activity,create_time,update_time,live_follows from live_count where id=#{Id}")
     public LiveCount getLiveCountById(@Param("Id") Long id);
     @Update("update live_count set live_likes=#{liveLikes} where id=#{Id}")
-   public void updateLiveCount(@Param("Id") Long id,@Param("liveLikes") Long liveLikes);
+   public int updateLiveCount(@Param("Id") Long id, @Param("liveLikes") Long liveLikes);
 }
 
 

@@ -56,6 +56,7 @@ public class CollectionServiceImpl extends ServiceImpl<CollectionMapper, Collect
     }
 
     private FavoriteResult handleAddCollection(Long userId, Long contentId, String type, String folderName, Long folderId) {
+
        //2.1.1 获取当前时间
         Date date = new Date();
         CollectionFolder collectionFolder;
