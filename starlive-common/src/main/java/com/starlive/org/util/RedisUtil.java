@@ -6,6 +6,7 @@ import org.springframework.data.redis.connection.ReturnType;
 import org.springframework.data.redis.core.*;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -17,6 +18,9 @@ public class RedisUtil {
 
     @Autowired
     private  RedisTemplate<String, Object> redisTemplate;
+    public void setExpire(String key, long timeout, TimeUnit unit) {
+redisTemplate.expire(key, timeout, unit);
+    }
 
     /**
      * String类型操作
@@ -81,6 +85,16 @@ public class RedisUtil {
     public void rpush(String key, Object value) {
         redisTemplate.opsForList().rightPush(key, value);
     }
+    public void rpushAllWithExpiry(String key, List<?> values, long timeout) {
+        try {
+            redisTemplate.opsForList().rightPushAll(key, values);
+            redisTemplate.expire(key, timeout, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            e.printStackTrace();
+
+        }
+    }
+    public Object range(String key, long start, long end) {return redisTemplate.opsForList().range(key, start, end);}
 
     public Object rpop(String key) {
         return redisTemplate.opsForList().rightPop(key);
@@ -131,6 +145,8 @@ public class RedisUtil {
         return redisTemplate.opsForZSet().remove(key, value) > 0;
     }
 
+
+
     /**
      * 事务支持
      * @param transactionLogic
@@ -154,8 +170,6 @@ public class RedisUtil {
                 lockValue.getBytes()            // 锁的 Value
         ));
     }
-
-
 
 
     // 创建固定大小的线程池

@@ -35,7 +35,7 @@ services:
     volumes:
       - redis_data:/data
 
-  rocketmq:
+   :
     image: apache/rocketmq:4.9.3
     container_name: rocketmq
     command: ["sh", "-c", "bin/mqbroker -n localhost:9876 boot"]

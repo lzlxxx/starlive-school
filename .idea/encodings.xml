@@ -6,6 +6,8 @@
     <file url="file://$PROJECT_DIR$/starlive-common-interface/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starlive-common-interface/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starlive-common/RedisUtils/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-common/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starlive-framework/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starlive-framework/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starlive-gateway/src/main/java" charset="UTF-8" />
@@ -29,6 +31,8 @@
     <file url="file://$PROJECT_DIR$/starlive-user/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/StarliveUserApplication.java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starlive-user/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-video/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starlive-video/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/untitled/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/untitled/src/main/resources" charset="UTF-8" />
   </component>
