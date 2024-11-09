@@ -40,9 +40,13 @@ CREATE TABLE comments (
     `is_pinned`       tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否置顶',
     `parent_id`       varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '顶级评论ID（如果此评论是回复，则指向顶级评论的ID）',
     PRIMARY KEY (`id`),
-    INDEX `idx_create_time` (`create_time`) COMMENT '按创建时间索引'
+    INDEX `idx_create_time` (`create_time`) COMMENT '按创建时间索引',
+    INDEX `idx_likes` (`likes`) COMMENT '按点赞数索引'
 ) ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 COMMENT='视频评论表'
 ROW_FORMAT=DYNAMIC;
+create index id on comments(id);
+create index father_comment_id on comments(father_comment_id);
+create index video_id on comments(video_id);
 

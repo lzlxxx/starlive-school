@@ -3,7 +3,7 @@ package com.starlive.org.mapper;
 import com.starlive.org.pojo.Comments;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.starlive.org.vo.CommentsResult;
-import com.starlive.org.vo.Reply;
+import com.starlive.org.vo.ReplyResult;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -37,15 +37,14 @@ public interface CommentsMapper extends BaseMapper<Comments> {
     public void deleteComment(@Param("commentId") String commentId);//删除评论或回复  （及其子评论）
     @Select("Select id, father_comment_id, to_user_id, video_id, from_user_id,comment, create_time, update_time, likes, replies_count, status, report_count, is_pinned, parent_id FROM comments WHERE id = #{commentId}")
     public Comments getCommentById(String commentId);//根据评论id获取评论
-
-
-    // 查询顶级评论
+    // 查询顶级评论 置顶评论优先
     @Select("SELECT " +
             "c.id AS comment_id, " +
             "c.father_comment_id AS father_comment_id, " +
             "c.from_user_id AS from_user_id, " +
             "u.username AS username, " +
             "u.avatar_url AS avatar_url, " +
+            "u.location AS user_location, " +
             "c.comment AS comment, " +
             "c.likes AS like_count, " +
             "c.replies_count AS replies_count, " +
@@ -53,9 +52,9 @@ public interface CommentsMapper extends BaseMapper<Comments> {
             "FROM comments c " +
             "LEFT JOIN users u ON c.from_user_id = u.user_id " +
             "WHERE c.video_id = #{videoId} AND c.father_comment_id IS NULL " +
-            "ORDER BY c.likes DESC, c.create_time DESC")
-    List<CommentsResult> getAllTopComments(@Param("videoId") String videoId);
-
+            "ORDER BY c.is_pinned DESC, c.likes DESC, c.create_time DESC "+
+            "LIMIT #{limit} OFFSET #{offset}")
+    List<CommentsResult> getAllTopComments(@Param("videoId") String videoId, @Param("limit") int limit, @Param("offset") int offset);
     // 查询回复
     @Select("SELECT " +
             "r.id AS comment_id, " +
@@ -69,9 +68,15 @@ public interface CommentsMapper extends BaseMapper<Comments> {
             "u.avatar_url AS avatar_url " +
             "FROM comments r " +
             "LEFT JOIN users u ON r.from_user_id = u.user_id " +
-            "WHERE r.father_comment_id IN " +
-            "(SELECT id FROM comments WHERE video_id = #{videoId} AND father_comment_id IS NULL)")
-    List<Reply> getReplies(@Param("videoId") String videoId);
+            "WHERE r.father_comment_id = #{commentId} " +
+            "ORDER BY  r.create_time DESC " +
+            "LIMIT #{limit} OFFSET #{offset}")
+    List<ReplyResult> getReplies(@Param("videoId") String videoId, @Param("commentId") String commentId, @Param("limit") int limit, @Param("offset") int offset);
+    // 查询回复数
+    @Select("SELECT COUNT(*) FROM comments WHERE video_id = #{videoId}")
+    int getCommentsCount(@Param("videoId") String videoId);//获取评论区总数
+    @Select("SELECT COUNT(*) FROM comments WHERE video_id = #{videoId} AND father_comment_id= #{commentId}")
+    int getRepliesCount(@Param("videoId") String videoId,@Param("commentId") String commentId);//根据评论ID获取其回复数
 }
 
 

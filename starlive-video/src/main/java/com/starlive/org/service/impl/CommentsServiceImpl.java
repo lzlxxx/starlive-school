@@ -6,15 +6,16 @@ import com.starlive.org.exception.ServiceException;
 import com.starlive.org.mapper.CommentsMapper;
 import com.starlive.org.pojo.Comments;
 import com.starlive.org.service.CommentsService;
+import com.starlive.org.util.RedisUtil;
 import com.starlive.org.vo.CommentsResult;
-import com.starlive.org.vo.Reply;
+import com.starlive.org.vo.ReplyResult;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.concurrent.TimeUnit;
 
 /**
 * @author nan
@@ -26,25 +27,50 @@ public class CommentsServiceImpl extends ServiceImpl<CommentsMapper, Comments>
     implements CommentsService{
     @Autowired
     private CommentsMapper commentsMapper;
+    @Autowired
+    private RedisUtil redisUtil;
 
     @Override
-    public List<CommentsResult> getComments(String videoId) {
-        // 1、获取一级评论
-        List<CommentsResult> topComments = commentsMapper.getAllTopComments(videoId);
-        System.out.println(topComments);
-        // 2.获取所有回复
-        List<Reply> replies = commentsMapper.getReplies(videoId);
-        System.out.println(replies);
-        // 3.将回复对应到其的一级评论中
-        Map<String, List<Reply>> repliesMap = replies.stream()
-                .collect(Collectors.groupingBy(Reply::getFatherCommentId));
-        for (CommentsResult comment : topComments) {
-            List<Reply> commentReplies = repliesMap.get(comment.getCommentId());
-            if (commentReplies != null) {
-                comment.setReplies(commentReplies);
+    public List<CommentsResult> getComments(String videoId,int limit,int offset) {
+        List<CommentsResult> comments=null;
+        try {
+            String key="firstComments:"+videoId;
+            //1.分页查询redis中的一级评论
+             comments = (List<CommentsResult>)(redisUtil.range(key, offset, offset + limit - 1));
+             //2.如果redis中没有一级评论则从数据库中查询并存入redis且设置50秒的缓存时间
+            if (comments == null || comments.isEmpty()) {
+                comments=commentsMapper.getAllTopComments(videoId, limit, offset);
+                if (comments != null && !comments.isEmpty()) {
+                    redisUtil.rpushAllWithExpiry(key, comments, 50);
+                }
             }
+        }catch (Exception e){
+            throw new ServiceException("获取评论失败");
         }
-        return topComments;
+        return comments;
+    }
+    @Override
+
+    public List<ReplyResult> getReplies(String videoId, String commentId, int limit, int offset) {
+        List<ReplyResult> replies=null;
+        try {
+            String key="reply:"+videoId+":"+commentId;
+            //1.分页查询redis中的一级评论
+            replies = (List<ReplyResult>)(redisUtil.range(key, offset, offset + limit - 1));
+            //2.如果redis中没有一级评论则从数据库中查询并存入redis且设置50秒的缓存时间
+            if (replies == null || replies.isEmpty())
+                replies=commentsMapper.getReplies(videoId,commentId, limit, offset);
+                for (ReplyResult reply : replies) {
+                    redisUtil.rpush(key, reply);
+                    redisUtil.setExpire(key, 50, TimeUnit.SECONDS);
+                }
+                // 更新获取的回复列表
+                replies =(List<ReplyResult>)redisUtil.range(key, offset, offset + limit - 1);
+
+        }catch (Exception e){
+            throw new ServiceException("获取回复失败");
+        }
+        return replies;
     }
 
     @Override
@@ -96,6 +122,11 @@ public class CommentsServiceImpl extends ServiceImpl<CommentsMapper, Comments>
         }catch (Exception e){
             throw new ServiceException("操作失败");
         }
+    }
+
+    @Override
+    public Integer getCommentsCount(String videoId) {
+        return commentsMapper.getCommentsCount(videoId);
     }
 
     private static Comments getComments(CommentsRequest commentsRequest) {

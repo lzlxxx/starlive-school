@@ -6,6 +6,7 @@ import com.starlive.org.result.WebResult;
 import com.starlive.org.result.WebResultUtil;
 import com.starlive.org.service.CommentsService;
 import com.starlive.org.vo.CommentsResult;
+import com.starlive.org.vo.ReplyResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -54,9 +55,29 @@ public class CommentsController {
         }
         return WebResultUtil.success();
     }
-    @GetMapping("/{videoId}")//获取评论
-    public WebResult<List<CommentsResult>> getComments(@PathVariable String videoId) {
-        List<CommentsResult> comments = commentsService.getComments(videoId);
+    @GetMapping("/{videoId}")//获取顶级评论
+    public WebResult<List<CommentsResult>> getComments(@PathVariable String videoId,@RequestParam("limit") int limit,@RequestParam("offset") int offset) {
+        List<CommentsResult> comments=null;
+        try{
+             comments = commentsService.getComments(videoId,limit,offset);
+        }catch (ServiceException e){
+            return WebResultUtil.failure(e);
+        }
         return WebResultUtil.success(comments);
+    }
+    @GetMapping("/{videoId}/{commentId}")//获取回复
+    public WebResult<List<ReplyResult>> getReplies(@PathVariable String videoId, @PathVariable String commentId, @RequestParam("limit") int limit, @RequestParam("offset") int offset) {
+        List<ReplyResult> replies=null;
+        try{
+            replies = commentsService.getReplies(videoId,commentId,limit,offset);
+        }catch (ServiceException e){
+            return WebResultUtil.failure(e);
+        }
+        return WebResultUtil.success(replies);
+
+    }
+    @GetMapping("/{videoId}/getComments")//获取评论区评论数
+    public WebResult<Integer>getCommentsCount(@PathVariable String videoId) {
+        return   WebResultUtil.success( commentsService.getCommentsCount(videoId));
     }
 }
