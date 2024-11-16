@@ -20,6 +20,7 @@ create table live_count(
     user_id bigint unsigned not null COMMENT '主播id',
     max_people bigint unsigned comment '观看人数峰值',
     live_likes bigint unsigned comment '直播间点赞总数',
+    live_follows bigint unsigned comment '直播间关注总数',
     comments bigint unsigned comment '弹幕总数',
     click_commodity bigint unsigned comment '点击商品链接总数',
     click_activity bigint unsigned comment '点击活动链接总数',
@@ -29,6 +30,8 @@ create table live_count(
     foreign key (room_id) references live(room_id),
     foreign key (user_id) references live(user_id)
 );
+
+
 create index create_time_idx on live_count(create_time);
 
 

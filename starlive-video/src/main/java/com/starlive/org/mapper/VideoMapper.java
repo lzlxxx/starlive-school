@@ -1,6 +1,7 @@
 package com.starlive.org.mapper;
 
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.starlive.org.enity.Video;
 import org.apache.ibatis.annotations.*;
 
@@ -8,7 +9,7 @@ import org.apache.ibatis.annotations.*;
 import java.util.List;
 @Mapper
 
-public interface VideoMapper {
+public interface VideoMappe extends BaseMapper<Video> {
     @Insert("INSERT INTO videos (uploader_id, title, description, file_path, thumbnail_path, create_time, upload_time, duration, views, likes, total_collections, comments, tags, category, status, privacy, pv) " +
             "VALUES (#{uploaderId}, #{title}, #{description}, #{filePath}, #{thumbnailPath}, #{createTime}, #{uploadTime}, #{duration}, #{views}, #{likes}, #{totalCollections}, #{comments}, #{tags}, #{category}, #{status}, #{privacy}, #{pv})")
     @Options(useGeneratedKeys = true, keyProperty = "id")  // 自动生成主键
@@ -29,4 +30,12 @@ public interface VideoMapper {
 
     @Delete("DELETE FROM videos WHERE id = #{id}")
     void deleteById(int id);
+    @Select("select likes from video where id=#{content}")
+    public Integer getVideoCount(@Param("content") Integer content);
+
+    @Select("select id,uploader_id,title,description,file_path,thumbnail_path,create_time,uploader_id,views,likes,total_collections,comments,tags,category,status,privacy,pv from video where id=#{content}")
+    public Video getVideoById(@Param("content") Integer content);
+    @Update("update video set total_collections=#{totalCollections} where id=#{content}")
+    public void updateTotalCollections(@Param("content") Integer content,@Param("totalCollections") Integer totalCollections);
+
 }
