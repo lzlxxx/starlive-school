@@ -5,6 +5,7 @@ CREATE TABLE events (
     start_time DATETIME NOT NULL COMMENT '活动开始时间',
     end_time DATETIME NOT NULL COMMENT '活动结束时间',
     location VARCHAR(255) COMMENT '活动地点',
+    locationpoint POINT not null comment '地理位置信息（经纬度）',
     organizer_id BIGINT NOT NULL COMMENT '活动组织者ID',
     status ENUM('draft', 'published', 'ongoing', 'finished', 'cancelled') DEFAULT 'draft' COMMENT '活动状态',
     create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
