@@ -1,17 +1,11 @@
 #\u6570\u636E\u5E93\u914D\u7F6E
 spring:
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/StarLive?allowPublicKeyRetrieval=true&useSSL=false?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
+    name: starLive
+    url: jdbc:mysql://localhost:3306/starLive?characterEncoding=utf8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
     password: root
-    type: com.zaxxer.hikari.HikariDataSource
-    hikari:
-      maximum-pool-size: 10
-      minimum-idle: 2
-      idle-timeout: 600000
-      max-lifetime: 1800000
-      connection-timeout: 30000
+    driver-class-name: com.mysql.cj.jdbc.Driver
   activemq:
     broker-url:
   elasticsearch:
