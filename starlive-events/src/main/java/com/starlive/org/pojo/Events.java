@@ -46,6 +46,9 @@ public class Events implements Serializable {
      */
     private String location;
 
+    @TableField(value = "location_point")
+    private GeoPoint locationPoint;
+
     /**
      * æ´»åŠ¨ç»„ç»‡è€…ID
      */

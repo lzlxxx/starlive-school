@@ -12,8 +12,8 @@ import org.apache.ibatis.annotations.*;
 */
 @Mapper
 public interface EventsMapper extends BaseMapper<Events> {
-    @Insert("INSERT INTO events (title, description, start_time, end_time, location, organizer_id, status, create_time, update_time, del_flag, poster_url) " +
-            "VALUES (#{title}, #{description}, #{startTime}, #{endTime}, #{location}, #{organizerId}, #{status}, now(), now(), 0, #{posterUrl})")
+    @Insert("INSERT INTO events (title, description, start_time, end_time, location,location_point, organizer_id, status, create_time, update_time, del_flag, poster_url) " +
+            "VALUES (#{title}, #{description}, #{startTime}, #{endTime}, #{location},#{locationPoint,typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, #{organizerId}, #{status}, NOW(), NOW(), 0, #{posterUrl})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insertEvent(Events event);
 
@@ -27,7 +27,8 @@ public interface EventsMapper extends BaseMapper<Events> {
             @Result(property = "description", column = "description"),
             @Result(property = "startTime", column = "start_time"),
             @Result(property = "endTime", column = "end_time"),
-            @Result(property = "location", column = "location",typeHandler = com.starlive.org.handler.GeoPointTypeHandler.class),
+            @Result(property = "location",column = "location"),
+            @Result(property = "locationPoint", column = "location_point",typeHandler = com.starlive.org.handler.GeoPointTypeHandler.class),
             @Result(property = "organizerId", column = "organizer_id"),
             @Result(property = "status", column = "status"),
             @Result(property = "createTime", column = "create_time"),

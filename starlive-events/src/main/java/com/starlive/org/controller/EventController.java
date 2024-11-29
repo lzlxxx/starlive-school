@@ -4,7 +4,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.starlive.org.dto.EventRequest;
 import com.starlive.org.dto.EventScheduleDto;
 import com.starlive.org.errcode.BaseErrorCode;
-import com.starlive.org.mapper.EventScheduleMapper;
 import com.starlive.org.pojo.Events;
 import com.starlive.org.result.WebResult;
 import com.starlive.org.result.WebResultUtil;
@@ -53,7 +52,8 @@ public class EventController {
 
     @GetMapping("/bind")
     @Operation(summary = "视频活动绑定")
-    public WebResult bind(@RequestParam(value = "eventId") Long eventId,@RequestParam(value = "vedioId") int vedioId){
+    public WebResult bind(@RequestParam(value = "eventId",required = true) Long eventId,
+                          @RequestParam(value = "vedioId",required = true) int vedioId){
 
         String code=eventService.bindVedio(eventId,vedioId);
         if(code.equals(BaseErrorCode.EVENT_NOT_ERROR.code())){
@@ -64,7 +64,8 @@ public class EventController {
     }
     @GetMapping("/recommed")
     @Operation(summary = "推荐信息")
-    public WebResult recommed(@RequestParam(value = "latitude") double latitude, @RequestParam(value = "longitude") double longitude, @RequestParam(value = "radius") int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size")int size) throws JsonProcessingException {
+    public WebResult recommed(@RequestParam(value = "latitude",required = true) double latitude, @RequestParam(value = "longitude",required = true) double longitude,
+                              @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
         List<Events> list = eventService.findEventsNearby(latitude,longitude,radius,page,size);
         if(!list.isEmpty()) {
             return WebResultUtil.success(list);
@@ -76,7 +77,8 @@ public class EventController {
     }
     @GetMapping("/recommed/vedio")
     @Operation(summary = "推荐活动视频")
-    public WebResult recommedVedio(@RequestParam(value = "latitude") double latitude,@RequestParam(value = "longitude") double longitude,@RequestParam(value = "radius") int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size")int size) throws JsonProcessingException {
+    public WebResult recommedVedio(@RequestParam(value = "latitude",required = true) double latitude,@RequestParam(value = "longitude",required = true) double longitude,
+                                   @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page",required = true) int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
         List<EventVideoVo> eventVideoVos=eventService.getVedios(latitude,longitude,radius,page,size);
         if(!eventVideoVos.isEmpty()) {
             return WebResultUtil.success(eventVideoVos);

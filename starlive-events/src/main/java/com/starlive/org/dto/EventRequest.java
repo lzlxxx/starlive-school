@@ -1,6 +1,7 @@
 package com.starlive.org.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.starlive.org.pojo.GeoPoint;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
@@ -24,6 +25,8 @@ public class  EventRequest {
     private Date endTime;
     @NotBlank
     private String location;
+
+    private GeoPoint locationPoint;
     @NotNull
     private Long organizerId;
     private String posterUrl;

@@ -99,7 +99,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         Events event = new Events();
         BeanUtils.copyProperties(eventDto, event);
         event.setStatus("draft");
-        System.out.println(event);
+        System.out.println("+++++++++++++++++"+event);
         return event;
     }
 
