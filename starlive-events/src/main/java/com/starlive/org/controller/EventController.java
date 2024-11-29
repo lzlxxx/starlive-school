@@ -52,6 +52,7 @@ public class EventController {
     }
 
     @GetMapping("/bind")
+    @Operation(summary = "视频活动绑定")
     public WebResult bind(@RequestParam(value = "eventId") Long eventId,@RequestParam(value = "vedioId") int vedioId){
 
         String code=eventService.bindVedio(eventId,vedioId);

@@ -6,7 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-@EnableMPP
+//@EnableMPP
 @MapperScan("com.starlive.org.mapper")
 public class StarliveEventsApplication {
 

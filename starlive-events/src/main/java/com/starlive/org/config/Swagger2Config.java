@@ -29,7 +29,7 @@
 //        return new ApiInfoBuilder()
 //                .title("活动接口")
 //                .description("starlive-events 接口")
-//                .termsOfServiceUrl("http://localhost:8080/")
+//                .termsOfServiceUrl("http://localhost:9898/")
 //                .version("V1.0")
 //                .build();
 //    }

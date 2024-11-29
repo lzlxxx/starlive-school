@@ -17,6 +17,8 @@ public enum BaseErrorCode implements IErrorCode {
     PASSWORD_VERIFY_ERROR("A0120", "密码校验失败"),
     PASSWORD_SHORT_ERROR("A0121", "密码长度不够"),
     PHONE_VERIFY_ERROR("A0151", "手机格式校验失败"),
+    EVENT_NOT_ERROR("E0100","活动不存在"),
+    VIDEO_NOT_ERROR("E0200","视频不存在"),
 
     // ========== 二级宏观错误码 系统请求缺少幂等Token ==========
     IDEMPOTENT_TOKEN_NULL_ERROR("A0200", "幂等Token为空"),
