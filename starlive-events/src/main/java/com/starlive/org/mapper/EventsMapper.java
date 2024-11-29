@@ -2,10 +2,7 @@ package com.starlive.org.mapper;
 
 import com.starlive.org.pojo.Events;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Options;
-import org.apache.ibatis.annotations.SelectKey;
+import org.apache.ibatis.annotations.*;
 
 /**
 * @author nan
@@ -19,6 +16,24 @@ public interface EventsMapper extends BaseMapper<Events> {
             "VALUES (#{title}, #{description}, #{startTime}, #{endTime}, #{location}, #{organizerId}, #{status}, now(), now(), 0, #{posterUrl})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insertEvent(Events event);
+
+
+
+    @Select("SELECT id, title, description, start_time, end_time, location, organizer_id, status, create_time, update_time " +
+            "FROM events WHERE del_flag = 0 and id=#{eventId}")  // Assuming del_flag indicates soft delete
+    @Results({
+            @Result(property = "id", column = "id"),
+            @Result(property = "title", column = "title"),
+            @Result(property = "description", column = "description"),
+            @Result(property = "startTime", column = "start_time"),
+            @Result(property = "endTime", column = "end_time"),
+            @Result(property = "location", column = "location",typeHandler = com.starlive.org.handler.GeoPointTypeHandler.class),
+            @Result(property = "organizerId", column = "organizer_id"),
+            @Result(property = "status", column = "status"),
+            @Result(property = "createTime", column = "create_time"),
+            @Result(property = "updateTime", column = "update_time")
+    })
+    Events selectEvent(@Param("eventId") Long eventId);
 }
 
 

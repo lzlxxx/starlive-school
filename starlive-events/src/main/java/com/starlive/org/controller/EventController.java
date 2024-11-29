@@ -1,16 +1,21 @@
 package com.starlive.org.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.starlive.org.dto.EventRequest;
 import com.starlive.org.dto.EventScheduleDto;
+import com.starlive.org.errcode.BaseErrorCode;
 import com.starlive.org.mapper.EventScheduleMapper;
+import com.starlive.org.pojo.Events;
 import com.starlive.org.result.WebResult;
 import com.starlive.org.result.WebResultUtil;
 import com.starlive.org.service.EventScheduleService;
 import com.starlive.org.service.EventsService;
 import com.starlive.org.vo.EventDocument;
 import com.starlive.org.vo.EventResult;
+import com.starlive.org.vo.EventVideoVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
@@ -44,5 +49,36 @@ public class EventController {
     public WebResult<Void> addSchedule(@PathVariable("id") Long event_id,@RequestBody List<EventScheduleDto> eventScheduleDto){
         eventScheduleService.addEventSchedule(event_id,eventScheduleDto);
         return WebResultUtil.success();
+    }
+
+    @GetMapping("/bind")
+    public WebResult bind(@RequestParam(value = "eventId") Long eventId,@RequestParam(value = "vedioId") int vedioId){
+
+        String code=eventService.bindVedio(eventId,vedioId);
+        if(code.equals(BaseErrorCode.EVENT_NOT_ERROR.code())){
+            return WebResultUtil.failure(BaseErrorCode.EVENT_NOT_ERROR.code(),BaseErrorCode.EVENT_NOT_ERROR.message());
+        }else if(code.equals(BaseErrorCode.VIDEO_NOT_ERROR.code())){
+            return WebResultUtil.failure(BaseErrorCode.VIDEO_NOT_ERROR.code(),BaseErrorCode.VIDEO_NOT_ERROR.message());
+        }else return WebResultUtil.success();
+    }
+    @GetMapping("/recommed")
+    @Operation(summary = "推荐信息")
+    public WebResult recommed(@RequestParam(value = "latitude") double latitude, @RequestParam(value = "longitude") double longitude, @RequestParam(value = "radius") int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size")int size) throws JsonProcessingException {
+        List<Events> list = eventService.findEventsNearby(latitude,longitude,radius,page,size);
+        if(!list.isEmpty()) {
+            return WebResultUtil.success(list);
+        }else {
+            return WebResultUtil.failure("402","附近无活动");
+        }
+
+
+    }
+    @GetMapping("/recommed/vedio")
+    @Operation(summary = "推荐活动视频")
+    public WebResult recommedVedio(@RequestParam(value = "latitude") double latitude,@RequestParam(value = "longitude") double longitude,@RequestParam(value = "radius") int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size")int size) throws JsonProcessingException {
+        List<EventVideoVo> eventVideoVos=eventService.getVedios(latitude,longitude,radius,page,size);
+        if(!eventVideoVos.isEmpty()) {
+            return WebResultUtil.success(eventVideoVos);
+        }else return WebResultUtil.failure();
     }
 }

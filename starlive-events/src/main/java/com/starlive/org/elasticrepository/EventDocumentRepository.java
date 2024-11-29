@@ -1,7 +1,9 @@
 package com.starlive.org.elasticrepository;
 
+import com.starlive.org.pojo.Events;
 import com.starlive.org.vo.EventDocument;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.annotations.Query;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
@@ -22,5 +24,13 @@ public interface EventDocumentRepository extends ElasticsearchRepository<EventDo
             "  }\n" +
             "}")
     Page<EventDocument> searchByDescriptionOrOrganizer(String keyword, Pageable pageable);
+
+    // 自定义方法：在指定位置（Point）和半径（Distance）范围内查询活动
+    @Query("{\"bool\": {\"filter\": {\"geo_distance\": {\"distance\": \"?2km\", \"location\": {\"lat\": ?0, \"lon\": ?1}}}}}")
+    List<Events> findEventsByGeoLocation(double latitude, double longitude, double radius, PageRequest pageRequest);
+
+
+    @Query("{\"bool\": {\"filter\": {\"geo_distance\": {\"distance\": \"?2km\", \"location\": {\"lat\": ?0, \"lon\": ?1}}}}}")
+    List<Events> findEventsByGeoLocationBind(double latitude, double longitude, int radius);
 
 }

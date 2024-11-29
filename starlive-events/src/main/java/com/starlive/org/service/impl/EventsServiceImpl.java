@@ -1,16 +1,22 @@
 package com.starlive.org.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.dto.EventRequest;
 import com.starlive.org.dto.EventRewardDto;
 import com.starlive.org.elasticrepository.EventDocumentRepository;
+import com.starlive.org.errcode.BaseErrorCode;
 import com.starlive.org.exception.ServiceException;
 import com.starlive.org.mapper.*;
 import com.starlive.org.pojo.*;
 import com.starlive.org.service.EventsService;
+import com.starlive.org.util.RedisUtil;
 import com.starlive.org.vo.EventDocument;
 import com.starlive.org.vo.EventResult;
 import com.starlive.org.vo.EventRewardsVo;
+import com.starlive.org.vo.EventVideoVo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -22,6 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -47,6 +55,15 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
 
     @Autowired
     private EventDocumentRepository eventDocumentRepository;
+
+
+    private static final int Time=60;
+
+    @Autowired
+    private VideoMapper videoMapper;
+
+    @Autowired
+    private RedisUtil redisUtil;
 
     // 创建活动
     @Transactional
@@ -164,6 +181,164 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         } catch (Exception e) {
             return null;
         }
+    }
+
+
+    @Override
+    public List<Events> findEventsNearby(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException {
+        //es分页检索附件活动
+        String cacheKey="EventsNearby:lat:"+latitude+",long:"+longitude+",radius:"+radius;
+        ObjectMapper objectMapper = new ObjectMapper();
+        List<Events> eventsList = null;
+        //1.从缓存获取
+        String ListEventsJson= (String) redisUtil.get(cacheKey);
+        if(ListEventsJson!=null){
+            eventsList=objectMapper.readValue(ListEventsJson,new TypeReference<List<Events>>(){});
+            if(!eventsList.isEmpty()){
+                return eventsList;
+            }
+        }else {
+            String lockKey="lat:"+latitude+",long:"+longitude+",radius:"+radius;
+            String lockValue= UUID.randomUUID().toString();
+            try{
+                Boolean isLockAcquired=redisUtil.setIfAbsent(lockKey,lockValue,10, TimeUnit.SECONDS);
+                if(Boolean.TRUE.equals(isLockAcquired)){
+                    ListEventsJson= (String) redisUtil.get(cacheKey);
+                    if(ListEventsJson!=null){
+                        eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<Events>>() {});
+                        if(!eventsList.isEmpty()){
+                            return eventsList;
+                        }
+                    }else {
+                        //从es获取
+                        PageRequest pageRequest = PageRequest.of(page, size);
+                        eventsList=eventDocumentRepository.findEventsByGeoLocation(latitude,longitude,radius,pageRequest);
+                        if(!eventsList.isEmpty()){
+                            ListEventsJson= objectMapper.writeValueAsString(eventsList);
+                            redisUtil.set(cacheKey,ListEventsJson,Time,TimeUnit.SECONDS);
+
+                        }
+                    }
+                }else {
+                    for (int i=0;i<5;i++) {
+                        Thread.sleep(1000);
+                        ListEventsJson = (String) redisUtil.get(cacheKey);
+                        if (ListEventsJson != null) {
+                            eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<Events>>() {});
+                            return eventsList;
+                        }
+                    }
+                }
+            }catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            } finally {
+                // Lua 脚本
+                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
+                        "return redis.call('del', KEYS[1]) " +
+                        "else return 0 end";
+                // 执行 Lua 脚本
+                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
+            }
+
+        }
+        return eventsList;
+    }
+
+
+    @Override
+    public List<EventVideoVo> getVedios(double latitude, double longitude, int radius,int page,int size) throws JsonProcessingException {
+
+//        for (Events event : eventsList) {
+//            List<Video> videos=videoMapper.selectVideoList(event.getId());
+//            EventVideoVo eventVideoVo=new EventVideoVo();
+//            eventVideoVo.setVideoList(videos);
+//            eventVideoVo.setEvnet(event);
+//
+//        }
+        List<EventVideoVo> videoVoList = null;
+        String cacheKey = "getVedios:lat:" + latitude + ",long:" + longitude + ",radius:" + radius;
+        ObjectMapper objectMapper = new ObjectMapper();
+        String ListEventVedioJson = (String) redisUtil.get(cacheKey);
+        //1.从缓存获取
+        if (ListEventVedioJson != null) {
+            videoVoList = objectMapper.readValue(ListEventVedioJson, new TypeReference<List<EventVideoVo>>() {
+            });
+            if (!videoVoList.isEmpty()) {
+                return videoVoList;
+            }
+        } else {
+            String lockKey = "getVedios:lat:" + latitude + ",long:" + longitude + ",radius:" + radius;
+            String lockValue = UUID.randomUUID().toString();
+            try {
+                Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 10, TimeUnit.SECONDS);
+                if (Boolean.TRUE.equals(isLockAcquired)) {
+                    ListEventVedioJson = (String) redisUtil.get(cacheKey);
+                    if (ListEventVedioJson != null) {
+                        videoVoList = objectMapper.readValue(ListEventVedioJson, new TypeReference<List<EventVideoVo>>() {
+                        });
+                        if (!videoVoList.isEmpty()) {
+                            return videoVoList;
+                        }
+                    } else {
+                        //从es获取
+                        //1.通过es分页查询附件活动
+                        List<Events> eventsList = this.findEventsNearby(latitude, longitude, radius, page, size);
+                        //2.Stream流将video和event重新封装成集合EventVideoVo
+                        videoVoList = eventsList.stream().map(events -> {
+                            List<Video> videos = videoMapper.selectVideoList(events.getId());
+                            return new EventVideoVo(videos,events);
+                        }).collect(Collectors.toList());
+                        if (!videoVoList.isEmpty()) {
+                            ListEventVedioJson = objectMapper.writeValueAsString(videoVoList);
+                            redisUtil.set(cacheKey, ListEventVedioJson, Time, TimeUnit.SECONDS);
+
+                        }
+                    }
+                } else {
+                    for (int i = 0; i < 5; i++) {
+                        Thread.sleep(1000);
+                        ListEventVedioJson = (String) redisUtil.get(cacheKey);
+                        if (ListEventVedioJson != null) {
+                            videoVoList = objectMapper.readValue(ListEventVedioJson, new TypeReference<List<EventVideoVo>>() {
+                            });
+                            return videoVoList;
+                        }
+                    }
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            } finally {
+                // Lua 脚本
+                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
+                        "return redis.call('del', KEYS[1]) " +
+                        "else return 0 end";
+                // 执行 Lua 脚本
+                redisUtil.executeLuaScript(luaScript, lockKey, lockValue);
+            }
+        }
+        return videoVoList;
+
+    }
+
+    @Transactional
+    @Override
+    public String bindVedio(Long eventId, int vedioId) {
+        Events event=eventMapper.selectEvent(eventId);
+        if (event==null){
+            return BaseErrorCode.EVENT_NOT_ERROR.code() ;
+        }
+        Video video=videoMapper.selectVideo(vedioId);
+        if(video==null){
+            return BaseErrorCode.VIDEO_NOT_ERROR.code() ;
+        }
+        video.setEventId(eventId);
+        //将活动ID绑定到视频表
+        videoMapper.updateEventId(eventId,video.getVideoId());
+        return "200";
     }
 }
 
