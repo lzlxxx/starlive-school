@@ -11,6 +11,15 @@
     <artifactId>starlive-events</artifactId>
     <dependencies>
 
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+        <!-- 官方建议是springdoc替代springfox-->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+        </dependency>
         <!-- https://doc.xiaominfo.com/knife4j/documentation/ -->
         <dependency>
             <groupId>com.github.xiaoymin</groupId>
