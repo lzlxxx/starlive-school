@@ -8,6 +8,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * <p>
@@ -43,10 +44,10 @@ public class Video implements Serializable {
     private String thumbnailPath;
 
     @ApiModelProperty("创建时间")
-    private LocalDateTime createTime;
+    private Date createTime;
 
     @ApiModelProperty("视频上传时间，默认为当前时间")
-    private LocalDateTime uploadTime;
+    private Date uploadTime;
 
     @ApiModelProperty("视频时长（秒）")
     private Integer duration;

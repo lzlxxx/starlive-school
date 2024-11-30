@@ -18,15 +18,15 @@ import java.util.List;
 * @createDate 2024-11-09 00:36:04
 */
 public interface EventsService extends IService<Events> {
-    public EventResult createEvent(EventRequest events);
-    public Page<EventDocument> findEvent(String keyword, int page, int size);
+    EventResult createEvent(EventRequest events);
+    Page<EventDocument> findEvent(String keyword, int page, int size);
 
 
-    public List<Events> findEventsNearby(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
+    Page<EventDocument> findEventsNearby(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
 
 
 
-    List<EventVideoVo> getVedios(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
+    Page<EventVideoVo> getVedios(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
 
     String bindVedio(Long eventId, int vedioId);
 }

@@ -2,7 +2,7 @@ package com.starlive.org.utils;
 
 
 
-import com.starlive.org.pojo.GeoPoint;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 import com.vividsolutions.jts.geom.*;
 import com.vividsolutions.jts.geom.impl.CoordinateArraySequence;
 import com.vividsolutions.jts.geom.impl.CoordinateArraySequenceFactory;
@@ -61,7 +61,7 @@ public class GeoPointConverter {
         if (geoPoint == null) {
             return null;
         }
-        Coordinate coordinate = new Coordinate(geoPoint.getLat(), geoPoint.getLng());
+        Coordinate coordinate = new Coordinate(geoPoint.getLat(), geoPoint.getLon());
         CoordinateArraySequence coordinateArraySequence = new CoordinateArraySequence(new Coordinate[]{coordinate}, 2);
         Point point = new Point(coordinateArraySequence, new GeometryFactory());
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {

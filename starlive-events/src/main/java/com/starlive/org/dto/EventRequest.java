@@ -1,9 +1,10 @@
 package com.starlive.org.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.starlive.org.pojo.GeoPoint;
+
 import jakarta.validation.constraints.*;
 import lombok.Data;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 
 import java.util.Date;
@@ -12,7 +13,7 @@ import java.util.List;
 @Data
 public class  EventRequest {
     @NotBlank
-    private String username;//组织者的用户名
+    private String organizerName;//组织者的用户名
     @NotNull
     private String title;
     @Size(max=100)

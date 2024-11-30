@@ -17,15 +17,17 @@ import com.starlive.org.vo.EventDocument;
 import com.starlive.org.vo.EventResult;
 import com.starlive.org.vo.EventRewardsVo;
 import com.starlive.org.vo.EventVideoVo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -37,6 +39,7 @@ import java.util.stream.Collectors;
 * @description 针对表【events】的数据库操作Service实现
 * @createDate 2024-11-09 00:36:04
 */
+@Slf4j
 @Service
 public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> implements EventsService {
 
@@ -69,7 +72,6 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
     @Transactional
     public EventResult createEvent(EventRequest eventDto) {
         try {
-            System.out.println(eventDto);
             // 1. 创建活动
             Events event = createEventEntity(eventDto);
             eventMapper.insertEvent(event);
@@ -84,22 +86,19 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             // 4. 处理奖励信息
             List<EventRewards> eventRewards = handleEventRewards(eventDto, event);
 
-            // 5. 保存到 Elasticsearch
+            // 5. 保存到es
             saveEventToElasticSearch(event, eventDto,eventRewards);
-
-            // 返回结果
             return new EventResult(event.getId(), organizer.getId());
         } catch (Exception e) {
             throw new ServiceException("创建活动失败");
         }
     }
 
-    // 创建活动实体
+    // 创建活动
     private Events createEventEntity(EventRequest eventDto) {
         Events event = new Events();
         BeanUtils.copyProperties(eventDto, event);
         event.setStatus("draft");
-        System.out.println("+++++++++++++++++"+event);
         return event;
     }
 
@@ -109,7 +108,6 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         organizer.setEventId(eventId);
         organizer.setOrganizerId(eventDto.getOrganizerId());
         organizer.setRole("host");
-        System.out.println(organizer);
         return organizer;
     }
 
@@ -121,13 +119,13 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         statusLog.setNewStatus("draft");
         statusLog.setChangedBy(eventDto.getOrganizerId());
         eventStatusLogMapper.insertStatusLog(statusLog);
-        System.out.println(statusLog);
     }
 
     // 处理活动奖励
     private  List<EventRewards> handleEventRewards(EventRequest eventDto, Events event) {
         List<EventRewardDto> eventRewards = eventDto.getRewards();
         if (eventRewards != null && !eventRewards.isEmpty()) {
+            //4.1将dto的奖励字段数据赋值给插入数据库的奖励类
             List<EventRewards> rewards = eventRewards.stream()
                     .map(rewardDto -> createEventReward(rewardDto, event))
                     .collect(Collectors.toList());
@@ -144,77 +142,97 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         reward.setRewardName(rewardDto.getRewardName());
         reward.setDescription(rewardDto.getDescription());
         reward.setQuantity(rewardDto.getQuantity());
-        System.out.println(reward);
         return reward;
     }
 
     // 保存活动到 Elasticsearch
     private void saveEventToElasticSearch(Events event, EventRequest eventDto,List<EventRewards> eventRewards) {
+        //5.1 创建索引库实例
         EventDocument eventDocument = new EventDocument();
+        //5.2 将实体类对象转换为索引库对象
         BeanUtils.copyProperties(event, eventDocument);
-        eventDocument.setOrganizerName(eventDto.getUsername());
-        // 确保 rewards 字段始终是非 null 的列表
+        //5.3 赋值组织者的姓名
+        eventDocument.setOrganizerName(eventDto.getOrganizerName());
+        // 5.4确保 rewards 字段始终是非 null 的列表
         List<EventRewardsVo> eventRewardsVoList = new ArrayList<>();
         if (eventRewards != null && !eventRewards.isEmpty()) {
             for (EventRewards eventReward : eventRewards) {
                 EventRewardsVo eventRewardsVo = new EventRewardsVo();
+                //5.4.1 只保留用户可以看到的奖励的字段  vo
                 BeanUtils.copyProperties(eventReward, eventRewardsVo);
+                //5.4.2 添加奖励
                 eventRewardsVoList.add(eventRewardsVo);
             }
         }
-        eventDocument.setRewards(eventRewardsVoList); // 直接设置为空列表，避免传递 null
+        //5.5 如果没有奖励  直接设置为空列表，避免传递 null
+        eventDocument.setRewards(eventRewardsVoList);
+        //5.6 确保 schedule 字段始终是非 null 的列表  因为活动表得要后续用户添加
         eventDocument.setSchedule(new ArrayList<>());
+        //5.7 设置删除标志
         eventDocument.setDelFlag(0);
-        System.out.println(eventDocument);
-        eventDocumentRepository.save(eventDocument);
+        try {
+            //5.8 保存到 Elasticsearch
+            eventDocumentRepository.save(eventDocument);
+        }
+        catch (Exception e) {
+            String msg = e.getMessage();
+            if (!msg.contains("201 Created") && !msg.contains("200 OK")) {
+                throw new ServiceException("保存活动到 Elasticsearch 失败: " + msg);
+            }
+        }
     }
-
     // 根据关键字获取活动
     @Override
     public Page<EventDocument> findEvent(String keyword, int page, int size) {
         try {
+            //1. 设置分页属性 以id升序排序
             Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.asc("id")));
+            //2. 如果关键字为空，则分页返回所有活动
             if(keyword==null||keyword.isEmpty()){
-                return eventDocumentRepository.findAll(pageable);
+                return eventDocumentRepository.findAllWithPagination(pageable);
             }
-            return eventDocumentRepository.searchByDescriptionOrOrganizer(keyword,pageable);
+            //3. 如果关键字不为空，则根据关键字分页返回活动
+            return eventDocumentRepository.findEvent(keyword,pageable);
         } catch (Exception e) {
             return null;
         }
     }
-
-
     @Override
-    public List<Events> findEventsNearby(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException {
+    public Page<EventDocument> findEventsNearby(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException {
         //es分页检索附件活动
-        String cacheKey="EventsNearby:lat:"+latitude+",long:"+longitude+",radius:"+radius;
+        String cacheKey="EventsNearby:lat:"+latitude+",lon:"+longitude+",radius:"+radius;
         ObjectMapper objectMapper = new ObjectMapper();
-        List<Events> eventsList = null;
+        List<EventDocument> eventsList = null;
         //1.从缓存获取
         String ListEventsJson= (String) redisUtil.get(cacheKey);
         if(ListEventsJson!=null){
-            eventsList=objectMapper.readValue(ListEventsJson,new TypeReference<List<Events>>(){});
-            if(!eventsList.isEmpty()){
-                return eventsList;
+            log.info("--------"+ListEventsJson);
+            eventsList=objectMapper.readValue(ListEventsJson,new TypeReference<List<EventDocument>>(){});
+            log.info("8888");
+            if(eventsList.isEmpty()){
+                Page<EventDocument> page1=new PageImpl<>(eventsList,PageRequest.of(page, size), eventsList.size());
+                log.info("88888"+page1.toString());
+                return page1;
             }
         }else {
-            String lockKey="lat:"+latitude+",long:"+longitude+",radius:"+radius;
+            String lockKey="lock:EventsNearby:lat:"+latitude+",lon:"+longitude+",radius:"+radius;
             String lockValue= UUID.randomUUID().toString();
             try{
                 Boolean isLockAcquired=redisUtil.setIfAbsent(lockKey,lockValue,10, TimeUnit.SECONDS);
                 if(Boolean.TRUE.equals(isLockAcquired)){
                     ListEventsJson= (String) redisUtil.get(cacheKey);
                     if(ListEventsJson!=null){
-                        eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<Events>>() {});
+                        eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<EventDocument>>() {});
                         if(!eventsList.isEmpty()){
-                            return eventsList;
+                            return new PageImpl<>(eventsList, PageRequest.of(page, size), eventsList.size());
                         }
                     }else {
                         //从es获取
-                        PageRequest pageRequest = PageRequest.of(page, size);
-                        eventsList=eventDocumentRepository.findEventsByGeoLocation(latitude,longitude,radius,pageRequest);
+                        Pageable pageRequest = PageRequest.of(page, size);
+                        eventsList=eventDocumentRepository.findEventsByGeoLocation(latitude,longitude,radius,pageRequest).getContent();
                         if(!eventsList.isEmpty()){
                             ListEventsJson= objectMapper.writeValueAsString(eventsList);
+                            log.info("++++"+ListEventsJson);
                             redisUtil.set(cacheKey,ListEventsJson,Time,TimeUnit.SECONDS);
 
                         }
@@ -224,8 +242,8 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                         Thread.sleep(1000);
                         ListEventsJson = (String) redisUtil.get(cacheKey);
                         if (ListEventsJson != null) {
-                            eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<Events>>() {});
-                            return eventsList;
+                            eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<EventDocument>>() {});
+                            return new PageImpl<>(eventsList, PageRequest.of(page, size), eventsList.size());
                         }
                     }
                 }
@@ -243,12 +261,13 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             }
 
         }
-        return eventsList;
+        return new PageImpl<>(eventsList, PageRequest.of(page, size), eventsList.size());
     }
 
 
+
     @Override
-    public List<EventVideoVo> getVedios(double latitude, double longitude, int radius,int page,int size) throws JsonProcessingException {
+    public Page<EventVideoVo> getVedios(double latitude, double longitude, int radius,int page,int size) throws JsonProcessingException {
 
 //        for (Events event : eventsList) {
 //            List<Video> videos=videoMapper.selectVideoList(event.getId());
@@ -258,7 +277,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
 //
 //        }
         List<EventVideoVo> videoVoList = null;
-        String cacheKey = "getVedios:lat:" + latitude + ",long:" + longitude + ",radius:" + radius;
+        String cacheKey = "getVedios:lat:" + latitude + ",lon:" + longitude + ",radius:" + radius;
         ObjectMapper objectMapper = new ObjectMapper();
         String ListEventVedioJson = (String) redisUtil.get(cacheKey);
         //1.从缓存获取
@@ -266,10 +285,11 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             videoVoList = objectMapper.readValue(ListEventVedioJson, new TypeReference<List<EventVideoVo>>() {
             });
             if (!videoVoList.isEmpty()) {
-                return videoVoList;
+                // 将 List 转换为 Page
+                return new PageImpl<>(videoVoList, PageRequest.of(page, size), videoVoList.size());
             }
         } else {
-            String lockKey = "getVedios:lat:" + latitude + ",long:" + longitude + ",radius:" + radius;
+            String lockKey = "lock:getVedios:lat:" + latitude + ",lon:" + longitude + ",radius:" + radius;
             String lockValue = UUID.randomUUID().toString();
             try {
                 Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 10, TimeUnit.SECONDS);
@@ -279,21 +299,29 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                         videoVoList = objectMapper.readValue(ListEventVedioJson, new TypeReference<List<EventVideoVo>>() {
                         });
                         if (!videoVoList.isEmpty()) {
-                            return videoVoList;
+                            // 将 List 转换为 Page
+                            return new PageImpl<>(videoVoList, PageRequest.of(page, size), videoVoList.size());
                         }
                     } else {
                         //从es获取
                         //1.通过es分页查询附件活动
-                        List<Events> eventsList = this.findEventsNearby(latitude, longitude, radius, page, size);
+                        List<EventDocument> eventsList = this.findEventsNearby(latitude, longitude, radius, page, size).getContent();
+                        log.info("==========="+eventsList);
+
                         //2.Stream流将video和event重新封装成集合EventVideoVo
-                        videoVoList = eventsList.stream().map(events -> {
-                            List<Video> videos = videoMapper.selectVideoList(events.getId());
-                            return new EventVideoVo(videos,events);
+                        videoVoList = eventsList.stream().map(eventDocument -> {
+                            System.out.println(eventDocument.getId());
+                            List<Video> videos = videoMapper.selectVideoList(eventDocument.getId());
+                            EventResult eventResult=new EventResult();
+                            BeanUtils.copyProperties(eventDocument,eventResult);
+                            return new EventVideoVo(videos,eventResult);
                         }).collect(Collectors.toList());
                         if (!videoVoList.isEmpty()) {
                             ListEventVedioJson = objectMapper.writeValueAsString(videoVoList);
                             redisUtil.set(cacheKey, ListEventVedioJson, Time, TimeUnit.SECONDS);
-
+                            log.info(ListEventVedioJson);
+                            // 将 List 转换为 Page
+                            return new PageImpl<>(videoVoList, PageRequest.of(page, size), videoVoList.size());
                         }
                     }
                 } else {
@@ -303,7 +331,8 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                         if (ListEventVedioJson != null) {
                             videoVoList = objectMapper.readValue(ListEventVedioJson, new TypeReference<List<EventVideoVo>>() {
                             });
-                            return videoVoList;
+                            // 将 List 转换为 Page
+                            return new PageImpl<>(videoVoList, PageRequest.of(page, size), videoVoList.size());
                         }
                     }
                 }
@@ -320,8 +349,8 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                 redisUtil.executeLuaScript(luaScript, lockKey, lockValue);
             }
         }
-        return videoVoList;
-
+        // 如果 videoVoList 为空，返回一个空的 Page
+        return new PageImpl<>(new ArrayList<>(), PageRequest.of(page, size), 0);
     }
 
     @Transactional

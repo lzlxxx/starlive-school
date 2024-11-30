@@ -19,7 +19,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public WebResult<Object> handleException(Exception e) {
+    public  WebResult<Object> handleException(Exception e) {
         return WebResultUtil.failure("500", "服务器内部错误");
     }
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -27,6 +27,6 @@ public class GlobalExceptionHandler {
         List<String> errorMessages = ex.getBindingResult().getFieldErrors().stream()
                 .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
                 .collect(Collectors.toList());
-        return  WebResultUtil.failure("400", String.valueOf(errorMessages));
+        return  WebResultUtil.failure("400","参数校验失败",errorMessages);
     }
 }

@@ -39,7 +39,7 @@ public class EventController {
     }
     @GetMapping("/getEvent")
     @ApiOperation("获取活动详情")
-    public WebResult<Page<EventDocument>> getEvent(@RequestParam("keyword") String keyword,@RequestParam("page") int page,@RequestParam("size") int size){
+    public WebResult<Page<EventDocument>> getEvent(@RequestParam(value = "keyword",required = false) String keyword,@RequestParam("page") int page,@RequestParam("size") int size){
         Page<EventDocument> event = eventService.findEvent(keyword,page,size);
         return WebResultUtil.success(event);
     }
@@ -65,10 +65,10 @@ public class EventController {
     }
     @GetMapping("/recommed")
     @Operation(summary = "推荐信息")
-    public WebResult<List<Events>> recommed(
+    public WebResult<Page<EventDocument>> recommed(
             @RequestParam(value = "latitude",required = true) double latitude, @RequestParam(value = "longitude",required = true) double longitude,
             @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
-        List<Events> list = eventService.findEventsNearby(latitude,longitude,radius,page,size);
+        Page<EventDocument> list = eventService.findEventsNearby(latitude,longitude,radius,page,size);
         if(!list.isEmpty()) {
             return WebResultUtil.success(list);
         }else {
@@ -79,10 +79,10 @@ public class EventController {
     }
     @GetMapping("/recommed/vedio")
     @Operation(summary = "推荐活动视频")
-    public WebResult<List<EventVideoVo>> recommedVedio(
+    public WebResult<Page<EventVideoVo>> recommedVedio(
             @RequestParam(value = "latitude",required = true) double latitude,@RequestParam(value = "longitude",required = true) double longitude,
             @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page",required = true) int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
-        List<EventVideoVo> eventVideoVos=eventService.getVedios(latitude,longitude,radius,page,size);
+        Page<EventVideoVo> eventVideoVos=eventService.getVedios(latitude,longitude,radius,page,size);
         if(!eventVideoVos.isEmpty()) {
             return WebResultUtil.success(eventVideoVos);
         }else return WebResultUtil.failure();

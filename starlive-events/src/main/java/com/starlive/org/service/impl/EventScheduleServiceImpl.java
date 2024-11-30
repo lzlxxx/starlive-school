@@ -30,34 +30,39 @@ public class EventScheduleServiceImpl extends ServiceImpl<EventScheduleMapper, E
     private EventDocumentRepository eventDocumentRepository;
     @Override
     public void addEventSchedule(Long event_id, List<EventScheduleDto> eventScheduleDtoList) {
-        // 从 Elasticsearch 获取现有的 EventDocument
+        // 1.从 es 获取现有的 EventDocument 如果没有活动则报错
         EventDocument eventDocument = eventDocumentRepository.findById(event_id)
                 .orElseThrow(() -> new ServiceException("无该活动"));
-        // 循环处理每个 EventScheduleDto
+        // 2.循环处理每个 EventScheduleDto
         List<EventScheduleVo> eventScheduleVoList = new ArrayList<>();
-        // 数据库插入
+        // 3.处理数据
         for (EventScheduleDto scheduleDto : eventScheduleDtoList) {
             EventSchedule eventSchedule = new EventSchedule();
-            // 将 EventScheduleDto 复制到 EventSchedule
+            // 3.1将 EventScheduleDto 复制到 EventSchedule
             BeanUtils.copyProperties(scheduleDto, eventSchedule);
             eventSchedule.setEventId(event_id);
             System.out.println(eventSchedule);
-            // 插入数据库
+            // 3.2插入数据库
             eventScheduleMapper.insertSchedule(eventSchedule);
-            // 将 EventSchedule 转换为 EventScheduleVo（插入 Elasticsearch 的数据格式）
+            // 3.3将 EventSchedule 转换为 EventScheduleVo
             EventScheduleVo eventScheduleVo = new EventScheduleVo();
             BeanUtils.copyProperties(eventSchedule, eventScheduleVo);
             eventScheduleVoList.add(eventScheduleVo);
         }
         if (eventDocument != null) {
-            // 更新 schedule 字段
-            System.out.println(eventScheduleVoList);
+            //3.4 更新 schedule 字段
             eventDocument.setSchedule(eventScheduleVoList);
-            // 保存更新后的文档到 Elasticsearch
-            eventDocumentRepository.save(eventDocument);
+            // 3.5保存更新后的文档到 Elasticsearch
+            try {
+                eventDocumentRepository.save(eventDocument);
+            } catch (Exception e) {
+                String msg = e.getMessage();
+                if(!msg.contains("201 Created") && !msg.contains("200 OK")) {
+                    throw e;
+                }
+            }
         }
     }
-
 }
 
 

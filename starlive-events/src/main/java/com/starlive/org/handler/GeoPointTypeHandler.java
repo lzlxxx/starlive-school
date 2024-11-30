@@ -1,19 +1,17 @@
 package com.starlive.org.handler;
 
-
-
-import com.starlive.org.pojo.GeoPoint;
 import com.starlive.org.utils.GeoPointConverter;
 import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.MappedTypes;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 import java.sql.CallableStatement;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-@MappedTypes(com.starlive.org.pojo.GeoPoint.class)
+@MappedTypes(org.springframework.data.elasticsearch.core.geo.GeoPoint.class)
 public class GeoPointTypeHandler extends BaseTypeHandler<GeoPoint> {
     GeoPointConverter converter = new GeoPointConverter();
     @Override

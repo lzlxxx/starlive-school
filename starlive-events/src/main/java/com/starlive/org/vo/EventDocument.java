@@ -1,14 +1,14 @@
 package com.starlive.org.vo;
 
 
-import com.starlive.org.dto.EventRewardDto;
-import com.starlive.org.dto.EventScheduleDto;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -35,16 +35,20 @@ public class EventDocument {
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart", store = true)
     private String location; // 活动地点
 
+
+    @Field(type = FieldType.Nested)
+    private GeoPoint locationPoint;
+
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart", store = true)
     private String organizerName; // 组织者名称
 
     @Field(type = FieldType.Nested)
-    private List<EventRewardsVo> rewards; // 奖励
+    private List<EventRewardsVo> rewards=new ArrayList<>(); // 奖励
     @Field(type = FieldType.Nested)
-    private List<EventScheduleVo> schedule; // 活动日程
+    private List<EventScheduleVo> schedule=new ArrayList<>(); // 活动日程
 
     @Field(type = FieldType.Keyword)
-    private Object status; // 活动状态
+    private String status; // 活动状态
 
     @Field(type = FieldType.Integer)
     private Integer delFlag; // 逻辑删除标志

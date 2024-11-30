@@ -14,6 +14,7 @@
         <module>starlive-common</module>
         <module>starlive-gateway</module>
         <module>starlive-user</module>
+        <module>starlive-events</module>
 
 <!--        聊天模块-->
         <module>starlive-chat</module>

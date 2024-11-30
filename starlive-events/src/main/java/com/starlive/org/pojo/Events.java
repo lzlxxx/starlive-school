@@ -1,5 +1,6 @@
 package com.starlive.org.pojo;
 
+
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -7,6 +8,10 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.util.Date;
 import lombok.Data;
+import nonapi.io.github.classgraph.json.Id;
+import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.Field;
+import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 /**
  * 
@@ -19,6 +24,7 @@ public class Events implements Serializable {
      * 
      */
     @TableId(type = IdType.AUTO)
+    @Id
     private Long id;
 
     /**
@@ -46,7 +52,6 @@ public class Events implements Serializable {
      */
     private String location;
 
-    @TableField(value = "location_point")
     private GeoPoint locationPoint;
 
     /**

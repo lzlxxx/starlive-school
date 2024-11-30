@@ -11,7 +11,8 @@ CREATE TABLE events (
     status ENUM('draft', 'published', 'ongoing', 'finished', 'cancelled') DEFAULT 'draft' COMMENT '活动状态',
     create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-    del_flag TINYINT(1) DEFAULT 0 COMMENT '逻辑删除标志，0为未删除，1为已删除'
+    del_flag TINYINT(1) DEFAULT 0 COMMENT '逻辑删除标志，0为未删除，1为已删除',
+    poster_url VARCHAR(255) COMMENT '活动海报'
 );
 
 CREATE TABLE event_participants (
