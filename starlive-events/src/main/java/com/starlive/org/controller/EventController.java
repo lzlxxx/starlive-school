@@ -52,7 +52,7 @@ public class EventController {
 
     @GetMapping("/bind")
     @Operation(summary = "视频活动绑定")
-    public WebResult bind(@RequestParam(value = "eventId",required = true) Long eventId,
+    public WebResult<String> bind(@RequestParam(value = "eventId",required = true) Long eventId,
                           @RequestParam(value = "vedioId",required = true) int vedioId){
 
         String code=eventService.bindVedio(eventId,vedioId);
@@ -64,7 +64,7 @@ public class EventController {
     }
     @GetMapping("/recommed")
     @Operation(summary = "推荐信息")
-    public WebResult recommed(@RequestParam(value = "latitude",required = true) double latitude, @RequestParam(value = "longitude",required = true) double longitude,
+    public WebResult<List<Events>> recommed(@RequestParam(value = "latitude",required = true) double latitude, @RequestParam(value = "longitude",required = true) double longitude,
                               @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
         List<Events> list = eventService.findEventsNearby(latitude,longitude,radius,page,size);
         if(!list.isEmpty()) {
@@ -77,7 +77,7 @@ public class EventController {
     }
     @GetMapping("/recommed/vedio")
     @Operation(summary = "推荐活动视频")
-    public WebResult recommedVedio(@RequestParam(value = "latitude",required = true) double latitude,@RequestParam(value = "longitude",required = true) double longitude,
+    public WebResult<List<EventVideoVo>> recommedVedio(@RequestParam(value = "latitude",required = true) double latitude,@RequestParam(value = "longitude",required = true) double longitude,
                                    @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page",required = true) int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
         List<EventVideoVo> eventVideoVos=eventService.getVedios(latitude,longitude,radius,page,size);
         if(!eventVideoVos.isEmpty()) {
