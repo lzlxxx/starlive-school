@@ -14,6 +14,13 @@ import java.util.List;
 
 @Repository
 public interface EventDocumentRepository extends ElasticsearchRepository<EventDocument, Long> {
+    /**
+     * 搜索活动
+     *
+     * @param keyword  关键字
+     * @param pageable 分页信息
+     * @return 事件列表
+     */
     @Query("{\n" +
             "  \"bool\": {\n" +
             "    \"should\": [\n" +

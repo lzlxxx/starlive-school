@@ -35,7 +35,6 @@ public class EventDocument {
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart", store = true)
     private String location; // 活动地点
 
-
     @Field(type = FieldType.Nested)
     private GeoPoint locationPoint;
 

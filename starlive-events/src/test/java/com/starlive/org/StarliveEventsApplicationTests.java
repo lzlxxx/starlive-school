@@ -364,19 +364,19 @@ class StarliveEventsApplicationTests {
     @Test
     public void test1() throws JsonProcessingException {
         //System.out.println(videoMapper.selectVideo(1));
-//        EventRequest events = new EventRequest();
-//        events.setOrganizerName("xxxxxxxx");
-//        events.setDescription("test");
-//        events.setTitle("test");
-//        events.setLocation("xxx");
-//        events.setStartTime(new Date());
-//        events.setEndTime(new Date());
-//        GeoPoint geoPoint = new GeoPoint(40.730610, -73.935242);  // New York's coordinates
-//        events.setLocationPoint(geoPoint);
-//        events.setOrganizerId(2L);
-//        events.setRewards(new ArrayList<>());
-//        System.out.println(events);
-//        createEvent(events);
+        EventRequest events = new EventRequest();
+        events.setOrganizerName("xxxxxxxx");
+        events.setDescription("test");
+        events.setTitle("test");
+        events.setLocation("xxx");
+        events.setStartTime(new Date());
+        events.setEndTime(new Date());
+        GeoPoint geoPoint = new GeoPoint(40.730610, -73.935242);  // New York's coordinates
+        events.setLocationPoint(geoPoint);
+        events.setOrganizerId(2L);
+        events.setRewards(new ArrayList<>());
+        System.out.println(events);
+        createEvent(events);
         ;
         System.out.println(videoMapper.selectVideoList(48L));
         System.out.println(eventsService.getVedios(34.0522,-118.2437,10,0,10));
