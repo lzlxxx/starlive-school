@@ -58,4 +58,11 @@ public final class WebResultUtil {
                 .setCode(errorCode)
                 .setMessage(errorMessage);
     }
+    public static <T> WebResult<T> failure(String errorCode, String errorMessage,T result) {
+        return new WebResult<T>()
+                .setCode(errorCode)
+                .setMessage(errorMessage)
+                .setResult(result);
+    }
+
 }
