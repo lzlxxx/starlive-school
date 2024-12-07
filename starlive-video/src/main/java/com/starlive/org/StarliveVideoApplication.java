@@ -12,5 +12,4 @@ public class StarliveVideoApplication {
     public static void main(String[] args) {
         SpringApplication.run(StarliveVideoApplication.class, args);
     }
-
 }
