@@ -1,11 +1,13 @@
 package com.starlive.org;
 
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-
 @SpringBootApplication
-public class StarLiveVideoApplication {
+@MapperScan("com.starlive.org.mapper")
+public class StarliveVideoApplication {
+
     public static void main(String[] args) {
-        SpringApplication.run(StarLiveVideoApplication.class, args);
+        SpringApplication.run(StarliveVideoApplication.class, args);
     }
 }
