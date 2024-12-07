@@ -10,9 +10,7 @@ import org.springframework.context.annotation.Configuration;
 
 /***
  * 创建Swagger配置
- * @since:knife4j-springdoc-openapi-demo 1.0
  * @author <a href="mailto:xiaoymin@foxmail.com">xiaoymin@foxmail.com</a>
- * 2020/03/15 20:40
  */
 @Configuration
 public class Knife4jConfig {
@@ -56,4 +54,3 @@ public class Knife4jConfig {
                 .version("2.0");
     }
 }
-

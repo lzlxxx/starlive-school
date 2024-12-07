@@ -7,12 +7,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class EventRewardDto {
     private String rewardName;
-    private String description;
-    private int quantity;
+    private String rewardDescription;
+    private int rewardQuantity;
 }

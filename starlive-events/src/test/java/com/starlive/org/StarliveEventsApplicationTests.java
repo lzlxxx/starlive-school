@@ -158,8 +158,8 @@ class StarliveEventsApplicationTests {
         EventRewards reward = new EventRewards();
         reward.setEventId(event.getId());
         reward.setRewardName(rewardDto.getRewardName());
-        reward.setDescription(rewardDto.getDescription());
-        reward.setQuantity(rewardDto.getQuantity());
+        reward.setDescription(rewardDto.getRewardDescription());
+        reward.setQuantity(rewardDto.getRewardQuantity());
         return reward;
     }
 

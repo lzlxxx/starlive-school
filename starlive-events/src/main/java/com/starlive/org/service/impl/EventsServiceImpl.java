@@ -68,6 +68,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
     @Autowired
     private RedisUtil redisUtil;
 
+
     // 创建活动
     @Transactional
     public EventResult createEvent(EventRequest eventDto) {
@@ -140,8 +141,8 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         EventRewards reward = new EventRewards();
         reward.setEventId(event.getId());
         reward.setRewardName(rewardDto.getRewardName());
-        reward.setDescription(rewardDto.getDescription());
-        reward.setQuantity(rewardDto.getQuantity());
+        reward.setDescription(rewardDto.getRewardDescription());
+        reward.setQuantity(rewardDto.getRewardQuantity());
         return reward;
     }
 
@@ -154,16 +155,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         //5.3 赋值组织者的姓名
         eventDocument.setOrganizerName(eventDto.getOrganizerName());
         // 5.4确保 rewards 字段始终是非 null 的列表
-        List<EventRewardsVo> eventRewardsVoList = new ArrayList<>();
-        if (eventRewards != null && !eventRewards.isEmpty()) {
-            for (EventRewards eventReward : eventRewards) {
-                EventRewardsVo eventRewardsVo = new EventRewardsVo();
-                //5.4.1 只保留用户可以看到的奖励的字段  vo
-                BeanUtils.copyProperties(eventReward, eventRewardsVo);
-                //5.4.2 添加奖励
-                eventRewardsVoList.add(eventRewardsVo);
-            }
-        }
+        List<EventRewardsVo> eventRewardsVoList = getEventRewardsVos(eventRewards);
         //5.5 如果没有奖励  直接设置为空列表，避免传递 null
         eventDocument.setRewards(eventRewardsVoList);
         //5.6 确保 schedule 字段始终是非 null 的列表  因为活动表得要后续用户添加
@@ -180,6 +172,23 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                 throw new ServiceException("保存活动到 Elasticsearch 失败: " + msg);
             }
         }
+    }
+
+    private static List<EventRewardsVo> getEventRewardsVos(List<EventRewards> eventRewards) {
+        List<EventRewardsVo> eventRewardsVoList = new ArrayList<>();
+        if (eventRewards != null && !eventRewards.isEmpty()) {
+            for (EventRewards eventReward : eventRewards) {
+                EventRewardsVo eventRewardsVo = new EventRewardsVo();
+                //5.4.1 只保留用户可以看到的奖励的字段  vo
+                eventRewardsVo.setRewardId(eventReward.getId());
+                eventRewardsVo.setRewardName(eventReward.getRewardName());
+                eventRewardsVo.setRewardDescription(eventReward.getDescription());
+                eventRewardsVo.setRewardQuantity(eventReward.getQuantity());
+                //5.4.2 添加奖励
+                eventRewardsVoList.add(eventRewardsVo);
+            }
+        }
+        return eventRewardsVoList;
     }
     // 根据关键字获取活动
     @Override

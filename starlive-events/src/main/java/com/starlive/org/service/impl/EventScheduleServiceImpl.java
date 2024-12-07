@@ -14,16 +14,20 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
-* @author nan
-* @description 针对表【event_schedule】的数据库操作Service实现
-* @createDate 2024-11-20 16:54:21
-*/
+ * @author nan
+ * @description 针对表【event_schedule】的数据库操作Service实现
+ * @createDate 2024-11-20 16:54:21
+ */
 @Service
 public class EventScheduleServiceImpl extends ServiceImpl<EventScheduleMapper, EventSchedule>
-    implements EventScheduleService{
+        implements EventScheduleService{
     @Autowired
     private EventScheduleMapper eventScheduleMapper;
     @Autowired
@@ -33,26 +37,53 @@ public class EventScheduleServiceImpl extends ServiceImpl<EventScheduleMapper, E
         // 1.从 es 获取现有的 EventDocument 如果没有活动则报错
         EventDocument eventDocument = eventDocumentRepository.findById(event_id)
                 .orElseThrow(() -> new ServiceException("无该活动"));
-        // 2.循环处理每个 EventScheduleDto
+        // 2. 批量查询该活动的所有日程并将现有日程按名称存入 map，方便后续查找
+        List<EventSchedule> existingSchedules = eventScheduleMapper.findByEventId(event_id);
+        // 3. 将现有日程按名称存入 map，方便后续查找
+        Map<String, EventSchedule> existingScheduleMap = existingSchedules.stream()
+                .collect(Collectors.toMap(EventSchedule::getScheduleName, schedule -> schedule));
+        // 4.循环处理每个 EventScheduleDto
         List<EventScheduleVo> eventScheduleVoList = new ArrayList<>();
-        // 3.处理数据
         for (EventScheduleDto scheduleDto : eventScheduleDtoList) {
             EventSchedule eventSchedule = new EventSchedule();
-            // 3.1将 EventScheduleDto 复制到 EventSchedule
-            BeanUtils.copyProperties(scheduleDto, eventSchedule);
+            // 4.1将 EventScheduleDto 复制到 EventSchedule
+            eventSchedule.setScheduleName(scheduleDto.getScheduleName());
+            eventSchedule.setScheduleTime(scheduleDto.getScheduleTime());
+            eventSchedule.setLocation(scheduleDto.getScheduleLocation());
+            eventSchedule.setDescription(scheduleDto.getScheduleDescription());
             eventSchedule.setEventId(event_id);
-            System.out.println(eventSchedule);
-            // 3.2插入数据库
-            eventScheduleMapper.insertSchedule(eventSchedule);
-            // 3.3将 EventSchedule 转换为 EventScheduleVo
+            // 4.1 检查是否已存在相同的日程
+            EventSchedule existingSchedule = existingScheduleMap.get(scheduleDto.getScheduleName());
+            if (existingSchedule != null) {
+                // 4.2 如果已存在相同的记录，则更新数据
+                eventSchedule.setId(existingSchedule.getId()); // 设置现有记录的ID
+                eventScheduleMapper.updateById(eventSchedule); // 执行更新操作
+            } else {
+                // 4.3 如果不存在相同的记录，则插入新记录
+                eventScheduleMapper.insertSchedule(eventSchedule);
+            }
+            // 4.3将 EventSchedule 转换为 EventScheduleVo
             EventScheduleVo eventScheduleVo = new EventScheduleVo();
-            BeanUtils.copyProperties(eventSchedule, eventScheduleVo);
+            eventScheduleVo.setScheduleId(eventSchedule.getId());
+            eventScheduleVo.setScheduleName(eventSchedule.getScheduleName());
+            eventScheduleVo.setScheduleTime(eventSchedule.getScheduleTime());
+            eventScheduleVo.setScheduleLocation(eventSchedule.getLocation());
+            eventScheduleVo.setScheduleDescription(eventSchedule.getDescription());
             eventScheduleVoList.add(eventScheduleVo);
         }
         if (eventDocument != null) {
-            //3.4 更新 schedule 字段
-            eventDocument.setSchedule(eventScheduleVoList);
-            // 3.5保存更新后的文档到 Elasticsearch
+            //4.4 更新 schedule 字段
+            List<EventScheduleVo> mergedSchedule = Stream.concat(eventDocument.getSchedule().stream(), eventScheduleVoList.stream())
+                    .collect(Collectors.toMap(
+                            EventScheduleVo::getScheduleName,   // 根据 scheduleName 作为键
+                            eventScheduleVo -> eventScheduleVo,
+                            (existing, replacement) -> replacement)) // 如果 scheduleName 相同，保留最新的值
+                    .values()
+                    .stream()
+                    .sorted(Comparator.comparing(EventScheduleVo::getScheduleTime)) // 按照 scheduleTime 排序
+                    .collect(Collectors.toList());
+            eventDocument.setSchedule(mergedSchedule);
+            // 4.5保存更新后的文档到 Elasticsearch
             try {
                 eventDocumentRepository.save(eventDocument);
             } catch (Exception e) {

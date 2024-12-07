@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-@Document(indexName = "events")
+@Document (indexName = "events")
 @Data
 public class EventDocument {
     @Id
@@ -35,7 +35,7 @@ public class EventDocument {
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart", store = true)
     private String location; // 活动地点
 
-    @Field(type = FieldType.Nested)
+
     private GeoPoint locationPoint;
 
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart", store = true)

@@ -27,6 +27,7 @@ public class  EventRequest {
     @NotBlank
     private String location;
 
+    @NotNull
     private GeoPoint locationPoint;
     @NotNull
     private Long organizerId;

@@ -15,9 +15,9 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class EventScheduleVo {
+public class   EventScheduleVo {
     @Field(type = FieldType.Keyword, store = true)
-    private Long id;
+    private Long scheduleId;
 
     @NotBlank
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart", store = true)
@@ -29,9 +29,9 @@ public class EventScheduleVo {
 
     @NotBlank
     @Field(type = FieldType.Text, analyzer = "ik_max_word", searchAnalyzer = "ik_smart", store = true)
-    private String location; // 地点，全文检索
+    private String scheduleLocation; // 地点，全文检索
 
     @Size(max = 100)
     @Field(type = FieldType.Text, store = true)
-    private String description; // 描述
+    private String scheduleDescription; // 描述
 }

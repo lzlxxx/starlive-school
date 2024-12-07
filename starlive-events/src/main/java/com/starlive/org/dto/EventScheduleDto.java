@@ -9,7 +9,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 
-
 import java.util.Date;
 
 @Data
@@ -22,7 +21,7 @@ public class EventScheduleDto {
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "GMT+8")
     private Date scheduleTime;
     @NotBlank
-    private String location;
+    private String scheduleLocation;
     @Size(max = 100)
-    private String description;
+    private String scheduleDescription;
 }
