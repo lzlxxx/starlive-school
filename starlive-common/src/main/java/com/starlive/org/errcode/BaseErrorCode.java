@@ -31,8 +31,9 @@ public enum BaseErrorCode implements IErrorCode {
     SERVICE_TIMEOUT_ERROR("B0100", "系统执行超时"),
 
     // ========== 一级宏观错误码 调用第三方服务出错 ==========
-    REMOTE_ERROR("C0001", "调用第三方服务出错");
+    REMOTE_ERROR("C0001", "调用第三方服务出错"),
 
+    REMOTE_SEARCH_RESULT_NULL_ERROR("C0100","查询结果为空");
     private final String code;
 
     private final String message;
