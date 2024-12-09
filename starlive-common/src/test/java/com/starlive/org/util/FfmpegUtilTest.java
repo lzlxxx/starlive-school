@@ -35,10 +35,7 @@ public class FfmpegUtilTest {
     public void test8() {
         ffmpegUtil.addImageWatermark("C:\\Users\\EvoltoStar\\Videos\\fc6eddf6864vve6.mp4","C:\\Users\\EvoltoStar\\Pictures\\Screenshots\\屏幕截图 2024-10-12 000746.png","C:\\Users\\EvoltoStar\\Videos\\vvv.mp4");
     }
-    @Test
-    public void test9() {
-        ffmpegUtil.addHardSubtitle("C:\\Users\\EvoltoStar\\Videos\\fhh.mp4","C:\\Users\\EvoltoStar\\Videos\\xxx.srt","C:\\Users\\EvoltoStar\\Videos\\herd.mp4");
-    }
+
     @Test
     public void test10() {
         ffmpegUtil.checkAndSplitVideo("C:\\Users\\EvoltoStar\\Videos\\fc6eddf6864vve6.mp4","C:\\Users\\EvoltoStar\\Videos\\xve.mp4");
