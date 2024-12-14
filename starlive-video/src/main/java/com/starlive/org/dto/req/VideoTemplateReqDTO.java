@@ -3,7 +3,7 @@ package com.starlive.org.dto.req;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import java.util.List;
+import java.util.Set;
 
 @Data
 @Schema(description = "视频查询请求实体")
@@ -27,5 +27,5 @@ public class VideoTemplateReqDTO {
      * 视频标签
      */
     @Schema(description = "视频标签")
-    private List<String> tags;
+    private Set<String> tags;
 }
