@@ -1,5 +1,6 @@
 package com.starlive.org.dto.req;
 
+import com.starlive.org.enity.TagTemplate;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -27,5 +28,5 @@ public class VideoTemplateReqDTO {
      * 视频标签
      */
     @Schema(description = "视频标签")
-    private Set<String> tags;
+    private Set<TagTemplate> tags;
 }

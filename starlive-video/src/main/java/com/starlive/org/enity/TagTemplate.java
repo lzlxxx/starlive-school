@@ -20,5 +20,5 @@ public class TagTemplate {
     /**
      * 对应标签的名称
      */
-    private String tanName;
+    private String tagName;
 }

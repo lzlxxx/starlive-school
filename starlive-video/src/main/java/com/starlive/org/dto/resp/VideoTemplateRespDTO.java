@@ -3,12 +3,15 @@ package com.starlive.org.dto.resp;
 
 import com.starlive.org.enity.TagTemplate;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 
 import java.util.Set;
 
 @Data
+@AllArgsConstructor
 @Schema(description = "视频查询返回实体")
 public class VideoTemplateRespDTO {
     /**

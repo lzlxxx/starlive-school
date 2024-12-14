@@ -36,6 +36,11 @@ public class VideoTemplateDoc {
     @Field(type = FieldType.Long)
     private Long uploaderId;
     /**
+     * 作者名
+     */
+    @Field(type = FieldType.Text)
+    private String author;
+    /**
      * 上传视频标题
      */
     @Field(type = FieldType.Text)
@@ -71,6 +76,11 @@ public class VideoTemplateDoc {
     @Field(type = FieldType.Integer , index = false)
     private Integer likes;
     /**
+     * 上传视频url
+     */
+    @Field(type = FieldType.Text)
+    private String url;
+    /**
      * 视频收藏数
      */
     @Field(type = FieldType.Integer , index = false)
@@ -79,7 +89,7 @@ public class VideoTemplateDoc {
      * 视频标签
      */
     @Field(type = FieldType.Nested)
-    private Set<String> tags;
+    private Set<TagTemplate> tags;
     /**
      * 视频分类
      */
