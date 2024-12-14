@@ -5,7 +5,6 @@ import com.starlive.org.exception.ServiceException;
 import com.starlive.org.service.ElasticSearchService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.units.qual.C;
 import org.springframework.data.elasticsearch.client.elc.ElasticsearchTemplate;
 import org.springframework.data.elasticsearch.core.IndexOperations;
 import org.springframework.data.elasticsearch.core.SearchHit;
@@ -18,7 +17,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static com.starlive.org.errcode.BaseErrorCode.SEARCH_NULL_RESULT_ERROR;
+import static com.starlive.org.errcode.BaseErrorCode.REMOTE_SEARCH_RESULT_NULL_ERROR;
 
 /**
  * es索引及文档增删该查
@@ -68,7 +67,7 @@ public class ElasticSearchServiceImpl<T> implements ElasticSearchService<T> {
             }
             return searchHits.getContent();
         }catch (Exception e){
-            throw new ServiceException("未找到对应结果",SEARCH_NULL_RESULT_ERROR);
+            throw new ServiceException("未找到对应结果", REMOTE_SEARCH_RESULT_NULL_ERROR);
         }
 
 
