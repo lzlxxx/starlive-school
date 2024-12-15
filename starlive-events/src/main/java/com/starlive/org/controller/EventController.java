@@ -25,7 +25,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/event")
 @Api(value = "活动接口", tags = "活动接口")
-@Validated
 public class EventController {
     @Autowired
     private EventsService eventService;
@@ -33,19 +32,19 @@ public class EventController {
     private EventScheduleService eventScheduleService;
     @PostMapping("/addEvent")
     @ApiOperation("增加活动")
-    public WebResult<EventResult> addEvent(@RequestBody EventRequest eventRequest){
+    public WebResult<EventResult> addEvent(@RequestBody @Validated EventRequest eventRequest){
         EventResult eventResult = eventService.createEvent(eventRequest);
         return WebResultUtil.success(eventResult);
     }
     @GetMapping("/getEvent")
     @ApiOperation("获取活动详情")
-    public WebResult<Page<EventDocument>> getEvent(@RequestParam(value = "keyword",required = false) String keyword,@RequestParam("page") int page,@RequestParam("size") int size){
+    public WebResult<Page<EventDocument>> getEvent(@Validated @RequestParam(value = "keyword",required = false) String keyword,@RequestParam("page") int page,@RequestParam("size") int size){
         Page<EventDocument> event = eventService.findEvent(keyword,page,size);
         return WebResultUtil.success(event);
     }
     @PostMapping("/addSchedule/{id}")
     @ApiOperation("增加活动日程")
-    public WebResult<Void> addSchedule(@PathVariable("id") Long event_id,@RequestBody List<EventScheduleDto> eventScheduleDto){
+    public WebResult<Void> addSchedule(@Validated @PathVariable("id") Long event_id,@RequestBody List<EventScheduleDto> eventScheduleDto){
         eventScheduleService.addEventSchedule(event_id,eventScheduleDto);
         return WebResultUtil.success();
     }

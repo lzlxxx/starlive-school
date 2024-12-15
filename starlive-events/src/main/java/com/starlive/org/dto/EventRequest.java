@@ -14,7 +14,7 @@ import java.util.List;
 public class  EventRequest {
     @NotBlank
     private String organizerName;//组织者的用户名
-    @NotNull
+    @NotBlank
     private String title;
     @Size(max=100)
     private String description;
@@ -26,12 +26,10 @@ public class  EventRequest {
     private Date endTime;
     @NotBlank
     private String location;
-
     @NotNull
     private GeoPoint locationPoint;
     @NotNull
     private Long organizerId;
     private String posterUrl;
-    @PositiveOrZero
     private List<EventRewardDto> rewards;
 }

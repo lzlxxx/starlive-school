@@ -59,7 +59,6 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
     @Autowired
     private EventDocumentRepository eventDocumentRepository;
 
-
     private static final int Time=60;
 
     @Autowired
@@ -91,6 +90,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             saveEventToElasticSearch(event, eventDto,eventRewards);
             return new EventResult(event.getId(), organizer.getId());
         } catch (Exception e) {
+            log.error("创建活动失败", e);
             throw new ServiceException("创建活动失败");
         }
     }
