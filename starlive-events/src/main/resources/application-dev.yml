@@ -43,11 +43,6 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 logging:
+  config: C:\Users\nan\IdeaProjects\StarLive_Test1\starlive-events\src\main\resources\logback.xml
   level:
-    root: DEBUG
-    com.example.yourpackage: DEBUG
-  file:
-    name: events-log/events-dev.log
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
-    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+    com.hl.magic: DEBUG
