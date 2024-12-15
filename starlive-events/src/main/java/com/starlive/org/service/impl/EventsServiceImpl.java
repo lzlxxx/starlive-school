@@ -79,6 +79,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             // 2. 添加组织者信息
             EventOrganizers organizer = createOrganizer(eventDto, event.getId());
             eventOrganizerMapper.insertOrganizer(organizer);
+            log.debug("创建活动组织者:{}",organizer);
 
             // 3. 记录活动状态
             logEventStatus(eventDto, event);
@@ -120,6 +121,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         statusLog.setNewStatus("draft");
         statusLog.setChangedBy(eventDto.getOrganizerId());
         eventStatusLogMapper.insertStatusLog(statusLog);
+        log.debug("记录活动状态:{}",statusLog);
     }
 
     // 处理活动奖励
@@ -130,6 +132,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             List<EventRewards> rewards = eventRewards.stream()
                     .map(rewardDto -> createEventReward(rewardDto, event))
                     .collect(Collectors.toList());
+            log.debug("插入奖励: {}", rewards);
             rewards.forEach(reward -> eventRewardMapper.insertReward(reward));
             return rewards;
         }
@@ -165,10 +168,12 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         try {
             //5.8 保存到 Elasticsearch
             eventDocumentRepository.save(eventDocument);
+            log.info("保存活动到 Elasticsearch 成功:{}", eventDocument);
         }
         catch (Exception e) {
             String msg = e.getMessage();
             if (!msg.contains("201 Created") && !msg.contains("200 OK")) {
+                log.error("保存活动到 Elasticsearch 失败", e);
                 throw new ServiceException("保存活动到 Elasticsearch 失败: " + msg);
             }
         }
@@ -203,6 +208,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             //3. 如果关键字不为空，则根据关键字分页返回活动
             return eventDocumentRepository.findEvent(keyword,pageable);
         } catch (Exception e) {
+            log.error("根据关键字获取活动失败", e);
             return null;
         }
     }

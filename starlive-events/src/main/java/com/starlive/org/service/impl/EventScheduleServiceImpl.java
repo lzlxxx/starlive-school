@@ -9,6 +9,7 @@ import com.starlive.org.service.EventScheduleService;
 import com.starlive.org.mapper.EventScheduleMapper;
 import com.starlive.org.vo.EventDocument;
 import com.starlive.org.vo.EventScheduleVo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,7 @@ import java.util.stream.Stream;
  * @createDate 2024-11-20 16:54:21
  */
 @Service
+@Slf4j
 public class EventScheduleServiceImpl extends ServiceImpl<EventScheduleMapper, EventSchedule>
         implements EventScheduleService{
     @Autowired
@@ -82,12 +84,14 @@ public class EventScheduleServiceImpl extends ServiceImpl<EventScheduleMapper, E
                     .stream()
                     .sorted(Comparator.comparing(EventScheduleVo::getScheduleTime)) // 按照 scheduleTime 排序
                     .collect(Collectors.toList());
+            log.debug("更新到es的活动日程:{}", mergedSchedule);
             eventDocument.setSchedule(mergedSchedule);
             // 4.5保存更新后的文档到 Elasticsearch
             try {
                 eventDocumentRepository.save(eventDocument);
             } catch (Exception e) {
                 String msg = e.getMessage();
+                log.error("保存活动日程到es失败:{}", msg);
                 if(!msg.contains("201 Created") && !msg.contains("200 OK")) {
                     throw e;
                 }
