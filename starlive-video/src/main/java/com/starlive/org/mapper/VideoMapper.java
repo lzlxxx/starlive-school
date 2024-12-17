@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.*;
 import java.util.List;
 @Mapper
 
-public interface VideoMappe extends BaseMapper<Video> {
+public interface VideoMapper extends BaseMapper<Video> {
     @Insert("INSERT INTO videos (uploader_id, title, description, file_path, thumbnail_path, create_time, upload_time, duration, views, likes, total_collections, comments, tags, category, status, privacy, pv) " +
             "VALUES (#{uploaderId}, #{title}, #{description}, #{filePath}, #{thumbnailPath}, #{createTime}, #{uploadTime}, #{duration}, #{views}, #{likes}, #{totalCollections}, #{comments}, #{tags}, #{category}, #{status}, #{privacy}, #{pv})")
     @Options(useGeneratedKeys = true, keyProperty = "id")  // 自动生成主键
