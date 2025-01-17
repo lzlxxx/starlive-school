@@ -1,10 +1,36 @@
-server:
-  port: 10080
 spring:
   application:
-    name: chat-service
+    name: starlive-chat
   cloud:
     nacos:
-#        服务发现
       discovery:
-        server-addr: 192.168.153.170:8848
+        server-addr: localhost:8848
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    # password: your_password
+
+server:
+  port: 8086
+
+netty:
+  port: 8087  # WebSocket服务端口
+  websocket:
+    path: /ws
+  heartbeat:
+    reader-idle-time: 30
+    writer-idle-time: 30
+    all-idle-time: 60
+
+# 添加聊天消息存储配置
+chat:
+  storage:
+    path: ./chat_messages  # 消息存储路径
+    # 可以根据需要添加其他存储相关配置
+    max-file-size: 10MB
+    retention-days: 7
+
+
+app:
+  name: starlive-chat
