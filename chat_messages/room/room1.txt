@@ -1,1 +1,6 @@
-{"messageId":null,"fromUserId":"user2","fromUserName":null,"toUserId":null,"roomId":"room1","content":"fsdfafe","type":"ROOM_CHAT","timestamp":null}
+{"messageId":null,"fromUserId":"17","fromUserName":null,"toUserId":null,"roomId":"room1","content":"的手法首发","type":"ROOM_CHAT","timestamp":null}
+{"messageId":"35277302-640a-4d99-8196-86b3a4c96f71","fromUserId":"SYSTEM","fromUserName":"系统消息","toUserId":null,"roomId":"room1","content":"user2 加入了房间","type":"ROOM_CHAT","timestamp":"2025-01-18 15:33:45"}
+{"messageId":"dc93a7e4-f7e2-41fb-bd0a-7d7947074dcf","fromUserId":"SYSTEM","fromUserName":"系统消息","toUserId":null,"roomId":"room1","content":"user1 加入了房间","type":"ROOM_CHAT","timestamp":"2025-01-18 15:33:47"}
+{"messageId":"77de9338-e998-4a14-a899-ac6f7980efc1","fromUserId":"17","fromUserName":"user1","toUserId":null,"roomId":"room1","content":"的手法首发","type":"ROOM_CHAT","timestamp":"2025-01-18 15:34:03"}
+{"messageId":"0bab2216-5dee-48c4-bb9f-57cf61a89891","fromUserId":"SYSTEM","fromUserName":"系统消息","toUserId":null,"roomId":"room1","content":"17 断开连接","type":"ROOM_CHAT","timestamp":"2025-01-18 15:36:31"}
+{"messageId":"713c40b3-ca32-485e-9388-068bd302cdfd","fromUserId":"SYSTEM","fromUserName":"系统消息","toUserId":null,"roomId":"room1","content":"18 断开连接","type":"ROOM_CHAT","timestamp":"2025-01-18 15:36:31"}

@@ -3,6 +3,8 @@ package com.starlive.org.handler;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.model.ChatMessage;
 import com.starlive.org.service.MessageFileStorage;
+import com.starlive.org.service.UserService;
+import com.starlive.org.entity.User;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler.Sharable;
 import io.netty.channel.ChannelHandlerContext;
@@ -16,6 +18,7 @@ import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.UUID;
 
 /**
  * WebSocket消息处理器
@@ -29,6 +32,9 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     private MessageFileStorage messageStorage;
     
     @Autowired
+    private UserService userService;
+    
+    @Autowired
     private ObjectMapper objectMapper;
     
     // 添加Channel到userId的反向映射
@@ -40,6 +46,10 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     protected void channelRead0(ChannelHandlerContext ctx, TextWebSocketFrame frame) throws Exception {
         String content = frame.text();
         ChatMessage message = objectMapper.readValue(content, ChatMessage.class);
+        
+        // 设置基本信息
+        message.setMessageId(generateMessageId());
+        message.setTimestamp(LocalDateTime.now());
         
         log.info("Received message: {}", message);
         
@@ -67,6 +77,28 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
      */
     public void sendPrivateMessage(ChatMessage message) {
         try {
+            // 设置消息ID和时间戳
+            message.setMessageId(generateMessageId());
+            message.setTimestamp(LocalDateTime.now());
+
+            // 验证发送者和接收者是否是好友关系
+            boolean isFriend = userService.isFriend(
+                Long.parseLong(message.getFromUserId()), 
+                Long.parseLong(message.getToUserId())
+            );
+            
+            if (!isFriend) {
+                log.warn("User {} is not friend with {}", 
+                    message.getFromUserId(), message.getToUserId());
+                return;
+            }
+            
+            // 获取用户信息
+            User fromUser = userService.getUserById(Long.parseLong(message.getFromUserId()));
+            if (fromUser != null) {
+                message.setFromUserName(fromUser.getUsername());
+            }
+            
             // 存储消息到文件
             messageStorage.savePrivateMessage(message);
             
@@ -91,12 +123,28 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
      */
     public void sendRoomMessage(ChatMessage message) {
         try {
+            // 确保消息ID和时间戳已设置
+            if (message.getMessageId() == null) {
+                message.setMessageId(generateMessageId());
+            }
+            if (message.getTimestamp() == null) {
+                message.setTimestamp(LocalDateTime.now());
+            }
+
+            // 如果不是系统消息，则获取用户信息
+            if (!"SYSTEM".equals(message.getFromUserId())) {
+                User fromUser = userService.getUserById(Long.parseLong(message.getFromUserId()));
+                if (fromUser != null) {
+                    message.setFromUserName(fromUser.getUsername());
+                }
+            }
+
             // 存储消息到文件
             messageStorage.saveRoomMessage(message);
             
             // 广播消息给房间内所有用户
             Set<String> users = roomUsersMap.get(message.getRoomId());
-            if (users != null) {
+            if (users != null && !users.isEmpty()) {
                 String messageJson = objectMapper.writeValueAsString(message);
                 for (String userId : users) {
                     Channel userChannel = userChannelMap.get(userId);
@@ -106,6 +154,8 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
                 }
                 log.info("Room message broadcasted to room: {}, online users: {}", 
                         message.getRoomId(), users.size());
+            } else {
+                log.warn("No users in room: {}", message.getRoomId());
             }
         } catch (Exception e) {
             log.error("Error sending room message", e);
@@ -113,32 +163,77 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
         }
     }
 
+    /**
+     * 生成唯一的消息ID
+     */
+    private String generateMessageId() {
+        return UUID.randomUUID().toString();
+    }
+
     private void handlePrivateChat(ChatMessage message) throws Exception {
         sendPrivateMessage(message);
     }
 
     private void handleRoomChat(ChatMessage message) throws Exception {
-        sendRoomMessage(message);
+        try {
+            // 获取发送者信息
+            User fromUser = userService.getUserById(Long.parseLong(message.getFromUserId()));
+            if (fromUser == null) {
+                log.warn("User {} not found", message.getFromUserId());
+                return;
+            }
+            
+            // 设置发送者用户名
+            message.setFromUserName(fromUser.getUsername());
+            
+            // 验证用户是否在房间内
+            Set<String> roomUsers = roomUsersMap.get(message.getRoomId());
+            if (roomUsers == null || !roomUsers.contains(message.getFromUserId())) {
+                log.warn("User {} is not in room {}", message.getFromUserId(), message.getRoomId());
+                return;
+            }
+            
+            // 发送房间消息
+            sendRoomMessage(message);
+            
+        } catch (Exception e) {
+            log.error("Error handling room chat message", e);
+            throw e;
+        }
     }
 
     public void handleJoinRoom(ChatMessage message, Channel channel) {
         String userId = message.getFromUserId();
         String roomId = message.getRoomId();
         
-        // 先清理可能存在的旧连接
-        Channel oldChannel = userChannelMap.put(userId, channel);
-        if (oldChannel != null) {
-            channelUserMap.remove(oldChannel);
+        try {
+            // 获取用户信息
+            User user = userService.getUserById(Long.parseLong(userId));
+            if (user == null) {
+                log.warn("User {} not found", userId);
+                return;
+            }
+            
+            // 更新消息中的用户名
+            message.setFromUserName(user.getUsername());
+            
+            // 先清理可能存在的旧连接
+            Channel oldChannel = userChannelMap.put(userId, channel);
+            if (oldChannel != null) {
+                channelUserMap.remove(oldChannel);
+            }
+            channelUserMap.put(channel, userId);
+            
+            // 添加用户到房间
+            roomUsersMap.computeIfAbsent(roomId, k -> ConcurrentHashMap.newKeySet())
+                    .add(userId);
+            
+            // 发送系统消息通知其他用户
+            broadcastRoomMessage(roomId, user.getUsername() + " 加入了房间");
+            log.info("User {} joined room {}", user.getUsername(), roomId);
+        } catch (Exception e) {
+            log.error("Error handling join room", e);
         }
-        channelUserMap.put(channel, userId);
-        
-        // 添加用户到房间
-        roomUsersMap.computeIfAbsent(roomId, k -> ConcurrentHashMap.newKeySet())
-                .add(userId);
-        
-        // 发送系统消息通知其他用户
-        broadcastRoomMessage(roomId, userId + " 加入了房间");
-        log.info("User {} joined room {}", userId, roomId);
     }
 
     public void handleLeaveRoom(ChatMessage message) {
@@ -196,6 +291,7 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     private void broadcastRoomMessage(String roomId, String content) {
         try {
             ChatMessage message = new ChatMessage();
+            message.setMessageId(generateMessageId());
             message.setType(ChatMessage.MessageType.ROOM_CHAT);
             message.setFromUserId("SYSTEM");
             message.setFromUserName("系统消息");
@@ -203,7 +299,7 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
             message.setContent(content);
             message.setTimestamp(LocalDateTime.now());
             
-            handleRoomChat(message);
+            sendRoomMessage(message);
         } catch (Exception e) {
             log.error("Failed to broadcast room message", e);
         }

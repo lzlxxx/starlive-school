@@ -1,6 +1,7 @@
 package com.starlive.org.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.starlive.org.model.ChatMessage;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +27,12 @@ public class MessageFileStorage {
     private static final String FILE_SUFFIX = ".txt";
 
     private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
+
+    public MessageFileStorage() {
+        this.objectMapper = new ObjectMapper();
+        this.objectMapper.registerModule(new JavaTimeModule());
+    }
 
     @PostConstruct
     public void init() throws IOException {
