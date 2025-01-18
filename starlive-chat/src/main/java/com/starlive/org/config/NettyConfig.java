@@ -18,6 +18,7 @@ import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
@@ -29,7 +30,6 @@ import java.util.concurrent.TimeUnit;
  */
 @Slf4j
 @Component
-@Profile("!test") // 测试环境不启动Netty服务器
 public class NettyConfig {
 
     @Value("${netty.port}")
@@ -60,19 +60,15 @@ public class NettyConfig {
         this.workerGroup = new NioEventLoopGroup();
     }
 
+
+
     @PostConstruct
     public void start() {
         // 使用新线程启动Netty服务器，避免阻塞Spring启动
-        new Thread(() -> {
-            try {
-                startNettyServer();
-            } catch (Exception e) {
-                log.error("Netty server start failed", e);
-            }
-        }, "netty-server-thread").start();
+        new Thread(this::startNettyServer, "netty-server-thread").start();
     }
 
-    private void startNettyServer() throws InterruptedException {
+    private void startNettyServer() {
         try {
             ServerBootstrap bootstrap = new ServerBootstrap();
             bootstrap.group(bossGroup, workerGroup)
@@ -123,6 +119,8 @@ public class NettyConfig {
             
             // 等待服务器关闭
             serverChannel.closeFuture().sync();
+        } catch (Exception e) {
+            log.error("Netty server start failed", e);
         } finally {
             shutdown();
         }

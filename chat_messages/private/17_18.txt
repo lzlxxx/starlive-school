@@ -1,5 +1,0 @@
-{"messageId":null,"fromUserId":"18","fromUserName":"user2","toUserId":"17","roomId":null,"content":"fsdfafe","type":"PRIVATE_CHAT","timestamp":null}
-{"messageId":null,"fromUserId":"18","fromUserName":"user2","toUserId":"17","roomId":null,"content":"fsdfafe","type":"PRIVATE_CHAT","timestamp":null}
-{"messageId":null,"fromUserId":"18","fromUserName":"user2","toUserId":"17","roomId":null,"content":"fsdfafe","type":"PRIVATE_CHAT","timestamp":null}
-{"messageId":null,"fromUserId":"18","fromUserName":"user2","toUserId":"17","roomId":null,"content":"fsdfafe发发发撒法","type":"PRIVATE_CHAT","timestamp":null}
-{"messageId":null,"fromUserId":"18","fromUserName":"user2","toUserId":"17","roomId":null,"content":"的手法首发","type":"PRIVATE_CHAT","timestamp":null}

@@ -1,6 +1,7 @@
 package com.starlive.org.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.starlive.org.model.ChatMessage;
 import jakarta.annotation.PostConstruct;
@@ -31,7 +32,7 @@ public class MessageFileStorage {
 
     public MessageFileStorage() {
         this.objectMapper = new ObjectMapper();
-        this.objectMapper.registerModule(new JavaTimeModule());
+
     }
 
     @PostConstruct
@@ -41,6 +42,9 @@ public class MessageFileStorage {
             Paths.get(baseStoragePath, PRIVATE_CHAT_DIR),
             Paths.get(baseStoragePath, ROOM_CHAT_DIR)
         );
+        // 配置 ObjectMapper
+        objectMapper.registerModule(new JavaTimeModule());
+        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
     private void createDirectories(Path... paths) throws IOException {

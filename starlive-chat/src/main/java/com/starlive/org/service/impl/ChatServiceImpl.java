@@ -37,26 +37,26 @@ public class ChatServiceImpl implements ChatService {
     public void sendPrivateMessage(ChatMessage message) {
         validateMessage(message);
         message.setMessageId(UUID.randomUUID().toString());
-        message.setTimestamp(LocalDateTime.now());
+        message.setTimestamp(String.valueOf(LocalDateTime.now()));
         
         // 存储消息
         messageStorage.savePrivateMessage(message);
         
         // 发送消息
-        chatMessageHandler.sendPrivateMessage(message);
+        chatMessageHandler.handlePrivateChat(message);
     }
 
     @Override
     public void sendRoomMessage(ChatMessage message) {
         validateMessage(message);
         message.setMessageId(UUID.randomUUID().toString());
-        message.setTimestamp(LocalDateTime.now());
+        message.setTimestamp(String.valueOf(LocalDateTime.now()));
         
         // 存储消息
         messageStorage.saveRoomMessage(message);
         
         // 发送消息
-        chatMessageHandler.sendRoomMessage(message);
+        chatMessageHandler.handleRoomChat(message);
     }
 
     @Override
@@ -80,7 +80,7 @@ public class ChatServiceImpl implements ChatService {
             joinMessage.setFromUserId(userId);
             joinMessage.setRoomId(roomId);
             joinMessage.setType(ChatMessage.MessageType.JOIN_ROOM);
-            joinMessage.setTimestamp(LocalDateTime.now());
+            joinMessage.setTimestamp(String.valueOf(LocalDateTime.now()));
             joinMessage.setContent("用户加入房间");
 
             chatMessageHandler.handleJoinRoom(joinMessage, null);
@@ -102,7 +102,7 @@ public class ChatServiceImpl implements ChatService {
             leaveMessage.setFromUserId(userId);
             leaveMessage.setRoomId(roomId);
             leaveMessage.setType(ChatMessage.MessageType.LEAVE_ROOM);
-            leaveMessage.setTimestamp(LocalDateTime.now());
+            leaveMessage.setTimestamp(String.valueOf(LocalDateTime.now()));
             leaveMessage.setContent("用户离开房间");
 
             chatMessageHandler.handleLeaveRoom(leaveMessage);

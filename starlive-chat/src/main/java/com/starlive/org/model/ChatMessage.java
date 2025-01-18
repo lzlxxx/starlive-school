@@ -37,26 +37,18 @@ public class ChatMessage {
 
     /** 消息发送时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime timestamp;
+    private String timestamp;
 
     /**
      * 消息类型枚举
      * 用于区分不同类型的消息
      */
     public enum MessageType {
-        /** 私聊消息 */
-        PRIVATE_CHAT,
-
-        /** 房间群聊消息 */
-        ROOM_CHAT,
-
-        /** 加入房间的消息 */
-        JOIN_ROOM,
-
-        /** 离开房间的消息 */
-        LEAVE_ROOM,
-
-        /** 心跳消息 */
-        HEARTBEAT
+        CONNECT,        // 连接消息
+        PRIVATE_CHAT,   // 私聊消息
+        ROOM_CHAT,      // 房间消息
+        JOIN_ROOM,      // 加入房间
+        LEAVE_ROOM,     // 离开房间
+        SYSTEM, HEARTBEAT       // 心跳消息
     }
 }

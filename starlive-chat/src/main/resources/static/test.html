@@ -75,24 +75,50 @@
     };
 
     ws.onmessage = (event) => {
-      const message = JSON.parse(event.data);
-      let displayMsg = '';
-
-      switch(message.type) {
-        case 'PRIVATE_CHAT':
-          displayMsg = `私聊 - ${message.fromUserName || message.fromUserId}: ${message.content}`;
-          break;
-        case 'ROOM_CHAT':
-          displayMsg = `房间(${message.roomId}) - ${message.fromUserName || message.fromUserId}: ${message.content}`;
-          break;
-        case 'ERROR':
-          displayMsg = `错误: ${message.content}`;
-          addMessage(displayMsg, 'error-msg');
+      console.log('Raw message received:', event.data);
+      
+      if (!event.data) {
+          console.warn('Empty message received');
           return;
-        default:
-          displayMsg = `系统: ${message.content}`;
       }
-      addMessage(displayMsg);
+      
+      let message;
+      try {
+          message = JSON.parse(event.data);
+      } catch (e) {
+          console.error('Failed to parse message:', e);
+          console.log('Raw message was:', event.data);
+          return;
+      }
+
+      // 心跳消息不显示
+      if (message.type === 'HEARTBEAT') {
+          return;
+      }
+
+      let displayMsg = '';
+      switch(message.type) {
+          case 'PRIVATE_CHAT':
+              displayMsg = `私聊 - ${message.fromUserName}: ${message.content}`;
+              break;
+          case 'ROOM_CHAT':
+              displayMsg = `房间(${message.roomId}) - ${message.fromUserName}: ${message.content}`;
+              break;
+          case 'SYSTEM':
+              displayMsg = `系统: ${message.fromUserName}: ${message.content}`;
+              break;
+          case 'ERROR':
+              displayMsg = `错误: ${message.content}`;
+              addMessage(displayMsg, 'error-msg');
+              return;
+          default:
+              console.log('Unknown message type:', message);
+              return;
+      }
+      
+      if (displayMsg) {
+          addMessage(displayMsg);
+      }
     };
 
     ws.onclose = () => {
@@ -101,7 +127,8 @@
     };
 
     ws.onerror = (error) => {
-      addMessage('连接错误: ' + error.message, 'error-msg');
+      console.error('WebSocket error:', error);
+      addMessage('WebSocket错误: ' + error.message, 'error-msg');
     };
   }
 
@@ -136,12 +163,18 @@
       return;
     }
 
-    sendMessage({
+    const message = {
       type: 'ROOM_CHAT',
       fromUserId: userId,
       roomId: currentRoomId,
-      content: content
-    });
+      content: content,
+      timestamp: new Date().toISOString()
+    };
+
+    console.log('Sending message:', message);
+    sendMessage(message);
+    
+    document.getElementById('message').value = '';
   }
 
   function joinRoom() {
@@ -178,7 +211,9 @@
 
   function sendMessage(message) {
     if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify(message));
+      const messageStr = JSON.stringify(message);
+      console.log('Sending raw message:', messageStr);
+      ws.send(messageStr);
     } else {
       addMessage('未连接到服务器', 'error-msg');
     }
@@ -209,6 +244,10 @@
     if (heartbeatInterval) {
       clearInterval(heartbeatInterval);
     }
+  }
+
+  function formatDateTime(date) {
+    return date.toISOString(); // 这个已经是正确的格式了，不需要修改
   }
 </script>
 </body>
