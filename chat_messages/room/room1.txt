@@ -1,0 +1,1 @@
+{"messageId":null,"fromUserId":"user2","fromUserName":null,"toUserId":null,"roomId":"room1","content":"fsdfafe","type":"ROOM_CHAT","timestamp":null}

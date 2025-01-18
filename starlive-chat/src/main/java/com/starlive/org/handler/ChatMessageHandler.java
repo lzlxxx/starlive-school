@@ -2,7 +2,7 @@ package com.starlive.org.handler;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.model.ChatMessage;
-import com.starlive.org.service.RedisChatMessageService;
+import com.starlive.org.service.MessageFileStorage;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler.Sharable;
 import io.netty.channel.ChannelHandlerContext;
@@ -26,7 +26,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocketFrame> {
 
     @Autowired
-    private RedisChatMessageService messageService;
+    private MessageFileStorage messageStorage;
     
     @Autowired
     private ObjectMapper objectMapper;
@@ -62,38 +62,63 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
         }
     }
 
-    public void handlePrivateChat(ChatMessage message) throws Exception {
-        // 存储消息
-        messageService.savePrivateMessage(message);
-        
-        // 发送消息
-        Channel receiverChannel = userChannelMap.get(message.getToUserId());
-        if (receiverChannel != null && receiverChannel.isActive()) {
-            receiverChannel.writeAndFlush(
-                new TextWebSocketFrame(objectMapper.writeValueAsString(message))
-            );
-            log.info("Private message sent to user: {}", message.getToUserId());
-        } else {
-            log.warn("Receiver is offline or Channel is inactive: {}", message.getToUserId());
+    /**
+     * 发送私聊消息
+     */
+    public void sendPrivateMessage(ChatMessage message) {
+        try {
+            // 存储消息到文件
+            messageStorage.savePrivateMessage(message);
+            
+            // 发送消息给接收者
+            Channel receiverChannel = userChannelMap.get(message.getToUserId());
+            if (receiverChannel != null && receiverChannel.isActive()) {
+                receiverChannel.writeAndFlush(
+                    new TextWebSocketFrame(objectMapper.writeValueAsString(message))
+                );
+                log.info("Private message sent to user: {}", message.getToUserId());
+            } else {
+                log.warn("Receiver is offline or Channel is inactive: {}", message.getToUserId());
+            }
+        } catch (Exception e) {
+            log.error("Error sending private message", e);
+            throw new RuntimeException("Failed to send private message", e);
         }
     }
 
-    public void handleRoomChat(ChatMessage message) throws Exception {
-        // 存储消息
-        messageService.saveRoomMessage(message);
-        
-        // 发送消息
-        Set<String> users = roomUsersMap.get(message.getRoomId());
-        if (users != null) {
-            String messageJson = objectMapper.writeValueAsString(message);
-            for (String userId : users) {
-                Channel userChannel = userChannelMap.get(userId);
-                if (userChannel != null && userChannel.isActive()) {
-                    userChannel.writeAndFlush(new TextWebSocketFrame(messageJson));
+    /**
+     * 发送房间消息
+     */
+    public void sendRoomMessage(ChatMessage message) {
+        try {
+            // 存储消息到文件
+            messageStorage.saveRoomMessage(message);
+            
+            // 广播消息给房间内所有用户
+            Set<String> users = roomUsersMap.get(message.getRoomId());
+            if (users != null) {
+                String messageJson = objectMapper.writeValueAsString(message);
+                for (String userId : users) {
+                    Channel userChannel = userChannelMap.get(userId);
+                    if (userChannel != null && userChannel.isActive()) {
+                        userChannel.writeAndFlush(new TextWebSocketFrame(messageJson));
+                    }
                 }
+                log.info("Room message broadcasted to room: {}, online users: {}", 
+                        message.getRoomId(), users.size());
             }
-            log.info("Room message broadcasted to room: {}, online users: {}", message.getRoomId(), users.size());
+        } catch (Exception e) {
+            log.error("Error sending room message", e);
+            throw new RuntimeException("Failed to send room message", e);
         }
+    }
+
+    private void handlePrivateChat(ChatMessage message) throws Exception {
+        sendPrivateMessage(message);
+    }
+
+    private void handleRoomChat(ChatMessage message) throws Exception {
+        sendRoomMessage(message);
     }
 
     public void handleJoinRoom(ChatMessage message, Channel channel) {

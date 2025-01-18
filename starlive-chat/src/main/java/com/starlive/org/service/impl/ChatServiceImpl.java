@@ -3,7 +3,7 @@ package com.starlive.org.service.impl;
 import com.starlive.org.handler.ChatMessageHandler;
 import com.starlive.org.model.ChatMessage;
 import com.starlive.org.service.ChatService;
-import com.starlive.org.service.RedisChatMessageService;
+import com.starlive.org.service.MessageFileStorage;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,6 +11,9 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+import java.util.Set;
 
 /**
  * 聊天服务实现类
@@ -21,73 +24,49 @@ import java.util.UUID;
 public class ChatServiceImpl implements ChatService {
 
     @Autowired
-    private RedisChatMessageService messageService;
+    private MessageFileStorage messageStorage;
     
     @Autowired
     private ChatMessageHandler chatMessageHandler;
 
+    // 在线用户和房间用户映射
+    private final ConcurrentMap<String, Set<String>> roomUsers = new ConcurrentHashMap<>();
+    private final ConcurrentMap<String, Boolean> onlineUsers = new ConcurrentHashMap<>();
+
     @Override
     public void sendPrivateMessage(ChatMessage message) {
-        try {
-            validateMessage(message);
-            
-            // 设置消息基本信息
-            message.setMessageId(UUID.randomUUID().toString());
-            message.setTimestamp(LocalDateTime.now());
-            message.setType(ChatMessage.MessageType.PRIVATE_CHAT);
-            
-            // 存储并发送消息
-            messageService.savePrivateMessage(message);
-            chatMessageHandler.handlePrivateChat(message);
-            
-            log.info("Private message sent: {}", message.getMessageId());
-        } catch (Exception e) {
-            log.error("Error sending private message", e);
-            throw new RuntimeException("Failed to send private message", e);
-        }
+        validateMessage(message);
+        message.setMessageId(UUID.randomUUID().toString());
+        message.setTimestamp(LocalDateTime.now());
+        
+        // 存储消息
+        messageStorage.savePrivateMessage(message);
+        
+        // 发送消息
+        chatMessageHandler.sendPrivateMessage(message);
     }
 
     @Override
     public void sendRoomMessage(ChatMessage message) {
-        try {
-            validateMessage(message);
-            
-            // 设置消息基本信息
-            message.setMessageId(UUID.randomUUID().toString());
-            message.setTimestamp(LocalDateTime.now());
-            message.setType(ChatMessage.MessageType.ROOM_CHAT);
-            
-            // 存储并发送消息
-            messageService.saveRoomMessage(message);
-            chatMessageHandler.handleRoomChat(message);
-            
-            log.info("Room message sent: {}", message.getMessageId());
-        } catch (Exception e) {
-            log.error("Error sending room message", e);
-            throw new RuntimeException("Failed to send room message", e);
-        }
+        validateMessage(message);
+        message.setMessageId(UUID.randomUUID().toString());
+        message.setTimestamp(LocalDateTime.now());
+        
+        // 存储消息
+        messageStorage.saveRoomMessage(message);
+        
+        // 发送消息
+        chatMessageHandler.sendRoomMessage(message);
     }
 
     @Override
     public List<ChatMessage> getPrivateMessageHistory(String fromUserId, String toUserId, int limit) {
-        try {
-            validateUserIds(fromUserId, toUserId);
-            return messageService.getPrivateMessages(fromUserId, toUserId, limit);
-        } catch (Exception e) {
-            log.error("Error getting private message history", e);
-            throw new RuntimeException("Failed to get private message history", e);
-        }
+        return messageStorage.getPrivateMessages(fromUserId, toUserId, limit);
     }
 
     @Override
     public List<ChatMessage> getRoomMessageHistory(String roomId, int limit) {
-        try {
-            validateRoomId(roomId);
-            return messageService.getRoomMessages(roomId, limit);
-        } catch (Exception e) {
-            log.error("Error getting room message history", e);
-            throw new RuntimeException("Failed to get room message history", e);
-        }
+        return messageStorage.getRoomMessages(roomId, limit);
     }
 
     @Override
@@ -148,13 +127,13 @@ public class ChatServiceImpl implements ChatService {
 
     private void validateMessage(ChatMessage message) {
         if (message == null) {
-            throw new IllegalArgumentException("Message cannot be null");
+            throw new IllegalArgumentException("消息不能为空");
         }
         if (message.getFromUserId() == null || message.getFromUserId().trim().isEmpty()) {
-            throw new IllegalArgumentException("Sender ID cannot be empty");
+            throw new IllegalArgumentException("发送者ID不能为空");
         }
         if (message.getContent() == null || message.getContent().trim().isEmpty()) {
-            throw new IllegalArgumentException("Message content cannot be empty");
+            throw new IllegalArgumentException("消息内容不能为空");
         }
     }
 
