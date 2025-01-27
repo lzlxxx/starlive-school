@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.model.ChatMessage;
 import com.starlive.org.service.PrivateChatService;
 import com.starlive.org.service.RoomChatService;
+import com.starlive.org.service.ActivityChatService;
 import com.starlive.org.service.MessageSender;
 import com.starlive.org.service.impl.PrivateChatServiceImpl;
 import io.netty.channel.Channel;
@@ -22,6 +23,8 @@ import org.springframework.stereotype.Component;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.time.format.DateTimeFormatter;
 
 @Slf4j
 @Component
@@ -38,6 +41,9 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     
     @Autowired
     private RoomChatService roomChatService;
+    
+    @Autowired
+    private ActivityChatService activityChatService;
     
     @Autowired
     private MessageSender messageSender;
@@ -60,16 +66,13 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
 
             switch (message.getType()) {
                 case CONNECT -> handleConnect(message, ctx.channel());
-                case PRIVATE_CHAT -> {
-                    log.debug("Processing private chat message: {}", message);
-                    handlePrivateChat(message);
-                }
-                case ROOM_CHAT -> {
-                    log.debug("Processing room chat message: {}", message);
-                    handleRoomChat(message);
-                }
+                case PRIVATE_CHAT -> handlePrivateChat(message);
+                case ROOM_CHAT -> handleRoomChat(message);
+                case ACTIVITY_CHAT -> handleActivityChat(message);
                 case JOIN_ROOM -> handleJoinRoom(message, ctx.channel());
+                case JOIN_ACTIVITY -> handleJoinActivity(message, ctx.channel());
                 case LEAVE_ROOM -> handleLeaveRoom(message);
+                case LEAVE_ACTIVITY -> handleLeaveActivity(message);
                 case HEARTBEAT -> handleHeartbeat(ctx);
                 default -> log.warn("Unknown message type: {}", message.getType());
             }
@@ -141,6 +144,90 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
         roomChatService.sendMessage(notification);
     }
 
+    private void handleActivityChat(ChatMessage message) {
+        if (message.getActivityId() == null || message.getFromUserId() == null) {
+            log.warn("Invalid activity chat message: missing required fields");
+            return;
+        }
+        
+        try {
+            activityChatService.sendActivityMessage(message);
+            log.debug("Activity chat message processed: activityId={}, fromUser={}", 
+                    message.getActivityId(), message.getFromUserId());
+        } catch (Exception e) {
+            log.error("Error handling activity chat message", e);
+        }
+    }
+
+    private void handleJoinActivity(ChatMessage message, Channel channel) {
+        String userId = message.getFromUserId();
+        String activityId = message.getActivityId();
+        
+        if (userId == null || activityId == null) {
+            log.warn("Invalid join activity message: missing required fields");
+            return;
+        }
+
+        try {
+            activityChatService.joinActivity(userId, activityId);
+            
+            // 发送历史消息
+            List<ChatMessage> history = activityChatService.getActivityMessageHistory(activityId, 50);
+            for (ChatMessage historyMessage : history) {
+                messageSender.sendToUser(userId, historyMessage);
+            }
+            
+            // 发送在线用户数量
+            sendActivityUserCount(activityId);
+            
+            log.debug("User {} joined activity {}", userId, activityId);
+        } catch (Exception e) {
+            log.error("Error handling join activity", e);
+            sendErrorMessage((ChannelHandlerContext) channel, "加入活动失败: " + e.getMessage());
+        }
+    }
+
+    private void handleLeaveActivity(ChatMessage message) {
+        String userId = message.getFromUserId();
+        String activityId = message.getActivityId();
+        
+        if (userId == null || activityId == null) {
+            log.warn("Invalid leave activity message: missing required fields");
+            return;
+        }
+
+        try {
+            activityChatService.leaveActivity(userId, activityId);
+            
+            // 发送更新后的在线用户数量
+            sendActivityUserCount(activityId);
+            
+            log.debug("User {} left activity {}", userId, activityId);
+        } catch (Exception e) {
+            log.error("Error handling leave activity", e);
+        }
+    }
+
+    private void sendActivityUserCount(String activityId) {
+        try {
+            int userCount = activityChatService.getActivityOnlineCount(activityId);
+            
+            ChatMessage countMessage = new ChatMessage();
+            countMessage.setType(ChatMessage.MessageType.SYSTEM);
+            countMessage.setActivityId(activityId);
+            countMessage.setContent("当前在线人数: " + userCount);
+            countMessage.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+            
+            // 发送给活动中的所有用户
+            List<String> onlineUsers = activityChatService.getActivityOnlineUsers(activityId);
+            for (String userId : onlineUsers) {
+                messageSender.sendToUser(userId, countMessage);
+            }
+        } catch (Exception e) {
+            log.error("Error sending activity user count", e);
+        }
+    }
+
     @Override
     public void userEventTriggered(ChannelHandlerContext ctx, Object evt) throws Exception {
         if (evt instanceof IdleStateEvent event) {
@@ -155,17 +242,23 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) {
-        // 当连接断开时，清理相关资源
+        String userId = ctx.channel().attr(USER_ID_KEY).get();
+        if (userId != null) {
+            messageSender.unbindUserChannel(userId);
+            // 处理用户断开连接时的清理工作
+            handleUserDisconnect(userId);
+        }
+    }
+
+    private void handleUserDisconnect(String userId) {
         try {
-            Attribute<String> attr = ctx.channel().attr(USER_ID_KEY);
-            String userId = attr.get();
-            if (userId != null) {
-                messageSender.unbindUserChannel(userId);
-                ((PrivateChatServiceImpl)privateChatService).setUserOnline(userId, false);
-                log.info("User {} disconnected", userId);
+            // 查找用户所在的所有活动并处理离开
+            for (String activityId : activityChatService.getActivityOnlineUsers(userId)) {
+                activityChatService.leaveActivity(userId, activityId);
+                sendActivityUserCount(activityId);
             }
         } catch (Exception e) {
-            log.error("Error cleaning up channel resources", e);
+            log.error("Error handling user disconnect for activities", e);
         }
     }
 

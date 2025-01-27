@@ -1,256 +1,605 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>聊天测试</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊天室</title>
     <style>
-        .container {
+        /* 添加活动聊天相关样式 */
+        .chat-container {
             display: flex;
-            width: 1200px;
-            margin: 0 auto;
+            height: 100vh;
             padding: 20px;
+            gap: 20px;
         }
-        .private-chat {
+
+        .chat-panel {
             flex: 1;
-            margin-right: 20px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
         }
-        .room-chat {
+
+        .panel-header {
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .message-container {
             flex: 1;
-        }
-        .message-list {
-            height: 400px;
-            border: 1px solid #ccc;
             overflow-y: auto;
             padding: 10px;
-            margin-bottom: 10px;
+            background-color: #fff;
         }
+
+        .input-group {
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #ddd;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .input-group button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .input-group button:hover {
+            background-color: #0056b3;
+        }
+
         .message {
             margin: 5px 0;
-            padding: 5px;
-            border-radius: 5px;
+            padding: 8px;
+            border-radius: 4px;
+            max-width: 80%;
         }
-        .private {
-            background-color: #e3f2fd;
+
+        .message.sent {
+            background-color: #007bff;
+            color: white;
+            margin-left: auto;
         }
-        .room {
-            background-color: #f5f5f5;
+
+        .message.received {
+            background-color: #f1f1f1;
         }
-        .gift {
-            background-color: #fff3e0;
-        }
-        .system {
-            background-color: #ffebee;
+
+        .message.system {
+            background-color: #ffd700;
             text-align: center;
+            max-width: 100%;
         }
-        .input-area {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
+
+        .user-info {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
         }
-        .user-list {
-            border: 1px solid #ccc;
+
+        .timestamp {
+            font-size: 10px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        /* 活动聊天特定样式 */
+        #activity-panel {
+            display: none;
+        }
+
+        .join-activity {
             padding: 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
             margin-bottom: 10px;
+        }
+
+        /* 添加活动聊天相关的新样式 */
+        .activity-users {
+            width: 200px;
+            border-left: 1px solid #ddd;
+            padding: 10px;
+            background-color: #f8f9fa;
+        }
+
+        .activity-user {
+            padding: 5px;
+            margin: 2px 0;
+            background-color: #fff;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .user-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #28a745;
+        }
+
+        .activity-info {
+            padding: 10px;
+            background-color: #e9ecef;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .activity-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+
+        .activity-tab {
+            padding: 8px 15px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .activity-tab.active {
+            border: 1px solid #ddd;
+            border-bottom-color: transparent;
+            background-color: #fff;
+            margin-bottom: -1px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="private-chat">
-            <h2>私聊</h2>
-            <div class="input-area">
-                <input type="text" id="userId" placeholder="你的用户ID">
-                <input type="text" id="targetUserId" placeholder="对方用户ID">
-                <button onclick="connectPrivate()">连接</button>
-            </div>
-            <div class="message-list" id="privateMessageList"></div>
-            <div class="input-area">
-                <input type="text" id="privateMessageInput" placeholder="输入私聊消息" style="flex-grow: 1">
-                <button onclick="sendPrivateMessage()">发送</button>
-            </div>
+    <div class="chat-container">
+        <!-- 现有的聊天面板 -->
+        <div class="chat-panel" id="main-panel">
+            <!-- 现有的聊天内容 -->
         </div>
-        
-        <div class="room-chat">
-            <h2>直播间聊天</h2>
-            <div class="input-area">
-                <input type="text" id="roomId" placeholder="直播间ID">
-                <button onclick="joinRoom()">加入直播间</button>
-                <button onclick="leaveRoom()">离开直播间</button>
+
+        <!-- 活动聊天面板 -->
+        <div class="chat-panel" id="activity-panel">
+            <div class="panel-header">
+                <div>
+                    <span id="activity-id-display">活动聊天</span>
+                    <span id="activity-online-count">(0人在线)</span>
+                </div>
+                <div>
+                    <button onclick="toggleActivityUsers()">在线用户</button>
+                    <button onclick="leaveActivity()">离开活动</button>
+                </div>
             </div>
-            <div class="message-list" id="roomMessageList"></div>
-            <div class="input-area">
-                <input type="text" id="roomMessageInput" placeholder="输入直播间消息" style="flex-grow: 1">
-                <button onclick="sendRoomMessage()">发送</button>
+            
+            <div class="activity-info" id="activity-info">
+                <div class="activity-tabs">
+                    <div class="activity-tab active" onclick="switchActivityTab('chat')">聊天</div>
+                    <div class="activity-tab" onclick="switchActivityTab('info')">活动信息</div>
+                </div>
             </div>
-            <div class="input-area">
-                <select id="giftSelect">
-                    <option value="1">礼物1 (10币)</option>
-                    <option value="2">礼物2 (50币)</option>
-                    <option value="3">礼物3 (100币)</option>
-                </select>
-                <input type="number" id="giftCount" value="1" min="1">
-                <button onclick="sendGift()">赠送礼物</button>
+
+            <div class="chat-content">
+                <div id="activity-messages" class="message-container"></div>
+                <div class="input-group">
+                    <input type="text" id="activity-message-input" placeholder="输入消息...">
+                    <button onclick="sendActivityMessage()">发送</button>
+                </div>
+            </div>
+
+            <!-- 添加活动用户列表面板 -->
+            <div class="activity-users" id="activity-users-panel" style="display: none;">
+                <h3>在线用户</h3>
+                <div id="activity-users-list"></div>
             </div>
         </div>
     </div>
 
+    <!-- 加入活动的表单 -->
+    <div class="join-activity">
+        <input type="text" id="activity-id-input" placeholder="输入活动ID">
+        <button onclick="joinActivity()">加入活动</button>
+    </div>
+
     <script>
-        let socket = null;
-        let userId = '';
-        let targetUserId = '';
-        let roomId = '';
+        // 全局变量
+        let ws;
+        let currentUserId = 17;
+        let currentActivityId = null;
 
-        function connectPrivate() {
-            userId = document.getElementById('userId').value;
-            targetUserId = document.getElementById('targetUserId').value;
-            connectWebSocket();
-        }
+        // 添加新的全局变量
+        let activityUsers = new Set();
+        let currentActivityTab = 'chat';
 
+        // WebSocket连接
         function connectWebSocket() {
-            if (!userId) {
-                appendMessage('请输入用户ID', 'system', 'privateMessageList');
-                return;
-            }
-
-            socket = new WebSocket(`ws://localhost:8086/ws`);
+            ws = new WebSocket(`ws://localhost:8087/ws`);
             
-            socket.onopen = () => {
-                // 发送连接消息
-                socket.send(JSON.stringify({
+            let reconnectAttempts = 0;
+            const maxReconnectAttempts = 5;
+
+            ws.onopen = () => {
+                console.log('WebSocket连接已建立');
+                reconnectAttempts = 0;
+                
+                // 修改连接消息格式
+                sendMessage({
+                    messageId: generateMessageId(),
                     type: 'CONNECT',
-                    userId: userId
-                }));
-                appendMessage('已连接到服务器', 'system', 'privateMessageList');
+                    fromUserId: 17,
+                    fromUserName: 17,
+                    content: null,  // 改为 null
+                    toUserId: null, // 添加接收者ID
+                    roomId: null,   // 添加房间ID
+                    activityId: null, // 添加活动ID
+                    timestamp: new Date().toISOString()
+                });
             };
-            
-            socket.onmessage = (event) => {
-                const message = JSON.parse(event.data);
-                handleMessage(message);
+
+            ws.onmessage = (event) => {
+                try {
+                    const message = JSON.parse(event.data);
+                    console.log('收到消息:', message);
+                    handleMessage(event);
+                } catch (error) {
+                    console.error('处理消息失败:', error);
+                }
             };
-            
-            socket.onclose = () => {
-                appendMessage('与服务器断开连接', 'system', 'privateMessageList');
+
+            ws.onclose = (event) => {
+                console.log('WebSocket连接已关闭, code:', event.code, 'reason:', event.reason);
+                
+                if (event.code === 1000 && event.reason === 'Bye') {
+                    console.log('服务器正常关闭连接，停止重连');
+                    return;  // 服务器正常关闭，不重连
+                }
+                
+                if (reconnectAttempts < maxReconnectAttempts) {
+                    reconnectAttempts++;
+                    const delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 10000);
+                    console.log(`尝试第 ${reconnectAttempts} 次重连，等待 ${delay}ms...`);
+                    setTimeout(connectWebSocket, delay);
+                } else {
+                    console.log('达到最大重连次数，停止重连');
+                    alert('连接服务器失败，请刷新页面重试');
+                }
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket错误:', error);
             };
         }
 
-        function handleMessage(message) {
+        // 生成消息ID的辅助函数
+        function generateMessageId() {
+            return 'msg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // 处理接收到的消息
+        function handleMessage(event) {
+            const message = JSON.parse(event.data);
+            console.log('处理消息:', message);  // 添加日志
+            
             switch (message.type) {
-                case 'PRIVATE_MESSAGE':
-                    handlePrivateMessage(message);
+                case 'ACTIVITY_CHAT':
+                    console.log('收到活动消息:', message);
+                    if (message.activityId === currentActivityId) {
+                        displayActivityMessage(message);
+                    }
                     break;
-                case 'ROOM_MESSAGE':
-                    handleRoomMessage(message);
+                case 'ACTIVITY_USER_JOIN':
+                    console.log('用户加入活动:', message);
+                    handleActivityUserJoin(message);
                     break;
-                case 'GIFT':
-                    handleGiftMessage(message);
+                case 'ACTIVITY_USER_LEAVE':
+                    console.log('用户离开活动:', message);
+                    handleActivityUserLeave(message);
                     break;
-                case 'USER_JOIN':
-                case 'USER_LEAVE':
-                    handleSystemMessage(message);
+                case 'ACTIVITY_USER_LIST':
+                    console.log('收到用户列表:', message);
+                    updateActivityUsers(message.users);
                     break;
+                case 'SYSTEM':
+                    console.log('收到系统消息:', message);
+                    if (message.activityId === currentActivityId) {
+                        displaySystemMessage(message);
+                    }
+                    break;
+                case 'JOIN_ACTIVITY_RESULT':  // 添加处理加入活动结果
+                    console.log('加入活动结果:', message);
+                    handleJoinActivityResult(message);
+                    break;
+                default:
+                    console.log('未处理的消息类型:', message.type);
             }
         }
 
-        function sendPrivateMessage() {
-            if (!socket || socket.readyState !== WebSocket.OPEN) {
-                appendMessage('请先连接', 'system', 'privateMessageList');
+        // 处理用户加入活动
+        function handleActivityUserJoin(message) {
+            if (message.activityId === currentActivityId) {
+                activityUsers.add(message.userId);
+                updateActivityUsersList();
+                displaySystemMessage({
+                    content: `${message.userName || message.userId} 加入了活动`,
+                    timestamp: message.timestamp
+                });
+            }
+        }
+
+        // 处理用户离开活动
+        function handleActivityUserLeave(message) {
+            if (message.activityId === currentActivityId) {
+                activityUsers.delete(message.userId);
+                updateActivityUsersList();
+                displaySystemMessage({
+                    content: `${message.userName || message.userId} 离开了活动`,
+                    timestamp: message.timestamp
+                });
+            }
+        }
+
+        // 更新活动用户列表
+        function updateActivityUsers(users) {
+            activityUsers = new Set(users);
+            updateActivityUsersList();
+            updateOnlineCount();
+        }
+
+        // 更新活动用户列表显示
+        function updateActivityUsersList() {
+            const container = document.getElementById('activity-users-list');
+            container.innerHTML = '';
+            
+            activityUsers.forEach(userId => {
+                const userDiv = document.createElement('div');
+                userDiv.className = 'activity-user';
+                
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'user-status';
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = userId; // 可以替换为用户名
+                
+                userDiv.appendChild(statusDiv);
+                userDiv.appendChild(nameSpan);
+                container.appendChild(userDiv);
+            });
+        }
+
+        // 更新在线人数显示
+        function updateOnlineCount() {
+            const countElement = document.getElementById('activity-online-count');
+            countElement.textContent = `(${activityUsers.size}人在线)`;
+        }
+
+        // 切换活动面板标签
+        function switchActivityTab(tab) {
+            currentActivityTab = tab;
+            const tabs = document.querySelectorAll('.activity-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // 根据标签显示不同内容
+            if (tab === 'chat') {
+                document.getElementById('activity-messages').style.display = 'block';
+                document.getElementById('activity-info').style.display = 'none';
+            } else {
+                document.getElementById('activity-messages').style.display = 'none';
+                document.getElementById('activity-info').style.display = 'block';
+            }
+        }
+
+        // 切换显示用户列表
+        function toggleActivityUsers() {
+            const panel = document.getElementById('activity-users-panel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // 加入活动
+        function joinActivity() {
+            const activityId = document.getElementById('activity-id-input').value.trim();
+            if (!activityId) {
+                alert('请输入活动ID');
                 return;
             }
 
-            const content = document.getElementById('privateMessageInput').value;
-            if (!content) return;
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                alert('正在连接服务器，请稍后重试');
+                return;
+            }
 
-            const message = {
-                type: 'PRIVATE_MESSAGE',
-                fromUserId: userId,
-                toUserId: targetUserId,
+            // 确保 currentUserId 是数字
+            if (!currentUserId.match(/^\d+$/)) {
+                currentUserId = 17;
+                localStorage.setItem('userId', currentUserId);
+            }
+
+            currentActivityId = activityId;
+            
+            // 发送加入活动消息
+            sendMessage({
+                type: 'JOIN_ACTIVITY',
+                messageId: generateMessageId(),
+                fromUserId: currentUserId,
+                fromUserName: `用户${currentUserId}`,  // 添加默认用户名
+                activityId: activityId,
+                content: `用户${currentUserId}加入了活动`,  // 添加加入消息
+                toUserId: null,
+                roomId: null,
+                timestamp: new Date().toISOString()
+            });
+
+            console.log('发送加入活动请求:', activityId);
+        }
+
+        // 离开活动
+        function leaveActivity() {
+            if (!currentActivityId) return;
+
+            sendMessage({
+                type: 'LEAVE_ACTIVITY',
+                fromUserId: currentUserId,
+                activityId: currentActivityId
+            });
+
+            document.getElementById('activity-panel').style.display = 'none';
+            currentActivityId = null;
+        }
+
+        // 发送活动消息
+        function sendActivityMessage() {
+            if (!currentActivityId) {
+                alert('请先加入活动');
+                return;
+            }
+
+            const input = document.getElementById('activity-message-input');
+            const content = input.value.trim();
+            
+            if (!content) {
+                alert('消息不能为空');
+                return;
+            }
+
+            sendMessage({
+                type: 'ACTIVITY_CHAT',
+                messageId: generateMessageId(),
+                fromUserId: currentUserId,
+                fromUserName: `用户${currentUserId}`,
+                activityId: currentActivityId,
                 content: content,
+                toUserId: null,
+                roomId: null,
                 timestamp: new Date().toISOString()
-            };
+            });
 
-            socket.send(JSON.stringify(message));
-            document.getElementById('privateMessageInput').value = '';
+            input.value = '';
         }
 
-        function joinRoom() {
-            if (!socket || socket.readyState !== WebSocket.OPEN) {
-                appendMessage('请先连接', 'system', 'roomMessageList');
-                return;
-            }
-
-            roomId = document.getElementById('roomId').value;
-            if (!roomId) {
-                appendMessage('请输入直播间ID', 'system', 'roomMessageList');
-                return;
-            }
-
-            const message = {
-                type: 'JOIN_ROOM',
-                userId: userId,
-                roomId: roomId
-            };
-
-            socket.send(JSON.stringify(message));
-        }
-
-        function sendRoomMessage() {
-            if (!roomId) {
-                appendMessage('请先加入直播间', 'system', 'roomMessageList');
-                return;
-            }
-
-            const content = document.getElementById('roomMessageInput').value;
-            if (!content) return;
-
-            const message = {
-                type: 'ROOM_MESSAGE',
-                roomId: roomId,
-                userId: userId,
-                content: content,
-                timestamp: new Date().toISOString()
-            };
-
-            socket.send(JSON.stringify(message));
-            document.getElementById('roomMessageInput').value = '';
-        }
-
-        function sendGift() {
-            if (!roomId) {
-                appendMessage('请先加入直播间', 'system', 'roomMessageList');
-                return;
-            }
-
-            const giftId = document.getElementById('giftSelect').value;
-            const giftCount = document.getElementById('giftCount').value;
-
-            const message = {
-                type: 'GIFT',
-                roomId: roomId,
-                userId: userId,
-                extra: {
-                    giftId: giftId,
-                    giftCount: parseInt(giftCount)
-                },
-                timestamp: new Date().toISOString()
-            };
-
-            socket.send(JSON.stringify(message));
-        }
-
-        function appendMessage(content, type, listId) {
-            const messageList = document.getElementById(listId);
+        // 显示活动消息
+        function displayActivityMessage(message) {
+            console.log('显示活动消息:', message);  // 添加日志
+            const container = document.getElementById('activity-messages');
             const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${type}`;
-            messageDiv.textContent = content;
-            messageList.appendChild(messageDiv);
-            messageList.scrollTop = messageList.scrollHeight;
+            
+            messageDiv.className = `message ${message.fromUserId === currentUserId ? 'sent' : 'received'}`;
+
+            // 添加用户信息
+            const userInfo = document.createElement('div');
+            userInfo.className = 'user-info';
+            userInfo.textContent = message.fromUserName || message.fromUserId;
+            messageDiv.appendChild(userInfo);
+
+            // 添加消息内容
+            const content = document.createElement('div');
+            content.textContent = message.content;
+            messageDiv.appendChild(content);
+
+            // 添加时间戳
+            const timestamp = document.createElement('div');
+            timestamp.className = 'timestamp';
+            timestamp.textContent = new Date(message.timestamp).toLocaleTimeString();
+            messageDiv.appendChild(timestamp);
+
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
         }
 
-        // 支持按回车发送消息
-        document.getElementById('privateMessageInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendPrivateMessage();
-        });
-        document.getElementById('roomMessageInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendRoomMessage();
+        // 显示系统消息
+        function displaySystemMessage(message) {
+            const container = document.getElementById('activity-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message system';
+            messageDiv.textContent = message.content;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // 添加处理加入活动结果的函数
+        function handleJoinActivityResult(message) {
+            if (message.success) {
+                console.log('成功加入活动');
+                // 显示活动面板
+                document.getElementById('activity-panel').style.display = 'flex';
+                // 更新活动信息
+                document.getElementById('activity-id-display').textContent = `活动: ${currentActivityId}`;
+                // 清空并准备消息容器
+                document.getElementById('activity-messages').innerHTML = '';
+                // 显示系统欢迎消息
+                displaySystemMessage({
+                    content: `成功加入活动 ${currentActivityId}`,
+                    timestamp: new Date().toISOString()
+                });
+            } else {
+                console.error('加入活动失败:', message.message);
+                alert('加入活动失败: ' + message.message);
+                currentActivityId = null;
+                document.getElementById('activity-panel').style.display = 'none';
+            }
+        }
+
+        // 修改发送消息函数
+        function sendMessage(message) {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                console.error('WebSocket未连接');
+                return;
+            }
+
+            try {
+                // 确保消息格式完整且 userId 是数字
+                const completeMessage = {
+                    messageId: message.messageId || generateMessageId(),
+                    type: message.type,
+                    fromUserId: message.fromUserId || currentUserId,
+                    fromUserName: message.fromUserName || `用户${currentUserId}`,
+                    toUserId: message.toUserId || null,
+                    roomId: message.roomId || null,
+                    activityId: message.activityId || null,
+                    content: message.content || null,
+                    timestamp: message.timestamp || new Date().toISOString()
+                };
+
+                const messageStr = JSON.stringify(completeMessage);
+                ws.send(messageStr);
+                console.log('发送消息:', messageStr);
+            } catch (error) {
+                console.error('发送消息失败:', error);
+            }
+        }
+
+        // 修改页面加载初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 确保用户ID是数字
+            let storedUserId = localStorage.getItem('userId');
+            if (!storedUserId || !storedUserId.match(/^\d+$/)) {
+                storedUserId = Date.now().toString();
+                localStorage.setItem('userId', storedUserId);
+            }
+            currentUserId = storedUserId;
+            
+            console.log('当前用户ID:', currentUserId);
+            connectWebSocket();
+
+            // 绑定回车发送消息
+            document.getElementById('activity-message-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendActivityMessage();
+                }
+            });
         });
     </script>
 </body>

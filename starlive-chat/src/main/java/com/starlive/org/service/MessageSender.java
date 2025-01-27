@@ -10,4 +10,5 @@ public interface MessageSender {
     void sendToRoom(String roomId, ChatMessage message, Collection<String> roomUsers);
     void bindUserChannel(String userId, Channel channel);
     void unbindUserChannel(String userId);
+    void sendToActivity(String activityId, ChatMessage message, Collection<String> activityUsers);
 } 

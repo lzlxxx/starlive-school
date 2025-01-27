@@ -8,13 +8,12 @@ import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 @Slf4j
 @Component
@@ -23,6 +22,7 @@ public class MessageSenderImpl implements MessageSender {
     @Autowired
     private ObjectMapper objectMapper;
 
+    // 存储用户ID和WebSocket连接的映射
     private final Map<String, Channel> userChannels = new ConcurrentHashMap<>();
 
     @Override
@@ -30,17 +30,10 @@ public class MessageSenderImpl implements MessageSender {
         Channel channel = userChannels.get(userId);
         if (channel != null && channel.isActive()) {
             try {
-                // 确保时间戳格式正确
-                if (message.getTimestamp() == null) {
-                    message.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-                }
-                
+                ensureMessageTimestamp(message);
                 String messageJson = objectMapper.writeValueAsString(message);
-                log.debug("Sending message to user {}: {}", userId, messageJson);
-                
-                // 使用新的 TextWebSocketFrame 实例
                 channel.writeAndFlush(new TextWebSocketFrame(messageJson));
-                
+                log.debug("Message sent to user {}: {}", userId, messageJson);
             } catch (Exception e) {
                 log.error("Error sending message to user: {}", userId, e);
             }
@@ -52,44 +45,84 @@ public class MessageSenderImpl implements MessageSender {
     @Override
     public void sendToRoom(String roomId, ChatMessage message, Collection<String> roomUsers) {
         try {
-            // 确保时间戳格式正确
-            message.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-            
+            ensureMessageTimestamp(message);
             String messageJson = objectMapper.writeValueAsString(message);
             log.debug("Sending room message: {}", messageJson);
             
-            // 为每个用户创建新的 TextWebSocketFrame 实例
+            // 发送给房间内的其他用户
             for (String userId : roomUsers) {
+                if (!userId.equals(message.getFromUserId())) {
+                    sendToUser(userId, message);
+                }
+            }
+            
+            // 给发送者发送消息（回显）
+            if (message.getFromUserId() != null) {
+                sendToUser(message.getFromUserId(), message);
+            }
+        } catch (Exception e) {
+            log.error("Error sending message to room: {}", roomId, e);
+        }
+    }
+
+    @Override
+    public void sendToActivity(String activityId, ChatMessage message, Collection<String> activityUsers) {
+        try {
+            ensureMessageTimestamp(message);
+            String messageJson = objectMapper.writeValueAsString(message);
+            log.debug("Sending activity message: {}", messageJson);
+            
+            // 发送给活动内的所有用户
+            for (String userId : activityUsers) {
                 if (!userId.equals(message.getFromUserId())) {
                     Channel channel = userChannels.get(userId);
                     if (channel != null && channel.isActive()) {
                         channel.writeAndFlush(new TextWebSocketFrame(messageJson));
-                        log.debug("Message sent to user: {}", userId);
+                        log.debug("Activity message sent to user: {}", userId);
                     }
                 }
             }
             
-            // 给发送者发送消息
-            Channel senderChannel = userChannels.get(message.getFromUserId());
-            if (senderChannel != null && senderChannel.isActive()) {
-                senderChannel.writeAndFlush(new TextWebSocketFrame(messageJson));
-                log.debug("Message sent back to sender: {}", message.getFromUserId());
+            // 给发送者发送消息（回显）
+            if (message.getFromUserId() != null) {
+                Channel senderChannel = userChannels.get(message.getFromUserId());
+                if (senderChannel != null && senderChannel.isActive()) {
+                    senderChannel.writeAndFlush(new TextWebSocketFrame(messageJson));
+                    log.debug("Activity message sent back to sender: {}", message.getFromUserId());
+                }
             }
-            
         } catch (Exception e) {
-            log.error("Error sending message to room: {}, message: {}", roomId, message, e);
+            log.error("Error sending message to activity: {}", activityId, e);
         }
     }
 
     @Override
     public void bindUserChannel(String userId, Channel channel) {
-        userChannels.put(userId, channel);
-        log.debug("User channel bound: {}", userId);
+        if (userId != null && channel != null) {
+            Channel oldChannel = userChannels.put(userId, channel);
+            if (oldChannel != null && oldChannel != channel) {
+                // 关闭旧的连接
+                oldChannel.close();
+                log.debug("Closed old channel for user: {}", userId);
+            }
+            log.debug("User channel bound: {}", userId);
+        }
     }
 
     @Override
     public void unbindUserChannel(String userId) {
-        userChannels.remove(userId);
-        log.debug("User channel unbound: {}", userId);
+        if (userId != null) {
+            Channel channel = userChannels.remove(userId);
+            if (channel != null) {
+                channel.close();
+                log.debug("User channel unbound and closed: {}", userId);
+            }
+        }
+    }
+
+    private void ensureMessageTimestamp(ChatMessage message) {
+        if (message.getTimestamp() == null) {
+            message.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+        }
     }
 } 

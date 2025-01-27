@@ -1,4 +1,4 @@
-package com.starlive.org.service;
+package com.starlive.org.service.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -14,6 +14,7 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 @Slf4j
@@ -26,6 +27,7 @@ public class MessageFileStorage {
     private static final String PRIVATE_CHAT_DIR = "private";
     private static final String ROOM_CHAT_DIR = "room";
     private static final String FILE_SUFFIX = ".txt";
+    private static final String ACTIVITY_CHAT_DIR = "activity";
 
     private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
     private final ObjectMapper objectMapper;
@@ -40,9 +42,10 @@ public class MessageFileStorage {
         // 创建存储目录
         createDirectories(
             Paths.get(baseStoragePath, PRIVATE_CHAT_DIR),
-            Paths.get(baseStoragePath, ROOM_CHAT_DIR)
+            Paths.get(baseStoragePath, ROOM_CHAT_DIR),
+            Paths.get(baseStoragePath, ACTIVITY_CHAT_DIR)
         );
-        // 配置 ObjectMapper
+        // 配置 ObjectMapper jdk8不支持Jackson的LocalDateTime
         objectMapper.registerModule(new JavaTimeModule());
         objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
@@ -80,6 +83,25 @@ public class MessageFileStorage {
         return getMessages(fileName, limit);
     }
 
+    public void saveActivityMessage(ChatMessage message) {
+        if (message.getActivityId() == null) {
+            log.warn("Invalid activity message: missing activity ID");
+            return;
+        }
+        String fileName = getActivityMessageFileName(message.getActivityId());
+        saveMessage(fileName, message);
+        log.debug("Activity message saved: activityId={}", message.getActivityId());
+    }
+
+    private String getActivityMessageFileName(String activityId) {
+        return ACTIVITY_CHAT_DIR + "/" + activityId + FILE_SUFFIX;
+    }
+
+    public List<ChatMessage> getActivityMessages(String activityId, int limit) {
+        String fileName = getActivityMessageFileName(activityId);
+        return getMessages(fileName, limit);
+    }
+
     private void saveMessage(String fileName, ChatMessage message) {
         lock.writeLock().lock();
         try {
@@ -106,11 +128,15 @@ public class MessageFileStorage {
 
             List<String> lines = Files.readAllLines(filePath);
             int start = Math.max(0, lines.size() - limit);
-            
+
             for (int i = start; i < lines.size(); i++) {
                 String line = lines.get(i);
                 if (!line.trim().isEmpty()) {
-                    messages.add(objectMapper.readValue(line, ChatMessage.class));
+                    ChatMessage message = objectMapper.readValue(line, ChatMessage.class);
+                    // 只添加活动相关的消息
+                    if (isActivityMessage(message)) {
+                        messages.add(message);
+                    }
                 }
             }
         } catch (IOException e) {
@@ -119,6 +145,15 @@ public class MessageFileStorage {
             lock.readLock().unlock();
         }
         return messages;
+    }
+
+    // 判断是否为活动消息
+    private boolean isActivityMessage(ChatMessage message) {
+        if (message == null) {
+            return false;
+        }
+        return Objects.requireNonNull(message.getType()) == ChatMessage.MessageType.ACTIVITY_CHAT;
+
     }
 
     private String getPrivateMessageFileName(String fromUserId, String toUserId) {

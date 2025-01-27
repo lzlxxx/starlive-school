@@ -29,6 +29,9 @@ public class ChatMessage {
     /** 聊天房间ID（群聊时使用） */
     private String roomId;
 
+    /** 活动ID（活动聊天时使用） */
+    private String activityId;
+
     /** 消息内容 */
     private String content;
 
@@ -47,8 +50,12 @@ public class ChatMessage {
         CONNECT,        // 连接消息
         PRIVATE_CHAT,   // 私聊消息
         ROOM_CHAT,      // 房间消息
+        ACTIVITY_CHAT,  // 活动聊天消息
         JOIN_ROOM,      // 加入房间
+        JOIN_ACTIVITY,  // 加入活动
         LEAVE_ROOM,     // 离开房间
-        SYSTEM, HEARTBEAT       // 心跳消息
+        LEAVE_ACTIVITY, // 离开活动
+        SYSTEM,         // 系统消息
+        HEARTBEAT       // 心跳消息
     }
 }

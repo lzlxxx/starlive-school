@@ -2,7 +2,6 @@ package com.starlive.org.service.impl;
 
 import com.starlive.org.entity.User;
 import com.starlive.org.model.ChatMessage;
-import com.starlive.org.service.MessageFileStorage;
 import com.starlive.org.service.MessageSender;
 import com.starlive.org.service.PrivateChatService;
 import com.starlive.org.service.UserService;
