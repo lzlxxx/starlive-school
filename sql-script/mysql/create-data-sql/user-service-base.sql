@@ -20,6 +20,7 @@ create  index user_id_idx on users(user_id);
 create  index username_idx on users(username);
 create spatial index location_idx on users(location);
 
+alter table users add column phone VARCHAR(50) comment '手机号码';
 #改后缀加索引
 
 CREATE TABLE followers (
