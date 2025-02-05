@@ -1,11 +1,13 @@
 package com.starlive.org.handler;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.starlive.org.constant.ChatConstant;
 import com.starlive.org.model.ChatMessage;
 import com.starlive.org.service.PrivateChatService;
 import com.starlive.org.service.RoomChatService;
 import com.starlive.org.service.ActivityChatService;
 import com.starlive.org.service.MessageSender;
+import com.starlive.org.service.MessageSyncService;
 import com.starlive.org.service.impl.PrivateChatServiceImpl;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler.Sharable;
@@ -25,6 +27,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 @Slf4j
 @Component
@@ -48,6 +51,9 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     @Autowired
     private MessageSender messageSender;
 
+    @Autowired
+    private MessageSyncService messageSyncService;
+
     @Override
     public void channelActive(ChannelHandlerContext ctx) {
         log.debug("Channel active: {}", ctx.channel().id());
@@ -65,10 +71,22 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
             }
 
             switch (message.getType()) {
-                case CONNECT -> handleConnect(message, ctx.channel());
-                case PRIVATE_CHAT -> handlePrivateChat(message);
+                case CONNECT -> {
+                    handleConnect(message, ctx.channel());
+                    // 连接时进行消息同步
+                    handleMessageSync(message, ctx.channel());
+                }
+                case PRIVATE_CHAT -> {
+                    handlePrivateChat(message);
+                    // 同步给发送者的其他设备
+                    syncToOtherDevices(message.getFromUserId(), message);
+                }
                 case ROOM_CHAT -> handleRoomChat(message);
-                case ACTIVITY_CHAT -> handleActivityChat(message);
+                case ACTIVITY_CHAT -> {
+                    handleActivityChat(message);
+                    // 同步给活动中的所有用户
+                    syncActivityMessage(message);
+                }
                 case JOIN_ROOM -> handleJoinRoom(message, ctx.channel());
                 case JOIN_ACTIVITY -> handleJoinActivity(message, ctx.channel());
                 case LEAVE_ROOM -> handleLeaveRoom(message);
@@ -277,6 +295,81 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
             ctx.channel().writeAndFlush(new TextWebSocketFrame(objectMapper.writeValueAsString(errorMsg)));
         } catch (Exception e) {
             log.error("Error sending error message", e);
+        }
+    }
+
+    private void syncToOtherDevices(String userId, ChatMessage message) {
+        try {
+            // 获取用户的所有在线设备
+            List<Channel> userChannels = messageSender.getUserChannels(userId);
+            
+            // 发送给除了当前设备外的其他设备
+            for (Channel channel : userChannels) {
+                if (channel != null && channel.isActive()) {
+                    String responseJson = objectMapper.writeValueAsString(message);
+                    channel.writeAndFlush(new TextWebSocketFrame(responseJson));
+                }
+            }
+        } catch (Exception e) {
+            log.error("Error syncing message to other devices", e);
+        }
+    }
+
+    private void syncActivityMessage(ChatMessage message) {
+        try {
+            // 获取活动中的所有用户
+            List<String> activityUsers = activityChatService.getActivityOnlineUsers(message.getActivityId());
+            
+            // 发送给活动中的所有用户
+            for (String userId : activityUsers) {
+                messageSender.sendToUser(userId, message);
+            }
+        } catch (Exception e) {
+            log.error("Error syncing activity message", e);
+        }
+    }
+
+    private void handleMessageSync(ChatMessage message, Channel channel) {
+        try {
+            String userId = message.getFromUserId();
+            String lastSyncTime = message.getTimestamp(); // 使用消息中的时间戳作为同步时间点
+            int limit = ChatConstant.DEFAULT_HISTORY_SIZE;
+
+            // 同步私聊消息
+            List<ChatMessage> privateMessages = messageSyncService.syncPrivateMessages(
+                userId, lastSyncTime, limit
+            );
+            
+            // 如果是活动消息，同步活动消息
+            if (message.getActivityId() != null) {
+                List<ChatMessage> activityMessages = messageSyncService.syncActivityMessages(
+                    userId, message.getActivityId(), lastSyncTime, limit
+                );
+                
+                // 合并私聊和活动消息
+                List<ChatMessage> allMessages = new ArrayList<>();
+                allMessages.addAll(privateMessages);
+                allMessages.addAll(activityMessages);
+                
+                // 按时间排序
+                allMessages.sort((m1, m2) -> m1.getTimestamp().compareTo(m2.getTimestamp()));
+                
+                // 发送同步消息
+                for (ChatMessage syncMessage : allMessages) {
+                    String messageJson = objectMapper.writeValueAsString(syncMessage);
+                    channel.writeAndFlush(new TextWebSocketFrame(messageJson));
+                }
+            } else {
+                // 只发送私聊消息
+                for (ChatMessage syncMessage : privateMessages) {
+                    String messageJson = objectMapper.writeValueAsString(syncMessage);
+                    channel.writeAndFlush(new TextWebSocketFrame(messageJson));
+                }
+            }
+            
+            log.debug("Message sync completed for user: {}", userId);
+        } catch (Exception e) {
+            log.error("Error syncing messages", e);
         }
     }
 }

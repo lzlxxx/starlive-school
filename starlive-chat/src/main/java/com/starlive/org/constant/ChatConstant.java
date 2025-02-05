@@ -23,6 +23,8 @@ public class ChatConstant {
     /** 系统用户名 */
     public static final String SYSTEM_USER_NAME = "系统消息";
 
+    /** 默认消息同步条数 */
+    public static final int DEFAULT_SYNC_LIMIT = 100;
     private ChatConstant() {
         // 防止实例化
     }

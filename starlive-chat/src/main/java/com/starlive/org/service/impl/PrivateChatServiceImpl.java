@@ -43,7 +43,7 @@ public class PrivateChatServiceImpl implements PrivateChatService {
         messageSender.sendToUser(message.getToUserId(), message);
         
         // 同时给发送者发送一份消息副本
-        messageSender.sendToUser(message.getFromUserId(), message);
+        //messageSender.sendToUser(message.getFromUserId(), message);
         
         log.debug("Private message sent from {} to {}", 
                 message.getFromUserId(), message.getToUserId());

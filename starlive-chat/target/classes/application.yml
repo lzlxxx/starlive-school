@@ -33,8 +33,9 @@ netty:
 chat:
   storage:
     path: ./chat_messages  # 消息存储根目录
-    max-file-size: 10MB    # 单个文件最大大小
+    max-file-size: 10485760    # 单个文件最大大小
     retention-days: 7      # 消息保留天数
+    max-messages-per-file: 1000  # 单个文件最大消息数
 
 app:
   name: starlive-chat
