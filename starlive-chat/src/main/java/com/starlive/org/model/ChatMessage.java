@@ -42,6 +42,11 @@ public class ChatMessage {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private String timestamp;
 
+    /** 图片相关字段 */
+    private String imageData;     // base64编码的图片数据
+    private String imageUrl;      // MinIO中的图片URL
+    private String imageType;     // 图片类型
+
     /**
      * 消息类型枚举
      * 用于区分不同类型的消息
@@ -56,6 +61,12 @@ public class ChatMessage {
         LEAVE_ROOM,     // 离开房间
         LEAVE_ACTIVITY, // 离开活动
         SYSTEM,         // 系统消息
-        HEARTBEAT       // 心跳消息
+        HEARTBEAT ,      // 心跳消息
+        SEARCH_MESSAGE,    // 新增搜索消息类型
+        SEARCH_RESULT,     // 新增搜索结果类型
+        GET_HISTORY,       // 新增获取历史消息类型
+        HISTORY_RESULT,     // 新增历史消息结果类型
+        IMAGE
+
     }
 }

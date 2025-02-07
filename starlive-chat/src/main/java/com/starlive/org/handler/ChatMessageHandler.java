@@ -8,6 +8,7 @@ import com.starlive.org.service.RoomChatService;
 import com.starlive.org.service.ActivityChatService;
 import com.starlive.org.service.MessageSender;
 import com.starlive.org.service.MessageSyncService;
+import com.starlive.org.service.impl.MessageFileStorage;
 import com.starlive.org.service.impl.PrivateChatServiceImpl;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler.Sharable;
@@ -50,6 +51,8 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     
     @Autowired
     private MessageSender messageSender;
+   @Autowired
+    private MessageFileStorage messageFileStorage;
 
     @Autowired
     private MessageSyncService messageSyncService;
@@ -87,6 +90,9 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
                     // 同步给活动中的所有用户
                     syncActivityMessage(message);
                 }
+                case SEARCH_MESSAGE -> handleMessageSearch(message, ctx);
+                case GET_HISTORY -> handleGetHistory(message, ctx);
+
                 case JOIN_ROOM -> handleJoinRoom(message, ctx.channel());
                 case JOIN_ACTIVITY -> handleJoinActivity(message, ctx.channel());
                 case LEAVE_ROOM -> handleLeaveRoom(message);
@@ -372,4 +378,55 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
             log.error("Error syncing messages", e);
         }
     }
+private void handleMessageSearch(ChatMessage message, ChannelHandlerContext ctx) {
+    try {
+        List<ChatMessage> results = messageFileStorage.searchMessages(
+                message.getFromUserId(),
+                message.getContent()
+        );
+
+        // 发送搜索结果
+        ChatMessage response = new ChatMessage();
+        response.setType(ChatMessage.MessageType.SEARCH_RESULT);
+        response.setContent(objectMapper.writeValueAsString(results));
+
+        ctx.channel().writeAndFlush(new TextWebSocketFrame(
+                objectMapper.writeValueAsString(response)
+        ));
+
+    } catch (Exception e) {
+        log.error("Error handling message search", e);
+    }
+}
+
+private void handleGetHistory(ChatMessage message, ChannelHandlerContext ctx) {
+    try {
+        List<ChatMessage> history;
+        if (message.getToUserId() != null) {
+            // 私聊历史
+            history = messageFileStorage.getPrivateMessages(
+                    message.getFromUserId(),
+                    message.getToUserId(),
+                    20  // 默认获取20条
+            );
+        } else {
+            // 群聊历史
+            history = messageFileStorage.getActivityMessages(
+                    message.getRoomId(),
+                    20
+            );
+        }
+
+        ChatMessage response = new ChatMessage();
+        response.setType(ChatMessage.MessageType.HISTORY_RESULT);
+        response.setContent(objectMapper.writeValueAsString(history));
+
+        ctx.channel().writeAndFlush(new TextWebSocketFrame(
+                objectMapper.writeValueAsString(response)
+        ));
+
+    } catch (Exception e) {
+        log.error("Error handling get history", e);
+    }
+}
 }
