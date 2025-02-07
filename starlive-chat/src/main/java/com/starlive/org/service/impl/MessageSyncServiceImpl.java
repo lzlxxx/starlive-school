@@ -24,6 +24,7 @@ public class MessageSyncServiceImpl implements MessageSyncService {
 
         // 获取用户的所有私聊消息
         List<ChatMessage> messages = messageStorage.getPrivateMessages(userId, null, limit);
+        //。。
         // 过滤出同步时间点之后的消息
         return messages.stream()
                 .filter(msg -> LocalDateTime.parse(msg.getTimestamp()).isAfter(syncTime))

@@ -17,14 +17,12 @@ import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
 import io.netty.handler.timeout.IdleState;
 import io.netty.handler.timeout.IdleStateEvent;
-import io.netty.util.Attribute;
 import io.netty.util.AttributeKey;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
+import java.util.Comparator;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.time.format.DateTimeFormatter;
@@ -358,7 +356,7 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
                 allMessages.addAll(activityMessages);
                 
                 // 按时间排序
-                allMessages.sort((m1, m2) -> m1.getTimestamp().compareTo(m2.getTimestamp()));
+                allMessages.sort(Comparator.comparing(ChatMessage::getTimestamp));
                 
                 // 发送同步消息
                 for (ChatMessage syncMessage : allMessages) {
