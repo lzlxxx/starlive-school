@@ -22,6 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Comparator;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.time.LocalDateTime;
@@ -352,7 +353,7 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
                 allMessages.addAll(activityMessages);
                 
                 // 按时间排序
-                allMessages.sort((m1, m2) -> m1.getTimestamp().compareTo(m2.getTimestamp()));
+                allMessages.sort(Comparator.comparing(ChatMessage::getTimestamp));
                 
                 // 发送同步消息
                 for (ChatMessage syncMessage : allMessages) {
