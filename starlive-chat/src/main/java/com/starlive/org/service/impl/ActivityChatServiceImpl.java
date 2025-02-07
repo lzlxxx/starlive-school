@@ -5,6 +5,7 @@ import com.starlive.org.model.ChatMessage;
 import com.starlive.org.model.ChatMessage.MessageType;
 
 import com.starlive.org.service.ActivityChatService;
+import com.starlive.org.service.ChatImageService;
 import com.starlive.org.service.MessageSender;
 
 import com.starlive.org.service.UserService;
@@ -31,6 +32,9 @@ public class ActivityChatServiceImpl implements ActivityChatService {
     
     @Autowired
     private UserService userService;
+
+   @Autowired
+    private ChatImageService chatImageService;
 
     // 存储活动的在线用户，key是活动ID，value是用户ID集合
     private final ConcurrentMap<String, Set<String>> activityUsers = new ConcurrentHashMap<>();
@@ -74,7 +78,12 @@ public class ActivityChatServiceImpl implements ActivityChatService {
         if (message == null || message.getActivityId() == null || message.getFromUserId() == null) {
             throw new IllegalArgumentException("Invalid message: missing required fields");
         }
-
+        // 处理图片消息
+        if (message.getType() == ChatMessage.MessageType.IMAGE && message.getImageData() != null) {
+            String imageUrl = chatImageService.handleBase64Image(message.getImageData(), message.getFromUserId());
+            message.setImageUrl(imageUrl);
+            message.setImageData(null); // 清除base64数据，避免消息过大
+        }
         String activityId = message.getActivityId();
         Set<String> users = activityUsers.get(activityId);
         

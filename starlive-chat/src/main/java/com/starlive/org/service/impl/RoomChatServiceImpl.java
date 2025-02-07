@@ -22,8 +22,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 @Service
 public class RoomChatServiceImpl implements RoomChatService {
     
-    @Autowired
-    private MessageFileStorage messageStorage;
+
 
     @Autowired
     private MessageSender messageSender;
@@ -42,12 +41,11 @@ public class RoomChatServiceImpl implements RoomChatService {
             log.debug("Sending message to room {}, users: {}", roomId, users);
             
             // 保存消息到文件
-            message.setMessageId(UUID.randomUUID().toString());
-            message.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-            User fromUser =userService.getUserById(Long.valueOf(message.getFromUserId()));
-            message.setFromUserName(fromUser.getUsername());
-
-            messageStorage.saveRoomMessage(message);
+//            message.setMessageId(UUID.randomUUID().toString());
+//            message.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+//            User fromUser =userService.getUserById(Long.valueOf(message.getFromUserId()));
+//            message.setFromUserName(fromUser.getUsername());\
+//            messageStorage.saveRoomMessage(message);
             
             // 发送消息给房间内的所有用户
             messageSender.sendToRoom(roomId, message, users);
@@ -100,7 +98,8 @@ public class RoomChatServiceImpl implements RoomChatService {
     @Override
     public List<ChatMessage> getMessageHistory(String roomId, int limit) {
         validateRoomId(roomId);
-        return messageStorage.getRoomMessages(roomId, limit);
+//        return messageStorage.getRoomMessages(roomId, limit);
+        return null;
     }
 
     @Override

@@ -52,7 +52,7 @@ public class ChatServiceImpl implements ChatService {
         message.setTimestamp(String.valueOf(LocalDateTime.now()));
         
         // 存储消息
-        messageStorage.saveRoomMessage(message);
+//        messageStorage.saveRoomMessage(message);
         
         // 发送消息
         chatMessageHandler.handleRoomChat(message);
@@ -65,7 +65,8 @@ public class ChatServiceImpl implements ChatService {
 
     @Override
     public List<ChatMessage> getRoomMessageHistory(String roomId, int limit) {
-        return messageStorage.getRoomMessages(roomId, limit);
+//        return messageStorage.getRoomMessages(roomId, limit);
+        return null;
     }
 
     @Override

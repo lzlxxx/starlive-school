@@ -102,6 +102,19 @@
             <artifactId>caffeine</artifactId>
             <version>2.9.0</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.starlive.org</groupId>
+            <artifactId>starlive-common</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>io.minio</groupId>
+            <artifactId>minio</artifactId>
+            <version>8.5.2</version>
+        </dependency>
+
+
     </dependencies>
     <build>
         <plugins>
