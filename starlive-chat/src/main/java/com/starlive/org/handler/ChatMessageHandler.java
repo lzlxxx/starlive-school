@@ -2,11 +2,9 @@ package com.starlive.org.handler;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starlive.org.constant.ChatConstant;
+import com.starlive.org.entity.User;
 import com.starlive.org.model.ChatMessage;
-import com.starlive.org.service.PrivateChatService;
-import com.starlive.org.service.RoomChatService;
-import com.starlive.org.service.ActivityChatService;
-import com.starlive.org.service.MessageSender;
+import com.starlive.org.service.*;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler.Sharable;
 import io.netty.channel.ChannelHandlerContext;
@@ -31,19 +29,24 @@ import java.util.ArrayList;
 public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocketFrame> {
 
     private static final AttributeKey<String> USER_ID_KEY = AttributeKey.valueOf("userId");
+    private static final AttributeKey<String> CHAT_TYPE_KEY = AttributeKey.valueOf("chatType");
+    private static final AttributeKey<String> CHAT_ID_KEY = AttributeKey.valueOf("chatId");
+    private static final AttributeKey<String> FORM_USER_NAME_KEY = AttributeKey.valueOf("formUserName");
+
+    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @Autowired
     private ObjectMapper objectMapper;
-    
+
     @Autowired
     private PrivateChatService privateChatService;
-    
+
     @Autowired
     private RoomChatService roomChatService;
-    
+
     @Autowired
     private ActivityChatService activityChatService;
-    
+
     @Autowired
     private MessageSender messageSender;
 
@@ -56,43 +59,26 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     }
 
     @Override
-    protected void channelRead0(ChannelHandlerContext ctx, TextWebSocketFrame frame) {
-        try {
-            ChatMessage message = objectMapper.readValue(frame.text(), ChatMessage.class);
-            log.debug("Received message: {}", message);
+    protected void channelRead0(ChannelHandlerContext ctx, TextWebSocketFrame frame) throws Exception {
+        String text = frame.text();
+        ChatMessage message = objectMapper.readValue(text, ChatMessage.class);
 
-            if (message.getFromUserId() != null) {
-                ctx.channel().attr(USER_ID_KEY).set(message.getFromUserId());
-                messageSender.bindUserChannel(message.getFromUserId(), ctx.channel());
+        switch (message.getType()) {
+            case CONNECT->
+                handleConnect(message, ctx.channel());
+            case SYNC_MESSAGE->
+                handleMessageSync(message, ctx.channel());
+            case PRIVATE_CHAT -> {
+                handlePrivateChat(message);
             }
-
-            switch (message.getType()) {
-                case CONNECT -> {
-                    handleConnect(message, ctx.channel());
-                    // 连接时进行消息同步
-                    handleMessageSync(message, ctx.channel());
-                }
-                case PRIVATE_CHAT -> {
-                    handlePrivateChat(message);
-                    // 同步给发送者的其他设备
-                    syncToOtherDevices(message.getFromUserId(), message);
-                }
-                case ROOM_CHAT -> handleRoomChat(message);
-                case ACTIVITY_CHAT -> {
-                    handleActivityChat(message);
-                    // 同步给活动中的所有用户
-                    syncActivityMessage(message);
-                }
-                case JOIN_ROOM -> handleJoinRoom(message, ctx.channel());
-                case JOIN_ACTIVITY -> handleJoinActivity(message, ctx.channel());
-                case LEAVE_ROOM -> handleLeaveRoom(message);
-                case LEAVE_ACTIVITY -> handleLeaveActivity(message);
-                case HEARTBEAT -> handleHeartbeat(ctx);
-                default -> log.warn("Unknown message type: {}", message.getType());
+            case ROOM_CHAT -> handleRoomChat(message);
+            case ACTIVITY_CHAT -> {
+                handleActivityChat(message);
             }
-        } catch (Exception e) {
-            log.error("Error processing message", e);
-            sendErrorMessage(ctx, "处理消息出错: " + e.getMessage());
+            case LEAVE_ROOM -> handleLeaveRoom(message);
+            case LEAVE_ACTIVITY -> handleLeaveActivity(message);
+            case HEARTBEAT -> handleHeartbeat(ctx);
+            default -> log.warn("Unknown message type: {}", message.getType());
         }
     }
 
@@ -111,8 +97,26 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     }
 
     private void handleConnect(ChatMessage message, Channel channel) {
-        log.debug("User {} connecting", message.getFromUserId());
+        if (message.getActivityId() != null) {
+            // 活动聊天
+            channel.attr(CHAT_TYPE_KEY).set("ACTIVITY");
+            channel.attr(CHAT_ID_KEY).set(message.getActivityId());
+        } else if (message.getRoomId() != null) {
+            // 房间聊天
+            channel.attr(CHAT_TYPE_KEY).set("ROOM");
+            channel.attr(CHAT_ID_KEY).set(message.getRoomId());
+        } else {
+            // 私聊
+            channel.attr(CHAT_TYPE_KEY).set("PRIVATE");
+            channel.attr(CHAT_ID_KEY).set(message.getFromUserId());
+        }
+
         messageSender.bindUserChannel(message.getFromUserId(), channel);
+
+        // 如果包含同步时间范围，进行消息同步
+        if (message.getSyncStartTime() != null && message.getSyncEndTime() != null) {
+            handleMessageSync(message, channel);
+        }
     }
 
     public void handlePrivateChat(ChatMessage message) {
@@ -128,34 +132,18 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     }
 
     public void handleRoomChat(ChatMessage message) {
-        log.debug("Handling room chat message. RoomId: {}, FromUser: {}", 
+        log.debug("Handling room chat message. RoomId: {}, FromUser: {}",
                 message.getRoomId(), message.getFromUserId());
         roomChatService.sendMessage(message);
     }
 
-    public void handleJoinRoom(ChatMessage message, Channel channel) {
-        log.debug("User {} joining room {}", message.getFromUserId(), message.getRoomId());
-        roomChatService.joinRoom(message.getFromUserId(), message.getRoomId());
-        // 发送系统消息通知房间
-        ChatMessage notification = new ChatMessage();
-        notification.setType(ChatMessage.MessageType.SYSTEM);
-        notification.setContent("上线");
-        notification.setFromUserId(message.getFromUserId());
-        notification.setRoomId(message.getRoomId());
-        notification.setTimestamp(String.valueOf(LocalDateTime.now()));
-        roomChatService.sendMessage(notification);
-    }
-
     public void handleLeaveRoom(ChatMessage message) {
+        if(message.getFromUserId() == null || message.getRoomId() == null) {
+            log.warn("Invalid leave room message: missing required fields");
+            return;
+        }
         roomChatService.leaveRoom(message.getFromUserId(), message.getRoomId());
-        // 发送系统消息通知房间
-        ChatMessage notification = new ChatMessage();
-        notification.setType(ChatMessage.MessageType.SYSTEM);
-        notification.setContent("下线");
-        notification.setFromUserId(message.getFromUserId());
-        notification.setRoomId(message.getRoomId());
-        notification.setTimestamp(String.valueOf(LocalDateTime.now()));
-        roomChatService.sendMessage(notification);
+
     }
 
     private void handleActivityChat(ChatMessage message) {
@@ -163,48 +151,21 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
             log.warn("Invalid activity chat message: missing required fields");
             return;
         }
-        
+
         try {
             activityChatService.sendActivityMessage(message);
-            log.debug("Activity chat message processed: activityId={}, fromUser={}", 
+            log.debug("Activity chat message processed: activityId={}, fromUser={}",
                     message.getActivityId(), message.getFromUserId());
         } catch (Exception e) {
             log.error("Error handling activity chat message", e);
         }
     }
 
-    private void handleJoinActivity(ChatMessage message, Channel channel) {
-        String userId = message.getFromUserId();
-        String activityId = message.getActivityId();
-        
-        if (userId == null || activityId == null) {
-            log.warn("Invalid join activity message: missing required fields");
-            return;
-        }
-
-        try {
-            activityChatService.joinActivity(userId, activityId);
-            
-            // 发送历史消息
-            List<ChatMessage> history = activityChatService.getActivityMessageHistory(activityId, 50);
-            for (ChatMessage historyMessage : history) {
-                messageSender.sendToUser(userId, historyMessage);
-            }
-            
-            // 发送在线用户数量
-            sendActivityUserCount(activityId);
-            
-            log.debug("User {} joined activity {}", userId, activityId);
-        } catch (Exception e) {
-            log.error("Error handling join activity", e);
-            sendErrorMessage((ChannelHandlerContext) channel, "加入活动失败: " + e.getMessage());
-        }
-    }
 
     private void handleLeaveActivity(ChatMessage message) {
         String userId = message.getFromUserId();
         String activityId = message.getActivityId();
-        
+
         if (userId == null || activityId == null) {
             log.warn("Invalid leave activity message: missing required fields");
             return;
@@ -212,35 +173,14 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
 
         try {
             activityChatService.leaveActivity(userId, activityId);
-            
-            // 发送更新后的在线用户数量
-            sendActivityUserCount(activityId);
-            
+
             log.debug("User {} left activity {}", userId, activityId);
         } catch (Exception e) {
             log.error("Error handling leave activity", e);
         }
     }
 
-    private void sendActivityUserCount(String activityId) {
-        try {
-            int userCount = activityChatService.getActivityOnlineCount(activityId);
-            
-            ChatMessage countMessage = new ChatMessage();
-            countMessage.setType(ChatMessage.MessageType.SYSTEM);
-            countMessage.setActivityId(activityId);
-            countMessage.setContent("当前在线人数: " + userCount);
-            countMessage.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-            
-            // 发送给活动中的所有用户
-            List<String> onlineUsers = activityChatService.getActivityOnlineUsers(activityId);
-            for (String userId : onlineUsers) {
-                messageSender.sendToUser(userId, countMessage);
-            }
-        } catch (Exception e) {
-            log.error("Error sending activity user count", e);
-        }
-    }
+
 
     @Override
     public void userEventTriggered(ChannelHandlerContext ctx, Object evt) throws Exception {
@@ -269,7 +209,6 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
             // 查找用户所在的所有活动并处理离开
             for (String activityId : activityChatService.getActivityOnlineUsers(userId)) {
                 activityChatService.leaveActivity(userId, activityId);
-                sendActivityUserCount(activityId);
             }
         } catch (Exception e) {
             log.error("Error handling user disconnect for activities", e);
@@ -294,76 +233,39 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
         }
     }
 
-    private void syncToOtherDevices(String userId, ChatMessage message) {
-        try {
-            // 获取用户的所有在线设备
-            List<Channel> userChannels = messageSender.getUserChannels(userId);
-            
-            // 发送给除了当前设备外的其他设备
-            for (Channel channel : userChannels) {
-                if (channel != null && channel.isActive()) {
-                    String responseJson = objectMapper.writeValueAsString(message);
-                    channel.writeAndFlush(new TextWebSocketFrame(responseJson));
-                }
-            }
-        } catch (Exception e) {
-            log.error("Error syncing message to other devices", e);
-        }
-    }
-
-    private void syncActivityMessage(ChatMessage message) {
-        try {
-            // 获取活动中的所有用户
-            List<String> activityUsers = activityChatService.getActivityOnlineUsers(message.getActivityId());
-            
-            // 发送给活动中的所有用户
-            for (String userId : activityUsers) {
-                messageSender.sendToUser(userId, message);
-            }
-        } catch (Exception e) {
-            log.error("Error syncing activity message", e);
-        }
-    }
-
     private void handleMessageSync(ChatMessage message, Channel channel) {
         try {
-            String userId = message.getFromUserId();
-            String lastSyncTime = message.getTimestamp(); // 使用消息中的时间戳作为同步时间点
-            int limit = ChatConstant.DEFAULT_HISTORY_SIZE;
+            // 使用新的格式解析时间
+            LocalDateTime startTime = LocalDateTime.parse(message.getSyncStartTime(), DATE_TIME_FORMATTER);
+            LocalDateTime endTime = LocalDateTime.parse(message.getSyncEndTime(), DATE_TIME_FORMATTER);
+            int page = message.getPage();
 
-            // 同步私聊消息
-            List<ChatMessage> privateMessages = messageSyncService.syncPrivateMessages(
-                userId, lastSyncTime, limit
-            );
-            
             // 如果是活动消息，同步活动消息
             if (message.getActivityId() != null) {
+                String activityId = message.getActivityId();
                 List<ChatMessage> activityMessages = messageSyncService.syncActivityMessages(
-                    userId, message.getActivityId(), lastSyncTime, limit
+                        activityId, startTime, endTime, page
                 );
-                
-                // 合并私聊和活动消息
-                List<ChatMessage> allMessages = new ArrayList<>();
-                allMessages.addAll(privateMessages);
-                allMessages.addAll(activityMessages);
-                
-                // 按时间排序
-                allMessages.sort(Comparator.comparing(ChatMessage::getTimestamp));
-                
-                // 发送同步消息
-                for (ChatMessage syncMessage : allMessages) {
-                    String messageJson = objectMapper.writeValueAsString(syncMessage);
-                    channel.writeAndFlush(new TextWebSocketFrame(messageJson));
+                for(ChatMessage activityMessage:activityMessages){
+                    String responseJson = objectMapper.writeValueAsString(activityMessage);
+                    channel.writeAndFlush(new TextWebSocketFrame(responseJson));
                 }
             } else {
-                // 只发送私聊消息
-                for (ChatMessage syncMessage : privateMessages) {
-                    String messageJson = objectMapper.writeValueAsString(syncMessage);
-                    channel.writeAndFlush(new TextWebSocketFrame(messageJson));
+                String userId = message.getFromUserId();
+                String targetUserId = message.getToUserId();
+                // 同步私聊消息
+                List<ChatMessage> privateMessages = messageSyncService.syncPrivateMessages(
+                        userId, targetUserId, startTime, endTime, page
+                );
+
+                for(ChatMessage privateMessage:privateMessages){
+                    String responseJson = objectMapper.writeValueAsString(privateMessage);
+                    channel.writeAndFlush(new TextWebSocketFrame(responseJson));
                 }
+
+                log.debug("Message sync completed for user: {}, time range: {} to {}",
+                        userId, startTime, endTime);
             }
-            
-            log.debug("Message sync completed for user: {}", userId);
         } catch (Exception e) {
             log.error("Error syncing messages", e);
         }

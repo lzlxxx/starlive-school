@@ -6,7 +6,7 @@ import java.util.Set;
 
 public interface RoomChatService {
     void sendMessage(ChatMessage message);
-    void joinRoom(String userId, String roomId);
+    //void joinRoom(String userId, String roomId);
     void leaveRoom(String userId, String roomId);
     List<ChatMessage> getMessageHistory(String roomId, int limit);
     Set<String> getRoomUsers(String roomId);

@@ -1,6 +1,7 @@
 package com.starlive.org.service.impl;
 
 import com.starlive.org.model.ChatMessage;
+import com.starlive.org.model.ChatMessageVo;
 import com.starlive.org.service.MessageSyncService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,32 +20,20 @@ public class MessageSyncServiceImpl implements MessageSyncService {
     private MessageFileStorage messageStorage;
 
     @Override
-    public List<ChatMessage> syncPrivateMessages(String userId, String lastSyncTime, int limit) {
-        LocalDateTime syncTime = LocalDateTime.parse(lastSyncTime);
+    public List<ChatMessage> syncPrivateMessages(String userId, String targetUserId, LocalDateTime startTime, LocalDateTime endTime, int page) {
 
-        // 获取用户的所有私聊消息
-        List<ChatMessage> messages = messageStorage.getPrivateMessages(userId, null, limit);
-        //。。
-        // 过滤出同步时间点之后的消息
-        return messages.stream()
-                .filter(msg -> LocalDateTime.parse(msg.getTimestamp()).isAfter(syncTime))
-                .sorted(Comparator.comparing(ChatMessage::getTimestamp))
-                .limit(limit)
-                .collect(Collectors.toList());
+        
+        // 获取用户的私聊消息
+        ChatMessageVo messages = messageStorage.findPrivateMessagesByTimeRange(userId, targetUserId,startTime,endTime,page);
+        return messages.getMessages();
+
     }
 
     @Override
-    public List<ChatMessage> syncActivityMessages(String userId, String activityId, String lastSyncTime, int limit) {
-        LocalDateTime syncTime = LocalDateTime.parse(lastSyncTime);
-
+    public List<ChatMessage> syncActivityMessages(String activityId, LocalDateTime startTime, LocalDateTime endTime, int page) {
+        
         // 获取活动的所有消息
-        List<ChatMessage> messages = messageStorage.getActivityMessages(activityId, limit);
-
-        // 过滤出同步时间点之后的消息
-        return messages.stream()
-                .filter(msg -> LocalDateTime.parse(msg.getTimestamp()).isAfter(syncTime))
-                .sorted((m1, m2) -> m1.getTimestamp().compareTo(m2.getTimestamp()))
-                .limit(limit)
-                .collect(Collectors.toList());
+        ChatMessageVo messages = messageStorage.findActivityMessagesByTimeRange(activityId, startTime,endTime,page);
+        return messages.getMessages();
     }
 }

@@ -21,77 +21,27 @@ import java.util.concurrent.CopyOnWriteArraySet;
 @Slf4j
 @Service
 public class RoomChatServiceImpl implements RoomChatService {
-    
+
 
 
     @Autowired
     private MessageSender messageSender;
 
-    @Autowired
-    private UserService userService;
-    
-    private final ConcurrentMap<String, Set<String>> roomUsers = new ConcurrentHashMap<>();
-
     @Override
     public void sendMessage(ChatMessage message) {
         String roomId = message.getRoomId();
-        Set<String> users = roomUsers.get(roomId);
-        
-        if (users != null && !users.isEmpty()) {
-            log.debug("Sending message to room {}, users: {}", roomId, users);
-            
-            // 保存消息到文件
-//            message.setMessageId(UUID.randomUUID().toString());
-//            message.setTimestamp(LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-//            User fromUser =userService.getUserById(Long.valueOf(message.getFromUserId()));
-//            message.setFromUserName(fromUser.getUsername());\
-//            messageStorage.saveRoomMessage(message);
-            
+            message.setMessageId(UUID.randomUUID().toString());
             // 发送消息给房间内的所有用户
-            messageSender.sendToRoom(roomId, message, users);
-        } else {
-            log.warn("Room not found or empty: {}", roomId);
-        }
+            messageSender.sendToRoom(roomId, message);
     }
 
-    @Override
-    public void joinRoom(String userId, String roomId) {
-        validateUserIds(userId);
-        validateRoomId(roomId);
-        
-        roomUsers.computeIfAbsent(roomId, k -> new CopyOnWriteArraySet<>()).add(userId);
-        
-        ChatMessage joinMessage = new ChatMessage();
-        joinMessage.setMessageId(UUID.randomUUID().toString());
-        joinMessage.setFromUserId(userId);
-        joinMessage.setRoomId(roomId);
-        joinMessage.setType(ChatMessage.MessageType.JOIN_ROOM);
-        joinMessage.setTimestamp(String.valueOf(LocalDateTime.now()));
-        joinMessage.setContent("用户加入房间");
-        
-        messageSender.sendToRoom(roomId, joinMessage, getRoomUsers(roomId));
-        log.info("User {} joined room {}", userId, roomId);
-    }
+
 
     @Override
     public void leaveRoom(String userId, String roomId) {
         validateUserIds(userId);
         validateRoomId(roomId);
-        
-        Set<String> users = roomUsers.get(roomId);
-        if (users != null) {
-            users.remove(userId);
-        }
-        
-        ChatMessage leaveMessage = new ChatMessage();
-        leaveMessage.setMessageId(UUID.randomUUID().toString());
-        leaveMessage.setFromUserId(userId);
-        leaveMessage.setRoomId(roomId);
-        leaveMessage.setType(ChatMessage.MessageType.LEAVE_ROOM);
-        leaveMessage.setTimestamp(String.valueOf(LocalDateTime.now()));
-        leaveMessage.setContent("用户离开房间");
-        
-        messageSender.sendToRoom(roomId, leaveMessage, getRoomUsers(roomId));
+        messageSender.leaveRoom(userId);
         log.info("User {} left room {}", userId, roomId);
     }
 
@@ -104,13 +54,15 @@ public class RoomChatServiceImpl implements RoomChatService {
 
     @Override
     public Set<String> getRoomUsers(String roomId) {
-        return roomUsers.getOrDefault(roomId, new CopyOnWriteArraySet<>());
+        //return roomUsers.getOrDefault(roomId, new CopyOnWriteArraySet<>());
+        return null;
     }
 
     @Override
     public int getRoomOnlineCount(String roomId) {
-        Set<String> users = roomUsers.get(roomId);
-        return users != null ? users.size() : 0;
+        //Set<String> users = roomUsers.get(roomId);
+        //return users != null ? users.size() : 0;
+        return 0;
     }
 
     private void validateMessage(ChatMessage message) {

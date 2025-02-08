@@ -12,22 +12,22 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @Configuration
 public class RedisConfig {
 
-    @Value("${spring.data.redis.host}")
+    @Value("${spring.data.redis.host:localhost}")
     private String redisHost;
 
-    @Value("${spring.data.redis.port}")
+    @Value("${spring.data.redis.port:6379}")
     private int redisPort;
 
-    @Value("${spring.data.redis.password}")
+    @Value("${spring.data.redis.password:starlive123}")
     private String redisPassword;
 
-    @Value("${spring.data.redis.lettuce.pool.max-active}")
+    @Value("${spring.data.redis.lettuce.pool.max-active:8}")
     private int maxActive;
 
-    @Value("${spring.data.redis.lettuce.pool.max-idle}")
+    @Value("${spring.data.redis.lettuce.pool.max-idle:8}")
     private int maxIdle;
 
-    @Value("${spring.data.redis.lettuce.pool.min-idle}")
+    @Value("${spring.data.redis.lettuce.pool.min-idle:0}")
     private int minIdle;
 
     @Bean

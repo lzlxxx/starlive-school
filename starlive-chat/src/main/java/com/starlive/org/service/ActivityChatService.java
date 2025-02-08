@@ -8,14 +8,6 @@ import java.util.List;
  * 定义了活动聊天相关的业务功能
  */
 public interface ActivityChatService {
-    
-    /**
-     * 加入活动聊天
-     * @param userId 用户ID
-     * @param activityId 活动ID
-     * @throws IllegalArgumentException 当用户ID或活动ID无效时抛出
-     */
-    void joinActivity(String userId, String activityId);
 
     /**
      * 离开活动聊天
@@ -31,15 +23,6 @@ public interface ActivityChatService {
      * @throws IllegalArgumentException 当消息对象无效时抛出
      */
     void sendActivityMessage(ChatMessage message);
-
-    /**
-     * 获取活动聊天历史消息
-     * @param activityId 活动ID
-     * @param limit 返回的消息数量上限
-     * @return 按时间倒序排列的消息列表
-     * @throws IllegalArgumentException 当活动ID无效时抛出
-     */
-    List<ChatMessage> getActivityMessageHistory(String activityId, int limit);
 
     /**
      * 获取活动在线用户数

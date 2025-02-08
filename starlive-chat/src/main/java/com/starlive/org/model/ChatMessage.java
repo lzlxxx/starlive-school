@@ -1,6 +1,7 @@
 package com.starlive.org.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Builder;
 import lombok.Data;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -13,6 +14,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class ChatMessage {
     /** 消息的唯一标识符 */
     private String messageId;
@@ -47,6 +49,14 @@ public class ChatMessage {
     private String imageUrl;      // MinIO中的图片URL
     private String imageType;     // 图片类型
 
+    /** 同步开始时间 */
+    private String syncStartTime;
+    
+    /** 同步结束时间 */
+    private String syncEndTime;
+
+    private int page;
+
     /**
      * 消息类型枚举
      * 用于区分不同类型的消息
@@ -66,7 +76,8 @@ public class ChatMessage {
         SEARCH_RESULT,     // 新增搜索结果类型
         GET_HISTORY,       // 新增获取历史消息类型
         HISTORY_RESULT,     // 新增历史消息结果类型
-        IMAGE
+        IMAGE,
+        SYNC_MESSAGE,  // 同步消息
 
     }
 }

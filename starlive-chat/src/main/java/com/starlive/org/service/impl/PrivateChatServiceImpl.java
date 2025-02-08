@@ -8,8 +8,11 @@ import com.starlive.org.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import io.netty.channel.Channel;
+import io.netty.util.AttributeKey;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,20 +33,15 @@ public class PrivateChatServiceImpl implements PrivateChatService {
     
     private final ConcurrentMap<String, Boolean> onlineUsers = new ConcurrentHashMap<>();
 
+    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
     @Override
     public void sendMessage(ChatMessage message) {
         validateMessage(message);
         message.setMessageId(UUID.randomUUID().toString());
-        message.setTimestamp(String.valueOf(LocalDateTime.now()));
         message.setType(ChatMessage.MessageType.PRIVATE_CHAT);
-        User fromUser = userService.getUserById(Long.valueOf(message.getFromUserId()));
-        message.setFromUserName(fromUser.getUsername());
 
-        messageStorage.savePrivateMessage(message);
         messageSender.sendToUser(message.getToUserId(), message);
-        
-        // 同时给发送者发送一份消息副本
-        //messageSender.sendToUser(message.getFromUserId(), message);
         
         log.debug("Private message sent from {} to {}", 
                 message.getFromUserId(), message.getToUserId());
