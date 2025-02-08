@@ -6,12 +6,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="新增收藏夹，收藏，点赞表&#10;新增user表粉丝字段，video表总收藏字段">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/user-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/video-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/video-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/test/java/com/starlive/org/StarliveCommonInterfaceApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/test/java/com/starlive/org/StarliveCommonInterfaceApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/logs/application.log.2025-02-07.0.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-chat/src/main/resources/static/activity-chat.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-chat/src/main/resources/static/private-chat.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-chat/src/main/resources/static/room-chat.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/controller/ChatController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/controller/ChatController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/controller/MessageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/controller/MessageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/controller/MessageHistoryController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/exception/GlobalExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/handler/ChatMessageHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/handler/ChatMessageHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/model/ChatMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/model/ChatMessage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/ActivityChatService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/ActivityChatService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/ChatService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/ChatService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/MessageSender.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/MessageSender.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/MessageSyncService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/MessageSyncService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/RoomChatService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/RoomChatService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/ActivityChatServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/ActivityChatServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/ChatServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/ChatServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageFileStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageFileStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSenderImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSenderImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSyncServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSyncServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/PrivateChatServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/PrivateChatServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/RoomChatServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/RoomChatServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/configuration/RedisConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/configuration/RedisConfig.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,7 +73,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="e5821ed61c760f81ae4696a8a3a6d05f7a17a749" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -99,7 +116,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/elysium-w/StarLive.git&quot;,
-    &quot;accountId&quot;: &quot;c0f47d42-4a88-4ccd-a2d0-fb0d72785df0&quot;
+    &quot;accountId&quot;: &quot;a2698383-3f91-4ec8-b9d7-6d7f16f1bac8&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -152,6 +169,7 @@
     "Docker.resources.rocketmq: Compose Deployment.executor": "Run",
     "Docker.resources.rocketmq: Compose 部署.executor": "Run",
     "Docker.resources: Compose Deployment.executor": "Run",
+    "HTTP Request.StarliveChatApplication (2) | #1.executor": "Run",
     "JUnit.AppTest.executor": "Debug",
     "JUnit.RedisUtilTest.executor": "Run",
     "JUnit.RedisUtilTest.testAsyncOperations.executor": "Run",
@@ -182,6 +200,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.RedisUtilsApplication.executor": "Run",
+    "Spring Boot.StarliveChatApplication (2).executor": "Run",
     "Spring Boot.StarliveChatApplication.executor": "Run",
     "Spring Boot.StarliveFrameworkApplication (1).executor": "Run",
     "Spring Boot.StarliveGatewayApplication.executor": "Run",
@@ -192,9 +211,10 @@
     "Spring Boot.StarliveUserApplication.executor": "Run",
     "Spring Boot.StarliveUtilApplication.executor": "Run",
     "WebServerToolWindowFactoryState": "false",
+    "com.codeium.enabled": "true",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "devlop__liuzilong__sprint5",
+    "git-widget-placeholder": "develop__mengxiaokang__sprint6",
     "jdk.selected.JAVA_MODULE": "17",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/nan/IdeaProjects/StarLive",
@@ -263,7 +283,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.StarliveUserTests.test4">
+  <component name="RunManager" selected="Spring Boot.StarliveChatApplication (2)">
     <configuration default="true" type="PythonConfigurationType" factoryName="Python">
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -347,6 +367,9 @@
       <option name="docutils_open_in_browser" value="false" />
       <method v="2" />
     </configuration>
+    <configuration name="StarliveChatApplication (2) | #1" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$APPLICATION_CONFIG_DIR$/scratches/StarliveChatApplication (2).http" requestIdentifier="#1" runType="Run single request">
+      <method v="2" />
+    </configuration>
     <configuration name="StarliveUserTests.contextLoads" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="starlive-user (2)" />
       <extension name="coverage">
@@ -406,22 +429,6 @@
       <option name="PACKAGE_NAME" value="com.starlive.org" />
       <option name="MAIN_CLASS_NAME" value="com.starlive.org.StarliveUserTests" />
       <option name="METHOD_NAME" value="test3" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="StarliveUserTests.test4" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="starlive-user (2)" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.starlive.org.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.starlive.org" />
-      <option name="MAIN_CLASS_NAME" value="com.starlive.org.StarliveUserTests" />
-      <option name="METHOD_NAME" value="test4" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -560,7 +567,7 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="JUnit.StarliveUserTests.test4" />
+      <item itemvalue="HTTP Request.StarliveChatApplication (2) | #1" />
       <item itemvalue="JUnit.StarliveUserTests.contextLoads" />
       <item itemvalue="JUnit.StarliveUserTests.test2" />
       <item itemvalue="JUnit.StarliveUserTests.test3" />
@@ -586,11 +593,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="HTTP Request.StarliveChatApplication (2) | #1" />
         <item itemvalue="JUnit.StarliveUserTests.test" />
         <item itemvalue="JUnit.StarliveUserTests.test3" />
         <item itemvalue="JUnit.StarliveUserTests.test2" />
         <item itemvalue="JUnit.StarliveUserTests.contextLoads" />
-        <item itemvalue="JUnit.StarliveUserTests.test4" />
       </list>
     </recent_temporary>
   </component>
@@ -678,6 +685,8 @@
       <workItem from="1728916321274" duration="1155000" />
       <workItem from="1730466153303" duration="1466000" />
       <workItem from="1730514164598" duration="1365000" />
+      <workItem from="1738928672827" duration="16383000" />
+      <workItem from="1738995877248" duration="18020000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -781,6 +790,26 @@
     <option name="version" value="3" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="Branch">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="develop_mengxiaokang_sprint6" />
+                </option>
+              </RecentGroup>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="main" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
     <option name="TAB_STATES">
       <map>
         <entry key="MAIN">
@@ -791,7 +820,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="origin/zzy" />
+                        <option value="develop_mengxiaokang_sprint6" />
                       </list>
                     </value>
                   </entry>
@@ -818,7 +847,8 @@
     <MESSAGE value="简单实现了配置类，RedisUtil，序列化，线程池" />
     <MESSAGE value="2024.10.05 添加直播间sql表" />
     <MESSAGE value="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
-    <option name="LAST_COMMIT_MESSAGE" value="2024.10.02 合并web公用返回接口、时间戳，调整项目结构" />
+    <MESSAGE value="合并聊天和存储" />
+    <option name="LAST_COMMIT_MESSAGE" value="合并聊天和存储" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -842,6 +872,21 @@
           <url>file://$PROJECT_DIR$/untitled/src/main/java/com/easyarch/starlive/project/Main.java</url>
           <line>13</line>
           <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/handler/ChatMessageHandler.java</url>
+          <line>71</line>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/handler/ChatMessageHandler.java</url>
+          <line>67</line>
+          <option name="timeStamp" value="18" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/handler/ChatMessageHandler.java</url>
+          <line>73</line>
+          <option name="timeStamp" value="19" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
