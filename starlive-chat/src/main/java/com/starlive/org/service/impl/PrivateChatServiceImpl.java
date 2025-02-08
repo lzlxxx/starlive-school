@@ -42,12 +42,6 @@ public class PrivateChatServiceImpl implements PrivateChatService {
                 message.getFromUserId(), message.getToUserId());
     }
 
-    @Override
-    public List<ChatMessage> getMessageHistory(String fromUserId, String toUserId, int limit) {
-        validateUserIds(fromUserId, toUserId);
-        return messageStorage.getPrivateMessages(fromUserId, toUserId, limit);
-    }
-
 
 
     private void validateMessage(ChatMessage message) {

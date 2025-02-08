@@ -65,16 +65,6 @@ public class ActivityChatServiceImpl implements ActivityChatService {
     }
 
 
-
-
-
-    @Override
-    public List<String> getActivityOnlineUsers(String activityId) {
-        validateActivityId(activityId);
-        Set<String> users = activityUsers.get(activityId);
-        return users != null ? new ArrayList<>(users) : Collections.emptyList();
-    }
-
     private void validateUserAndActivity(String userId, String activityId) {
         if (userId == null || userId.isEmpty()) {
             throw new IllegalArgumentException("用户ID不能为空");
