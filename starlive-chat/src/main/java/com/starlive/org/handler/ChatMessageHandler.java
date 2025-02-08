@@ -200,20 +200,20 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
         if (userId != null) {
             messageSender.unbindUserChannel(userId);
             // 处理用户断开连接时的清理工作
-            handleUserDisconnect(userId);
+            //handleUserDisconnect(userId);
         }
     }
 
-    private void handleUserDisconnect(String userId) {
-        try {
-            // 查找用户所在的所有活动并处理离开
-            for (String activityId : activityChatService.getActivityOnlineUsers(userId)) {
-                activityChatService.leaveActivity(userId, activityId);
-            }
-        } catch (Exception e) {
-            log.error("Error handling user disconnect for activities", e);
-        }
-    }
+//    private void handleUserDisconnect(String userId) {
+//        try {
+//            // 查找用户所在的所有活动并处理离开
+//            for (String activityId : activityChatService.getActivityOnlineUsers(userId)) {
+//                activityChatService.leaveActivity(userId, activityId);
+//            }
+//        } catch (Exception e) {
+//            log.error("Error handling user disconnect for activities", e);
+//        }
+//    }
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {

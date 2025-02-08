@@ -45,25 +45,7 @@ public class RoomChatServiceImpl implements RoomChatService {
         log.info("User {} left room {}", userId, roomId);
     }
 
-    @Override
-    public List<ChatMessage> getMessageHistory(String roomId, int limit) {
-        validateRoomId(roomId);
-//        return messageStorage.getRoomMessages(roomId, limit);
-        return null;
-    }
 
-    @Override
-    public Set<String> getRoomUsers(String roomId) {
-        //return roomUsers.getOrDefault(roomId, new CopyOnWriteArraySet<>());
-        return null;
-    }
-
-    @Override
-    public int getRoomOnlineCount(String roomId) {
-        //Set<String> users = roomUsers.get(roomId);
-        //return users != null ? users.size() : 0;
-        return 0;
-    }
 
     private void validateMessage(ChatMessage message) {
         if (message == null) {

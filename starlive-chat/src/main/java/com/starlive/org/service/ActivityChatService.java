@@ -24,26 +24,5 @@ public interface ActivityChatService {
      */
     void sendActivityMessage(ChatMessage message);
 
-    /**
-     * 获取活动在线用户数
-     * @param activityId 活动ID
-     * @return 在线用户数量
-     * @throws IllegalArgumentException 当活动ID无效时抛出
-     */
-    int getActivityOnlineCount(String activityId);
 
-    /**
-     * 检查用户是否在活动聊天中
-     * @param userId 用户ID
-     * @param activityId 活动ID
-     * @return true表示用户在活动中，false表示不在
-     */
-    boolean isUserInActivity(String userId, String activityId);
-
-    /**
-     * 获取活动所有在线用户
-     * @param activityId 活动ID
-     * @return 在线用户ID列表
-     */
-    List<String> getActivityOnlineUsers(String activityId);
 } 

@@ -30,7 +30,6 @@ public class ActivityChatServiceImpl implements ActivityChatService {
     private MessageFileStorage messageStorage;
     
 
-//
 //   @Autowired
 //    private ChatImageService chatImageService;
 
@@ -67,19 +66,7 @@ public class ActivityChatServiceImpl implements ActivityChatService {
 
 
 
-    @Override
-    public int getActivityOnlineCount(String activityId) {
-        validateActivityId(activityId);
-        Set<String> users = activityUsers.get(activityId);
-        return users != null ? users.size() : 0;
-    }
 
-    @Override
-    public boolean isUserInActivity(String userId, String activityId) {
-        validateUserAndActivity(userId, activityId);
-        Set<String> users = activityUsers.get(activityId);
-        return users != null && users.contains(userId);
-    }
 
     @Override
     public List<String> getActivityOnlineUsers(String activityId) {

@@ -27,13 +27,8 @@ public class PrivateChatServiceImpl implements PrivateChatService {
     
     @Autowired
     private MessageSender messageSender;
-
-   @Autowired
-   private UserService userService;
     
     private final ConcurrentMap<String, Boolean> onlineUsers = new ConcurrentHashMap<>();
-
-    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @Override
     public void sendMessage(ChatMessage message) {
@@ -53,20 +48,7 @@ public class PrivateChatServiceImpl implements PrivateChatService {
         return messageStorage.getPrivateMessages(fromUserId, toUserId, limit);
     }
 
-    @Override
-    public boolean isUserOnline(String userId) {
-        return onlineUsers.getOrDefault(userId, false);
-    }
 
-    public void setUserOnline(String userId, boolean online) {
-        if (online) {
-            onlineUsers.put(userId, true);
-            log.debug("User {} is now online", userId);
-        } else {
-            onlineUsers.remove(userId);
-            log.debug("User {} is now offline", userId);
-        }
-    }
 
     private void validateMessage(ChatMessage message) {
         if (message == null) {
