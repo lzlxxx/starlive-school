@@ -39,3 +39,9 @@ chat:
 
 app:
   name: starlive-chat
+# 自定义配置
+minio:
+  endpoint: http://localhost:9000
+  accessKey: DCWFbmBbDZIKmWhQUa1X
+  secretKey: LKc4ctZ4THnRjNuYk2G0h9kuIaFaeLN26vmMbET2
+  bucketName: chat-images

@@ -46,10 +46,6 @@ public class MessageFileStorage {
 
     @Autowired
     private MessageStorageConfig config;
-//@Autowired
-//private MinioClient minioClient;
-//@Value("${minio.bucketName}")
-//private String bucketName;
 
 
     private static final String PRIVATE_CHAT_DIR = "private";

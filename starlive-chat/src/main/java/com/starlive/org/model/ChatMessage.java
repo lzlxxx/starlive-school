@@ -40,15 +40,14 @@ public class ChatMessage {
     /** 消息类型 */
     private MessageType type;
 
+    private String ImageData;//前端发送的图片的二进制数据
+
+    private String imageUrl;  // 新增字段，用于存储图片 URL
+
+
     /** 消息发送时间 */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private String timestamp;
-
-    /** 图片相关字段 */
-    private String imageData;     // base64编码的图片数据
-    private String imageUrl;      // MinIO中的图片URL
-    private String imageType;     // 图片类型
-
     /** 同步开始时间 */
     private String syncStartTime;
     
@@ -76,7 +75,6 @@ public class ChatMessage {
         SEARCH_RESULT,     // 新增搜索结果类型
         GET_HISTORY,       // 新增获取历史消息类型
         HISTORY_RESULT,     // 新增历史消息结果类型
-        IMAGE,
         SYNC_MESSAGE,  // 同步消息
 
     }

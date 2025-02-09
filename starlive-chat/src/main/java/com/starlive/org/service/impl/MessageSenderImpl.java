@@ -1,10 +1,13 @@
 package com.starlive.org.service.impl;
 
+import cn.hutool.core.util.IdUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.starlive.org.config.MinioConfig;
 import com.starlive.org.entity.User;
 import com.starlive.org.model.ChatMessage;
 import com.starlive.org.service.MessageSender;
 import com.starlive.org.service.UserService;
+import io.minio.MinioClient;
 import io.netty.channel.Channel;
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
 import io.netty.util.AttributeKey;
@@ -15,6 +18,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.stream.Collectors;
@@ -31,6 +35,10 @@ public class MessageSenderImpl implements MessageSender {
 
     @Autowired
     private UserService userService;
+    @Autowired
+    private MinioServiceImpl minioService;
+    @Autowired
+    private MinioConfig minioConfig;
 
     // 为不同类型的聊天创建不同的channel映射
     private final Map<String, Set<Channel>> privateChannels = new ConcurrentHashMap<>();
@@ -105,6 +113,9 @@ public class MessageSenderImpl implements MessageSender {
             
             String messageJson = objectMapper.writeValueAsString(message);
             Set<Channel> channels = privateChannels.get(userId);
+
+            minioService.handleImageMessage(message, false); // 处理私聊图片消息
+            //存储私聊消息
             messageStorage.savePrivateMessage(message);
             if (channels != null) {
                 channels.forEach(channel -> {
@@ -141,6 +152,8 @@ public class MessageSenderImpl implements MessageSender {
 
             String messageJson = objectMapper.writeValueAsString(message);
             ConcurrentMap<String, Channel> userChannels = activityChannels.get(activityId);
+
+            minioService.handleImageMessage(message, true);  // 处理群聊图片消息
             messageStorage.saveActivityMessage(message);
             
             if (userChannels != null) {
