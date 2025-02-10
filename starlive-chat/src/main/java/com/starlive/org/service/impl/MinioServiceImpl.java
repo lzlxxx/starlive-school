@@ -81,7 +81,7 @@ public String generatePrivateChatImagePath(String senderId, String receiverId, S
     return "private_chats/" + chatFolder + "/" + formattedDate + "/" + uniqueFileName + ".jpg";
 }
 
-public String generateActivityChatImagePath(String roomId, String timestamp) {
+public String generateActivityChatImagePath(String activityId, String timestamp) {
 
     //精确到天
     Date parsedDate = DateUtil.parse(timestamp, "yyyy-MM-dd HH:mm:ss");
@@ -91,7 +91,7 @@ public String generateActivityChatImagePath(String roomId, String timestamp) {
     String uniqueFileName = IdUtil.simpleUUID();
 
     // **返回最终存储路径（包括时间和用户路径）**
-    return "private_chats/" + roomId + "/" + formattedDate + "/" + uniqueFileName + ".jpg";
+    return "activity_chats/" + activityId + "/" + formattedDate + "/" + uniqueFileName + ".jpg";
 }
 
 public void sendMessageWithImage(String storagePath, String base64Image) {
@@ -136,7 +136,7 @@ public void handleImageMessage(ChatMessage message, boolean isGroupChat) {
     if (message.getImageData() != null) {
         // 生成存储路径
         String uniqueFileName = isGroupChat
-                ? generateActivityChatImagePath(message.getRoomId(), message.getTimestamp())
+                ? generateActivityChatImagePath(message.getActivityId(), message.getTimestamp())
                 : generatePrivateChatImagePath(message.getFromUserId(), message.getToUserId(), message.getTimestamp());
 
         String imageData = message.getImageData();
