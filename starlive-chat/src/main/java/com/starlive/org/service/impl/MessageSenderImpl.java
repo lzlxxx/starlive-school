@@ -125,15 +125,15 @@ public class MessageSenderImpl implements MessageSender {
                 });
             }
 
-            //回显消息
-            Set<Channel> fromuserchannels = privateChannels.get(message.getFromUserId());
-            if (channels != null) {
-                fromuserchannels.forEach(channel -> {
-                    if (channel.isActive()) {
-                        channel.writeAndFlush(new TextWebSocketFrame(messageJson));
-                    }
-                });
-            }
+//            //回显消息
+//            Set<Channel> fromuserchannels = privateChannels.get(message.getFromUserId());
+//            if (channels != null) {
+//                fromuserchannels.forEach(channel -> {
+//                    if (channel.isActive()) {
+//                        channel.writeAndFlush(new TextWebSocketFrame(messageJson));
+//                    }
+//                });
+//            }
 
         } catch (Exception e) {
             log.error("Error sending private message to user {}", userId, e);

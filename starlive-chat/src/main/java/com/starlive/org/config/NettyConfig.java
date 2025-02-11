@@ -18,8 +18,10 @@ import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 import java.net.InetSocketAddress;
@@ -62,90 +64,77 @@ public class NettyConfig {
 
 
 
-    @PostConstruct
+    @EventListener(ApplicationReadyEvent.class)
     public void start() {
         // 使用新线程启动Netty服务器，避免阻塞Spring启动
         new Thread(this::startNettyServer, "netty-server-thread").start();
     }
-
     private void startNettyServer() {
         try {
             ServerBootstrap bootstrap = new ServerBootstrap();
             bootstrap.group(bossGroup, workerGroup)
                     .channel(NioServerSocketChannel.class)
-                    .option(ChannelOption.SO_BACKLOG, 128) // 设置服务端连接队列大小
-                    .option(ChannelOption.SO_REUSEADDR, true) // 允许端口重用
-                    .childOption(ChannelOption.SO_KEEPALIVE, true) // 保持长连接
-                    .childOption(ChannelOption.TCP_NODELAY, true) // 禁用Nagle算法，减少延迟
+                    .option(ChannelOption.SO_BACKLOG, 128)
+                    .option(ChannelOption.SO_REUSEADDR, true)
+                    .childOption(ChannelOption.SO_KEEPALIVE, true)
+                    .childOption(ChannelOption.TCP_NODELAY, true)
                     .localAddress(new InetSocketAddress(port))
                     .childHandler(new ChannelInitializer<SocketChannel>() {
                         @Override
                         protected void initChannel(SocketChannel ch) {
                             ChannelPipeline pipeline = ch.pipeline();
-                            
                             // HTTP编解码器
                             pipeline.addLast(new HttpServerCodec());
                             // 支持大数据流
                             pipeline.addLast(new ChunkedWriteHandler());
                             // HTTP消息聚合
                             pipeline.addLast(new HttpObjectAggregator(64 * 1024));
-                            
-                            // 空闲连接检测
-                            pipeline.addLast(new IdleStateHandler(
-                                    readerIdleTime,
-                                    writerIdleTime,
-                                    allIdleTime,
-                                    TimeUnit.SECONDS
-                            ));
-                            pipeline.addLast(new HeartbeatHandler());
-                            
                             // WebSocket协议处理
-                            pipeline.addLast(new WebSocketServerProtocolHandler(
-                                    websocketPath,
-                                    null,
-                                    true,
-                                    65536
-                            ));
-                            
+                            pipeline.addLast(new WebSocketServerProtocolHandler(websocketPath, null, true, 65536));
+                            // 空闲连接检测
+                            pipeline.addLast(new IdleStateHandler(readerIdleTime, writerIdleTime, allIdleTime, TimeUnit.SECONDS));
+                            pipeline.addLast(new HeartbeatHandler());
                             // 自定义消息处理器
                             pipeline.addLast(chatMessageHandler);
                         }
                     });
 
-            // 绑定端口
             ChannelFuture future = bootstrap.bind().sync();
-            serverChannel = future.channel();
-            log.info("Netty WebSocket server started on port: {}", port);
-            
-            // 等待服务器关闭
+            if (future.isSuccess()) {
+                serverChannel = future.channel();
+                log.info("Netty WebSocket server started on port: {}", port);
+            } else {
+                log.error("Netty server bind failed");
+            }
+
             serverChannel.closeFuture().sync();
         } catch (Exception e) {
-            log.error("Netty server start failed", e);
-        } finally {
+            log.error("Netty server start failed: {}", e.getMessage(), e);
             shutdown();
         }
     }
+
 
     @PreDestroy
     public void shutdown() {
         log.info("Shutting down Netty WebSocket server...");
         try {
-            // 关闭服务器Channel
-            if (serverChannel != null) {
+            if (serverChannel != null && serverChannel.isActive()) {
                 serverChannel.close().sync();
             }
-            
-            // 优雅关闭线程组
-            Future<?> bossGroupFuture = bossGroup.shutdownGracefully();
-            Future<?> workerGroupFuture = workerGroup.shutdownGracefully();
 
-            bossGroupFuture.await(5, TimeUnit.SECONDS);
-            workerGroupFuture.await(5, TimeUnit.SECONDS);
-            
+            if (!bossGroup.isShuttingDown()) {
+                bossGroup.shutdownGracefully().sync();
+            }
+            if (!workerGroup.isShuttingDown()) {
+                workerGroup.shutdownGracefully().sync();
+            }
+
             log.info("Netty WebSocket server shutdown completed");
         } catch (InterruptedException e) {
             log.error("Error while shutting down Netty server", e);
             Thread.currentThread().interrupt();
         }
     }
+
 }

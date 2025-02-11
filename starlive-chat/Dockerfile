@@ -1,10 +1,10 @@
-# 使用JDK 8作为基础镜像
-FROM openjdk:8-jdk-alpine
+# 使用 JDK 17 Alpine 作为基础镜像
+FROM openjdk:17-alpine
 
 # 设置工作目录
 WORKDIR /app
 
-# 添加应用jar包
+# 复制应用 jar 包
 ADD target/starlive-chat-1.0-SNAPSHOT.jar app.jar
 
 # 创建数据和日志目录
@@ -14,13 +14,13 @@ RUN mkdir -p /data/chat/messages /var/log/starlive
 RUN apk add --no-cache tzdata && \
     cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
     echo "Asia/Shanghai" > /etc/timezone && \
-    apk del tzdata
+    rm -rf /var/cache/apk/*
 
-# 设置JVM参数
-ENV JAVA_OPTS="-Xms512m -Xmx512m -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=256m"
+# 设置 JVM 参数
+ENV JAVA_OPTS="-Xms512m -Xmx512m"
 
 # 暴露端口
-EXPOSE 8080 8086
+EXPOSE 8086 8087
 
 # 启动命令
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"] 
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

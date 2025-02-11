@@ -15,6 +15,7 @@ import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.util.AttributeKey;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
 import java.util.Comparator;
@@ -22,6 +23,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.concurrent.*;
 
 @Slf4j
 @Component
@@ -34,6 +36,13 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     private static final AttributeKey<String> FORM_USER_NAME_KEY = AttributeKey.valueOf("formUserName");
 
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    private static final ExecutorService executor = new ThreadPoolExecutor(
+            5, 20, 60L, TimeUnit.SECONDS,
+            new LinkedBlockingQueue<>(100),
+            Executors.defaultThreadFactory(),
+            new ThreadPoolExecutor.AbortPolicy()
+    );
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -64,17 +73,23 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
         ChatMessage message = objectMapper.readValue(text, ChatMessage.class);
 
         switch (message.getType()) {
-            case CONNECT->
+            case CONNECT->executor.execute(() ->{
                 handleConnect(message, ctx.channel());
-            case SYNC_MESSAGE->
+            });
+            case SYNC_MESSAGE->executor.execute(() -> {
                 handleMessageSync(message, ctx.channel());
-            case PRIVATE_CHAT -> {
+            });
+
+            case PRIVATE_CHAT -> executor.execute(() ->{
                 handlePrivateChat(message);
-            }
-            case ROOM_CHAT -> handleRoomChat(message);
-            case ACTIVITY_CHAT -> {
+            });
+
+            case ROOM_CHAT -> executor.execute(() ->{
+                handleRoomChat(message);
+            });
+            case ACTIVITY_CHAT -> executor.execute(() ->{
                 handleActivityChat(message);
-            }
+            });
             case LEAVE_ROOM -> handleLeaveRoom(message);
             case LEAVE_ACTIVITY -> handleLeaveActivity(message);
             case HEARTBEAT -> handleHeartbeat(ctx);
@@ -97,6 +112,10 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
     }
 
     private void handleConnect(ChatMessage message, Channel channel) {
+        if (message.getFromUserId() == null || message.getFromUserId().isEmpty()) {
+            log.warn("Connect message missing user ID");
+            return;
+        }
         if (message.getActivityId() != null) {
             // 活动聊天
             channel.attr(CHAT_TYPE_KEY).set("ACTIVITY");
