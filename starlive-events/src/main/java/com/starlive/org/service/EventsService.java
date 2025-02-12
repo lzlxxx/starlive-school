@@ -26,9 +26,9 @@ public interface EventsService extends IService<Events> {
 
 
 
-    Page<EventVideoVo> getVedios(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
+    Page<EventVideoVo> getVideos(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
 
-    String bindVedio(Long eventId, int vedioId);
+    String bindVideo(Long eventId, int videoId);
 }
 
 

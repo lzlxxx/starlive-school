@@ -43,7 +43,3 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 
-logging:
-  #config: C:\Users\nan\IdeaProjects\StarLive_Test1\starlive-events\src\main\resources\logback.xml
-  level:
-    com.hl.magic: INFO

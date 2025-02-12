@@ -54,18 +54,18 @@ public class EventController {
     @Operation(summary = "视频活动绑定")
     public WebResult<String> bind(
             @RequestParam(value = "eventId",required = true) Long eventId,
-            @RequestParam(value = "vdeioId",required = true) int vdeioId){
+            @RequestParam(value = "videoId",required = true) int videoId){
 
-        String code=eventService.bindVedio(eventId,vdeioId);
+        String code=eventService.bindVideo(eventId,videoId);
         if(code.equals(BaseErrorCode.EVENT_NOT_ERROR.code())){
             return WebResultUtil.failure(BaseErrorCode.EVENT_NOT_ERROR.code(),BaseErrorCode.EVENT_NOT_ERROR.message());
         }else if(code.equals(BaseErrorCode.VIDEO_NOT_ERROR.code())){
             return WebResultUtil.failure(BaseErrorCode.VIDEO_NOT_ERROR.code(),BaseErrorCode.VIDEO_NOT_ERROR.message());
         }else return WebResultUtil.success();
     }
-    @GetMapping("/recommed")
+    @GetMapping("/recommend")
     @Operation(summary = "推荐信息")
-    public WebResult<Page<EventDocument>> recommed(
+    public WebResult<Page<EventDocument>> recommend(
             @RequestParam(value = "latitude",required = true) double latitude, @RequestParam(value = "longitude",required = true) double longitude,
             @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page") int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
         Page<EventDocument> list = eventService.findEventsNearby(latitude,longitude,radius,page,size);
@@ -77,12 +77,12 @@ public class EventController {
 
 
     }
-    @GetMapping("/recommed/vedio")
+    @GetMapping("/recommend/video")
     @Operation(summary = "推荐活动视频")
-    public WebResult<Page<EventVideoVo>> recommedVedio(
+    public WebResult<Page<EventVideoVo>> recommendVideo(
             @RequestParam(value = "latitude",required = true) double latitude,@RequestParam(value = "longitude",required = true) double longitude,
             @RequestParam(value = "radius",required = true) int radius,@RequestParam(value = "page",required = true) int page,@RequestParam(value = "size",required = true)int size) throws JsonProcessingException {
-        Page<EventVideoVo> eventVideoVos=eventService.getVedios(latitude,longitude,radius,page,size);
+        Page<EventVideoVo> eventVideoVos=eventService.getVideos(latitude,longitude,radius,page,size);
         if(!eventVideoVos.isEmpty()) {
             return WebResultUtil.success(eventVideoVos);
         }else return WebResultUtil.failure();

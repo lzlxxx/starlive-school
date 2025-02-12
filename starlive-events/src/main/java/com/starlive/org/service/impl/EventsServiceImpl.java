@@ -284,7 +284,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
 
 
     @Override
-    public Page<EventVideoVo> getVedios(double latitude, double longitude, int radius,int page,int size) throws JsonProcessingException {
+    public Page<EventVideoVo> getVideos(double latitude, double longitude, int radius,int page,int size) throws JsonProcessingException {
 
 //        for (Events event : eventsList) {
 //            List<Video> videos=videoMapper.selectVideoList(event.getId());
@@ -372,12 +372,12 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
 
     @Transactional
     @Override
-    public String bindVedio(Long eventId, int vedioId) {
+    public String bindVideo(Long eventId, int videoId) {
         Events event=eventMapper.selectEvent(eventId);
         if (event==null){
             return BaseErrorCode.EVENT_NOT_ERROR.code() ;
         }
-        Video video=videoMapper.selectVideo(vedioId);
+        Video video=videoMapper.selectVideo(videoId);
         if(video==null){
             return BaseErrorCode.VIDEO_NOT_ERROR.code() ;
         }

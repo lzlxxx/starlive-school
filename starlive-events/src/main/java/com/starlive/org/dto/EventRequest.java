@@ -20,10 +20,10 @@ public class  EventRequest {
     private String title;
     @Size(max=100)
     private String description;
-    @FutureOrPresent
+//    @FutureOrPresent
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "GMT+8")
     private Date startTime;
-    @FutureOrPresent
+//    @FutureOrPresent
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "GMT+8")
     private Date endTime;
     @NotBlank
