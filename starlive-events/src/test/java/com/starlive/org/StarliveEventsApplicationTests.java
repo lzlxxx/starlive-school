@@ -1,5 +1,6 @@
 package com.starlive.org;//package com.starlive.org;
 
+import co.elastic.clients.elasticsearch._types.GeoLocation;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,10 +24,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.awt.*;
+import java.io.IOException;
 import java.util.*;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -248,7 +249,7 @@ class StarliveEventsApplicationTests {
                 }
             }catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-            } catch (JsonProcessingException e) {
+            } catch (IOException e) {
                 throw new RuntimeException(e);
             } finally {
                 // Lua 脚本
@@ -371,8 +372,8 @@ class StarliveEventsApplicationTests {
         events.setLocation("xxx");
         events.setStartTime(new Date());
         events.setEndTime(new Date());
-        GeoPoint geoPoint = new GeoPoint(40.730610, -73.935242);  // New York's coordinates
-        events.setLocationPoint(geoPoint);
+
+        events.setLocationPoint(34.0522,-118.2437);
         events.setOrganizerId(2L);
         events.setRewards(new ArrayList<>());
         System.out.println(events);

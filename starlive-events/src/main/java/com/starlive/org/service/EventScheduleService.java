@@ -4,6 +4,7 @@ import com.starlive.org.dto.EventScheduleDto;
 import com.starlive.org.pojo.EventSchedule;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -12,6 +13,6 @@ import java.util.List;
 * @createDate 2024-11-20 16:54:21
 */
 public interface EventScheduleService extends IService<EventSchedule> {
-    public void addEventSchedule(Long event_id,List<EventScheduleDto> eventScheduleDto);
+    public void addEventSchedule(Long event_id,List<EventScheduleDto> eventScheduleDto) throws IOException;
 
 }

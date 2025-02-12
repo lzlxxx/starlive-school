@@ -1,17 +1,17 @@
 package com.starlive.org.pojo;
 
 
+import co.elastic.clients.elasticsearch._types.GeoLocation;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
+
 import lombok.Data;
 import nonapi.io.github.classgraph.json.Id;
-import org.springframework.data.elasticsearch.annotations.Document;
-import org.springframework.data.elasticsearch.annotations.Field;
-import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 
 /**
  * 
@@ -52,7 +52,7 @@ public class Events implements Serializable {
      */
     private String location;
 
-    private GeoPoint locationPoint;
+    private GeoLocation locationPoint;
 
     /**
      * æ´»åŠ¨ç»„ç»‡è€…ID
@@ -86,4 +86,24 @@ public class Events implements Serializable {
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
+    public void setLocationPoint(double latitude, double longitude) {
+        this.locationPoint = GeoLocation.of(b -> b
+                .coords(List.of(longitude, latitude)));
+    }
+
+    public Double getLat() {
+        if (locationPoint != null && locationPoint.isCoords()) {
+            List<Double> coords = locationPoint.coords();
+            return coords != null && coords.size() > 1 ? coords.get(1) : null;
+        }
+        return null;
+    }
+
+    public Double getLon() {
+        if (locationPoint != null && locationPoint.isCoords()) {
+            List<Double> coords = locationPoint.coords();
+            return coords != null && !coords.isEmpty() ? coords.get(0) : null;
+        }
+        return null;
+    }
 }

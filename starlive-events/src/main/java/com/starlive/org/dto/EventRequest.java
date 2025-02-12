@@ -1,10 +1,12 @@
 package com.starlive.org.dto;
 
+import co.elastic.clients.elasticsearch._types.GeoLocation;
 import com.fasterxml.jackson.annotation.JsonFormat;
+
 
 import jakarta.validation.constraints.*;
 import lombok.Data;
-import org.springframework.data.elasticsearch.core.geo.GeoPoint;
+
 
 
 import java.util.Date;
@@ -27,9 +29,30 @@ public class  EventRequest {
     @NotBlank
     private String location;
     @NotNull
-    private GeoPoint locationPoint;
+    private GeoLocation locationPoint;
     @NotNull
     private Long organizerId;
     private String posterUrl;
     private List<EventRewardDto> rewards;
+
+    public void setLocationPoint(double latitude, double longitude) {
+        this.locationPoint = GeoLocation.of(b -> b
+                .coords(List.of(longitude, latitude)));
+    }
+
+    public Double getLat() {
+        if (locationPoint != null && locationPoint.isCoords()) {
+            List<Double> coords = locationPoint.coords();
+            return coords != null && coords.size() > 1 ? coords.get(1) : null;
+        }
+        return null;
+    }
+
+    public Double getLon() {
+        if (locationPoint != null && locationPoint.isCoords()) {
+            List<Double> coords = locationPoint.coords();
+            return coords != null && !coords.isEmpty() ? coords.get(0) : null;
+        }
+        return null;
+    }
 }

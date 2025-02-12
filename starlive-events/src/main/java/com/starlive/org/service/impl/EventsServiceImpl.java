@@ -27,7 +27,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.data.elasticsearch.core.geo.GeoPoint;
+
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -264,7 +266,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                 }
             }catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-            } catch (JsonProcessingException e) {
+            } catch (IOException e) {
                 throw new RuntimeException(e);
             } finally {
                 // Lua 脚本

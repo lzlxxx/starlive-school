@@ -14,6 +14,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -35,7 +36,7 @@ public class EventScheduleServiceImpl extends ServiceImpl<EventScheduleMapper, E
     @Autowired
     private EventDocumentRepository eventDocumentRepository;
     @Override
-    public void addEventSchedule(Long event_id, List<EventScheduleDto> eventScheduleDtoList) {
+    public void addEventSchedule(Long event_id, List<EventScheduleDto> eventScheduleDtoList) throws IOException {
         // 1.从 es 获取现有的 EventDocument 如果没有活动则报错
         EventDocument eventDocument = eventDocumentRepository.findById(event_id)
                 .orElseThrow(() -> new ServiceException("无该活动"));
