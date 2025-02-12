@@ -20,6 +20,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -44,7 +45,7 @@ public class EventController {
     }
     @PostMapping("/addSchedule/{id}")
     @ApiOperation("增加活动日程")
-    public WebResult<Void> addSchedule(@Validated @PathVariable("id") Long event_id,@RequestBody List<EventScheduleDto> eventScheduleDto){
+    public WebResult<Void> addSchedule(@Validated @PathVariable("id") Long event_id,@RequestBody List<EventScheduleDto> eventScheduleDto) throws IOException {
         eventScheduleService.addEventSchedule(event_id,eventScheduleDto);
         return WebResultUtil.success();
     }
