@@ -380,7 +380,7 @@ class StarliveEventsApplicationTests {
         createEvent(events);
         ;
         System.out.println(videoMapper.selectVideoList(48L));
-        System.out.println(eventsService.getVedios(34.0522,-118.2437,10,0,10));
+        System.out.println(eventsService.getVideos(34.0522,-118.2437,10,0,10));
     }
 //
 }
