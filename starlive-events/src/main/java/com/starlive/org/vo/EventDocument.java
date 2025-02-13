@@ -3,6 +3,10 @@ package com.starlive.org.vo;
 import co.elastic.clients.elasticsearch._types.GeoLocation;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.starlive.org.config.GeoLocationJsonDeserializer;
+import com.starlive.org.config.GeoLocationJsonSerializer;
 import lombok.Data;
 
 import java.util.ArrayList;
@@ -31,6 +35,8 @@ public class EventDocument {
     private String location;
     
     @JsonProperty("location_point")
+    @JsonSerialize(using = GeoLocationJsonSerializer.class)
+    @JsonDeserialize(using = GeoLocationJsonDeserializer.class)
     private GeoLocation locationPoint;
     
     @JsonProperty("organizer_name")

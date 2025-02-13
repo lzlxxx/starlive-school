@@ -1,17 +1,21 @@
 package com.starlive.org.config;
 
-import co.elastic.clients.elasticsearch._types.GeoLocation;
-import com.fasterxml.jackson.databind.Module;
-import com.fasterxml.jackson.databind.module.SimpleModule;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.module.SimpleModule;
+import co.elastic.clients.elasticsearch._types.GeoLocation;
 
 @Configuration
 public class JacksonConfig {
+
     @Bean
-    public Module geoLocationModule() {
+    public ObjectMapper objectMapper() {
+        ObjectMapper mapper = new ObjectMapper();
         SimpleModule module = new SimpleModule();
-        module.addDeserializer(GeoLocation.class, new GeoLocationDeserializer());
-        return module;
+        module.addSerializer(GeoLocation.class, new GeoLocationJsonSerializer());
+        module.addDeserializer(GeoLocation.class, new GeoLocationJsonDeserializer());
+        mapper.registerModule(module);
+        return mapper;
     }
 } 
