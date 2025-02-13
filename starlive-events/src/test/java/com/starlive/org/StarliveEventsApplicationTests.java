@@ -382,5 +382,23 @@ class StarliveEventsApplicationTests {
         System.out.println(videoMapper.selectVideoList(48L));
         System.out.println(eventsService.getVideos(34.0522,-118.2437,10,0,10));
     }
+    @Test
+    public void test2(){
+        Events events=new Events();
+        events.setTitle("test");
+        events.setDescription("test");
+        events.setStartTime(new Date());
+        events.setEndTime(new Date());
+        events.setLocation("test");
+        events.setLocationPoint(34.0522,-118.2437);
+        events.setOrganizerId(2L);
+        events.setStatus("draft");
+        events.setPosterUrl("test");
+        events.setCreateTime(new Date());
+        events.setUpdateTime(new Date());
+        events.setDelFlag(0);
+        events.setId(48L);
+        eventMapper.insertEvent(events);
+    }
 //
 }

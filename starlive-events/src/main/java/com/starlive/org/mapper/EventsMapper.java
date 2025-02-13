@@ -16,7 +16,7 @@ public interface EventsMapper extends BaseMapper<Events> {
     @Insert("INSERT INTO events (title, description, start_time, end_time, location, " +
             "location_point, organizer_id, status, create_time, update_time, del_flag, poster_url) " +
             "VALUES (#{title}, #{description}, #{startTime}, #{endTime}, #{location}, " +
-            "ST_GeomFromText(#{locationPoint,typeHandler=com.starlive.org.handler.GeoPointTypeHandler}), " +
+            "ST_GeomFromText(#{locationPoint,typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, 4326), " +
             "#{organizerId}, #{status}, NOW(), NOW(), 0, #{posterUrl})")
     int insertEvent(Events event);
 

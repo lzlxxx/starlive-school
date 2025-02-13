@@ -21,10 +21,34 @@ public class GeoPointTypeHandler extends BaseTypeHandler<GeoLocation> {
             throws SQLException {
         if (parameter.isLatlon()) {
             var latlon = parameter.latlon();
-            ps.setString(i, String.format("SRID=4326;POINT(%f %f)", latlon.lon(), latlon.lat()));
+            // 注意：MySQL的ST_GeomFromText期望的格式是 lat lon（纬度在前，经度在后）
+            double lat = latlon.lat();
+            double lon = latlon.lon();
+            
+            // 验证纬度范围
+            if (lat < -90 || lat > 90) {
+                throw new SQLException("Latitude must be between -90 and 90 degrees");
+            }
+            // 验证经度范围
+            if (lon < -180 || lon > 180) {
+                throw new SQLException("Longitude must be between -180 and 180 degrees");
+            }
+            
+            ps.setString(i, String.format("POINT(%f %f)", lat, lon));
         } else if (parameter.isCoords()) {
             var coords = parameter.coords();
-            ps.setString(i, String.format("SRID=4326;POINT(%f %f)", coords.get(0), coords.get(1)));
+            // 对于coords格式，我们假设第一个值是纬度，第二个值是经度
+            double lat = coords.get(0);
+            double lon = coords.get(1);
+            
+            if (lat < -90 || lat > 90) {
+                throw new SQLException("Latitude must be between -90 and 90 degrees");
+            }
+            if (lon < -180 || lon > 180) {
+                throw new SQLException("Longitude must be between -180 and 180 degrees");
+            }
+            
+            ps.setString(i, String.format("POINT(%f %f)", lat, lon));
         } else {
             throw new SQLException("Unsupported GeoLocation type");
         }
@@ -52,12 +76,13 @@ public class GeoPointTypeHandler extends BaseTypeHandler<GeoLocation> {
         if (point == null) {
             return null;
         }
-        // 格式：POINT(longitude latitude)
-        String[] parts = point.substring(point.indexOf("POINT(") + 6, point.length() - 1).trim().split(" ");
-        double longitude = Double.parseDouble(parts[0]);
-        double latitude = Double.parseDouble(parts[1]);
+        // 格式：POINT(lat lon)
+        String coords = point.substring(point.indexOf("(") + 1, point.indexOf(")"));
+        String[] parts = coords.split(" ");
+        double lat = Double.parseDouble(parts[0]);
+        double lon = Double.parseDouble(parts[1]);
         return GeoLocation.of(b -> b.latlon(l -> l
-                .lat(latitude)
-                .lon(longitude)));
+                .lat(lat)
+                .lon(lon)));
     }
 }
