@@ -1,10 +1,13 @@
 package com.starlive.org.vo;
 
 import co.elastic.clients.elasticsearch._types.GeoLocation;
+import co.elastic.clients.elasticsearch._types.mapping.FieldType;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.mysql.cj.result.Field;
 import com.starlive.org.config.GeoLocationJsonDeserializer;
 import com.starlive.org.config.GeoLocationJsonSerializer;
 import lombok.Data;
@@ -14,44 +17,44 @@ import java.util.Date;
 import java.util.List;
 
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class EventDocument {
     private Long id;
     
-    @JsonProperty("organizer_id")
+    @JsonProperty("organizerId")
     private Long organizerId;
     
     private String title;
     
     private String description;
     
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
-    @JsonProperty("start_time")
+//    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @JsonProperty("startTime")
     private Date startTime;
     
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
-    @JsonProperty("end_time")
+//    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @JsonProperty("endTime")
     private Date endTime;
     
     private String location;
     
-    @JsonProperty("location_point")
+    @JsonProperty("locationPoint")
     @JsonSerialize(using = GeoLocationJsonSerializer.class)
     @JsonDeserialize(using = GeoLocationJsonDeserializer.class)
     private GeoLocation locationPoint;
     
-    @JsonProperty("organizer_name")
+    @JsonProperty("organizerName")
     private String organizerName;
-    
+
     private List<EventRewardsVo> rewards = new ArrayList<>();
-    
     private List<EventScheduleVo> schedule = new ArrayList<>();
-    
+
     private String status;
-    
-    @JsonProperty("del_flag")
+
+    @JsonProperty("delFlag")
     private Integer delFlag;
     
-    @JsonProperty("poster_url")
+    @JsonProperty("posterUrl")
     private String posterUrl;
     
     public void setLocationPoint(double latitude, double longitude) {

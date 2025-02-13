@@ -4,6 +4,10 @@ import co.elastic.clients.elasticsearch._types.GeoLocation;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.starlive.org.config.GeoLocationJsonDeserializer;
+import com.starlive.org.config.GeoLocationJsonSerializer;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
@@ -21,14 +25,16 @@ public class  EventRequest {
     @Size(max=100)
     private String description;
 //    @FutureOrPresent
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "GMT+8")
+//    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "GMT+8")
     private Date startTime;
 //    @FutureOrPresent
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "GMT+8")
+//    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss", timezone = "GMT+8")
     private Date endTime;
     @NotBlank
     private String location;
     @NotNull
+    @JsonSerialize(using = GeoLocationJsonSerializer.class)
+    @JsonDeserialize(using = GeoLocationJsonDeserializer.class)
     private GeoLocation locationPoint;
     @NotNull
     private Long organizerId;

@@ -18,7 +18,8 @@ public interface EventsMapper extends BaseMapper<Events> {
             "VALUES (#{title}, #{description}, #{startTime}, #{endTime}, #{location}, " +
             "ST_GeomFromText(#{locationPoint,typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, 4326), " +
             "#{organizerId}, #{status}, NOW(), NOW(), 0, #{posterUrl})")
-    int insertEvent(Events event);
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    void insertEvent(Events event);
 
 
 

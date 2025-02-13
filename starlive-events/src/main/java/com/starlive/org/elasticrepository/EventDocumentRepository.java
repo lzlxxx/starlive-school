@@ -177,11 +177,14 @@ public class EventDocumentRepository {
                             .searchAnalyzer("ik_smart")))
                         .properties("rewardDescription", np -> np.text(t -> t
                             .analyzer("ik_max_word")
-                            .searchAnalyzer("ik_smart")))))
+                            .searchAnalyzer("ik_smart")))
+                        .properties("rewardQuantity",np->np.integer(l->l))))
                     .properties("schedule", p -> p.nested(n -> n
                         .properties("scheduleId", np -> np.long_(l -> l))
+                            .properties("scheduleName",np -> np.text(l -> l.analyzer("ik_max_word").searchAnalyzer("ik_smart")))
                         .properties("scheduleTime", np -> np.date(d -> d))
-                        .properties("scheduleContent", np -> np.text(t -> t
+                            .properties("scheduleLocation",np -> np.text(l -> l.analyzer("ik_max_word").searchAnalyzer("ik_smart")))
+                        .properties("scheduleDescription", np -> np.text(t -> t
                             .analyzer("ik_max_word")
                             .searchAnalyzer("ik_smart")))))
                     .properties("status", p -> p.keyword(k -> k))
