@@ -56,7 +56,7 @@ public class EventDocument {
     
     public void setLocationPoint(double latitude, double longitude) {
         this.locationPoint = GeoLocation.of(b -> b
-                .coords(List.of(longitude, latitude)));
+                .coords(List.of(latitude,longitude)));
     }
     
     public Double getLat() {
