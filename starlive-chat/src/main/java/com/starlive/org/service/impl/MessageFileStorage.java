@@ -297,7 +297,7 @@ public class MessageFileStorage {
         }
 
         // 构建文件路径
-        Path chatDir = Paths.get(baseStoragePath, PRIVATE_CHAT_DIR);
+        Path chatDir = Paths.get(userIds[0]+"_"+userIds[1]);
         String fileName = String.format("messages_%s_%s.txt", userIds[0], userIds[1]);
         return chatDir.resolve(fileName).toString();
     }
@@ -588,14 +588,87 @@ public ChatMessageVo findPrivateMessagesByTimeRange(
     int total = 0;
 
     try {
-        if (userId == null || targetUserId == null) {
-            log.warn("Invalid user IDs: userId={}, targetUserId={}", userId, targetUserId);
-            return new ChatMessageVo(messages, total, page, PAGE_SIZE);
+        // 获取私聊目录
+        String chatDirName = getPrivateMessageFileName(userId, targetUserId);
+        String altChatDirName = getPrivateMessageFileName(targetUserId, userId);
+        Path chatDir = Paths.get(baseStoragePath, PRIVATE_CHAT_DIR, chatDirName);
+        Path altChatDir = Paths.get(baseStoragePath, PRIVATE_CHAT_DIR, altChatDirName);
+
+        log.info("Looking for private messages in directories: {} and {}", chatDir, altChatDir);
+
+        // 使用 TreeMap 确保消息按时间排序
+        TreeMap<LocalDateTime, ChatMessage> timeOrderedMessages = new TreeMap<>();
+
+        // 处理两个可能的目录
+        for (Path dir : Arrays.asList(chatDir, altChatDir)) {
+            if (Files.exists(dir)) {
+                // 获取目录下的所有消息文件
+                try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir, "messages_*.txt")) {
+                    for (Path messageFile : stream) {
+                        String indexKey = messageFile.toString(); // 使用完整路径作为索引键
+                        log.info("Processing message file: {}", messageFile);
+
+                        MessageTimeIndex index = timeIndices.get(indexKey);
+                        if (index == null) {
+                            log.info("Building time index for file: {}", messageFile);
+                            buildTimeIndex(messageFile.toString());
+                            index = timeIndices.get(indexKey);
+                            if (index == null) {
+                                log.error("Failed to build time index for file: {}", indexKey);
+                                continue;
+                            }
+                        }
+
+                        // 获取时间范围内的消息位置
+                        NavigableMap<LocalDateTime, Long> positions = index.getTimeToPositionMap()
+                                .subMap(startTime, true, endTime, true);
+
+                        // 读取消息
+                        try (RandomAccessFile raf = new RandomAccessFile(messageFile.toFile(), "r")) {
+                            for (Map.Entry<LocalDateTime, Long> entry : positions.entrySet()) {
+                                try {
+                                    raf.seek(entry.getValue());
+                                    String jsonLine = readMessage(raf);
+                                    if (jsonLine != null) {
+                                        ChatMessage message = objectMapper.readValue(jsonLine, ChatMessage.class);
+                                        // 确保消息属于这两个用户之间的对话
+                                        if ((message.getFromUserId().equals(userId) && message.getToUserId().equals(targetUserId)) ||
+                                                (message.getFromUserId().equals(targetUserId) && message.getToUserId().equals(userId))) {
+                                            timeOrderedMessages.put(entry.getKey(), message);
+                                            log.debug("Added message: {}", message.getMessageId());
+                                        }
+                                    }
+                                } catch (Exception e) {
+                                    log.error("Error reading message at position {} in file {}: {}",
+                                            entry.getValue(), indexKey, e.getMessage());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
 
-        String fileName = getPrivateMessageFileName(userId, targetUserId);
-        // ... 其他代码保持不变 ...
-    } catch (Exception e) {
+        // 计算总数
+        total = timeOrderedMessages.size();
+
+        // 分页获取消息
+        if (total > 0) {
+            List<ChatMessage> allMessages = new ArrayList<>(timeOrderedMessages.values());
+            //Collections.reverse(allMessages); // 按时间倒序排列
+
+            int fromIndex = page * PAGE_SIZE;
+            int toIndex = Math.min(fromIndex + PAGE_SIZE, total);
+
+            if (fromIndex < total) {
+                messages = allMessages.subList(fromIndex, toIndex);
+            }
+        }
+
+        log.info("Retrieved {} messages out of total {} for private chat between {} and {}",
+                messages.size(), total, userId, targetUserId);
+
+    } catch (IOException e) {
         log.error("Error searching private messages by time range", e);
     }
 

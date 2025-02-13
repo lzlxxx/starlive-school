@@ -75,16 +75,4 @@ public class MessageController {
             return WebResultUtil.failure((AbstractException) e);
         }
     }
-//@PostMapping("/upload")
-//public WebResult<Map<String,String>> uploadFile(@RequestParam(value = "file",required = true) MultipartFile file, @RequestParam("userId") String userId) {
-//    Long id = Long.parseLong(userId);
-//    String url = messageFileStorage.uploadImage(file, id);
-//    if ((url.equals("400"))) {
-//        return WebResultUtil.failure("400", "图片格式不符合jpg/png");
-//    } else {
-//        Map<String, String> response = new HashMap<>();
-//        response.put("url", url);
-//        return WebResultUtil.success(response);
-//    }
-//}
 }
