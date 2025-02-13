@@ -22,7 +22,7 @@ import java.util.List;
 public interface VideoMapper extends BaseMapper<Video> {
 
 
-    @Select("SELECT id, uploader_id, title, description, file_path, thumbnail_path, create_time, upload_time, duration, views, likes, comments, tags, category, status, privacy, pv ,bind_event FROM video WHERE video_id=#{videoId}")
+    @Select("SELECT id, uploader_id, title, description, file_path, thumbnail_path, create_time, upload_time, duration, views, likes, comments, tags, category, status, privacy, pv ,bind_event FROM video WHERE id=#{videoId}")
     @Results(id = "VideoResultMap",value = {
             @Result(property = "videoId", column = "id"),
             @Result(property = "uploaderId", column = "uploader_id"),
@@ -50,6 +50,6 @@ public interface VideoMapper extends BaseMapper<Video> {
     @ResultMap("VideoResultMap")
     List<Video> selectVideoList(@Param("eventId") Long eventId);
 
-    @Update("update video set bind_event= #{evnetId} where id = #{id}")
+    @Update("update video set bind_event= #{eventId} where id = #{id}")
     void updateEventId(@Param("eventId") Long eventId,@Param("id") Integer id);
 }

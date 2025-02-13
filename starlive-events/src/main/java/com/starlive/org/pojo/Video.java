@@ -25,7 +25,7 @@ public class Video implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty("视频唯一标识符")
-    @TableId(value = "video_id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Integer videoId;
 
     @ApiModelProperty("上传者的用户ID")
