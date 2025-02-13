@@ -21,10 +21,10 @@ public class GeoPointTypeHandler extends BaseTypeHandler<GeoLocation> {
             throws SQLException {
         if (parameter.isLatlon()) {
             var latlon = parameter.latlon();
-            ps.setString(i, String.format("POINT(%f %f)", latlon.lon(), latlon.lat()));
+            ps.setString(i, String.format("SRID=4326;POINT(%f %f)", latlon.lon(), latlon.lat()));
         } else if (parameter.isCoords()) {
             var coords = parameter.coords();
-            ps.setString(i, String.format("POINT(%f %f)", coords.get(0), coords.get(1)));
+            ps.setString(i, String.format("SRID=4326;POINT(%f %f)", coords.get(0), coords.get(1)));
         } else {
             throw new SQLException("Unsupported GeoLocation type");
         }
@@ -53,7 +53,7 @@ public class GeoPointTypeHandler extends BaseTypeHandler<GeoLocation> {
             return null;
         }
         // 格式：POINT(longitude latitude)
-        String[] parts = point.substring(6, point.length() - 1).trim().split(" ");
+        String[] parts = point.substring(point.indexOf("POINT(") + 6, point.length() - 1).trim().split(" ");
         double longitude = Double.parseDouble(parts[0]);
         double latitude = Double.parseDouble(parts[1]);
         return GeoLocation.of(b -> b.latlon(l -> l
