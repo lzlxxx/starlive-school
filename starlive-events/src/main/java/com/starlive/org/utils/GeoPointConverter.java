@@ -1,6 +1,7 @@
 package com.starlive.org.utils;
 
 import co.elastic.clients.elasticsearch._types.GeoLocation;
+import co.elastic.clients.elasticsearch._types.LatLonGeoLocation;
 import com.vividsolutions.jts.geom.*;
 import com.vividsolutions.jts.geom.impl.CoordinateArraySequence;
 import com.vividsolutions.jts.geom.impl.CoordinateArraySequenceFactory;
@@ -13,22 +14,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GeoPointConverter {
-    /**
-     * Little endian or Big endian
-     */
-    private int byteOrder = ByteOrderValues.LITTLE_ENDIAN;
-    /**
-     * Precision model
-     */
-    private PrecisionModel precisionModel = new PrecisionModel();
-    /**
-     * Coordinate sequence factory
-     */
-    private CoordinateSequenceFactory coordinateSequenceFactory = CoordinateArraySequenceFactory.instance();
-    /**
-     * Output dimension
-     */
-    private int outputDimension = 2;
+    private static final GeometryFactory geometryFactory = new GeometryFactory();
+    private static final int outputDimension = 2;
+    private static final ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
 
     /**
      * Convert byte array containing SRID + WKB Geometry into GeoLocation object
@@ -38,56 +26,83 @@ public class GeoPointConverter {
             return null;
         }
         try (ByteArrayInputStream inputStream = new ByteArrayInputStream(bytes)) {
-            // Read SRID
-            byte[] sridBytes = new byte[4];
-            inputStream.read(sridBytes);
-            int srid = ByteOrderValues.getInt(sridBytes, byteOrder);
-            // Prepare Geometry factory
-            GeometryFactory geometryFactory = new GeometryFactory(precisionModel, srid, coordinateSequenceFactory);
+            // Skip SRID
+            inputStream.skip(4);
+            
             // Read Geometry
             WKBReader wkbReader = new WKBReader(geometryFactory);
-            Geometry geometry = wkbReader.read(new InputStreamInStream(inputStream));
-            Point point = (Point) geometry;
-            // convert to GeoLocation using coords
-            return GeoLocation.of(b -> b.coords(Arrays.asList(point.getY(), point.getX()))); // lon, lat
-        } catch (IOException | ParseException e) {
-            throw new IllegalArgumentException(e);
+            Point point = (Point) wkbReader.read(new InputStreamInStream(inputStream));
+            
+            // 创建LatLonGeoLocation
+            return GeoLocation.of(b -> b.latlon(l -> l
+                    .lat(point.getY())
+                    .lon(point.getX())));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Failed to convert bytes to GeoLocation", e);
         }
     }
 
     /**
      * Convert GeoLocation object into byte array containing SRID + WKB Geometry
      */
-    public byte[] to(GeoLocation geoLocation) {
-        if (geoLocation == null) {
+    public byte[] to(GeoLocation location) {
+        if (location == null) {
             return null;
         }
 
-        // 获取坐标值
-        List<Double> coords = geoLocation.coords();
-        if (coords == null || coords.size() != 2) {
-            throw new IllegalArgumentException("Invalid GeoLocation coordinates");
+        double latitude;
+        double longitude;
+
+        if (location.isLatlon()) {
+            // 处理Latlon类型
+            LatLonGeoLocation latLon = location.latlon();
+            latitude = latLon.lat();
+            longitude = latLon.lon();
+        } else if (location.isCoords()) {
+            // 处理Coords类型
+            List<Double> coords = location.coords();
+            if (coords != null && coords.size() >= 2) {
+                longitude = coords.get(0);
+                latitude = coords.get(1);
+            } else {
+                throw new IllegalArgumentException("Invalid coordinates");
+            }
+        } else if (location.isText()) {
+            // 处理Text类型
+            String[] parts = location.text().split(",");
+            if (parts.length >= 2) {
+                try {
+                    latitude = Double.parseDouble(parts[0]);
+                    longitude = Double.parseDouble(parts[1]);
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException("Invalid text coordinates", e);
+                }
+            } else {
+                throw new IllegalArgumentException("Invalid text coordinates format");
+            }
+        } else {
+            throw new IllegalArgumentException("Unsupported GeoLocation type");
         }
 
-        // coords中第一个是经度，第二个是纬度
-        double lon = coords.get(0);
-        double lat = coords.get(1);
+        try {
+            Coordinate coord = new Coordinate(longitude, latitude);
+            Point point = geometryFactory.createPoint(coord);
+            point.setSRID(4326); // WGS84
 
-        Coordinate coordinate = new Coordinate(lat, lon);
-        CoordinateArraySequence coordinateArraySequence = new CoordinateArraySequence(new Coordinate[]{coordinate}, 2);
-        Point point = new Point(coordinateArraySequence, new GeometryFactory());
-
-        try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            
             // Write SRID
             byte[] sridBytes = new byte[4];
             ByteOrderValues.putInt(point.getSRID(), sridBytes, byteOrder);
             outputStream.write(sridBytes);
+            
             // Write Geometry
             WKBWriter wkbWriter = new WKBWriter(outputDimension, byteOrder);
             wkbWriter.write(point, new OutputStreamOutStream(outputStream));
+            
             return outputStream.toByteArray();
-        } catch (IOException ioe) {
-            throw new IllegalArgumentException(ioe);
+        } catch (IOException e) {
+            throw new IllegalArgumentException("Failed to convert GeoLocation to bytes", e);
         }
     }
 }
