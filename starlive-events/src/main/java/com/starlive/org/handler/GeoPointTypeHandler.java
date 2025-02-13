@@ -2,8 +2,6 @@ package com.starlive.org.handler;
 
 import co.elastic.clients.elasticsearch._types.GeoLocation;
 import com.starlive.org.utils.GeoPointConverter;
-import com.vividsolutions.jts.geom.Point;
-import com.vividsolutions.jts.io.WKBWriter;
 import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.MappedTypes;
@@ -15,35 +13,51 @@ import java.sql.SQLException;
 
 @MappedTypes(GeoLocation.class)
 public class GeoPointTypeHandler extends BaseTypeHandler<GeoLocation> {
-
+    
     private final GeoPointConverter converter = new GeoPointConverter();
 
     @Override
-    public void setNonNullParameter(PreparedStatement ps, int i, GeoLocation parameter, JdbcType jdbcType)
+    public void setNonNullParameter(PreparedStatement ps, int i, GeoLocation parameter, JdbcType jdbcType) 
             throws SQLException {
-        byte[] wkb = converter.to(parameter);
-        // 使用MySQL的ST_GeomFromWKB函数
-        ps.setBytes(i, wkb);
-        // 或者使用下面的方式
-        // ps.setObject(i, String.format("ST_GeomFromWKB(X'%s', 4326)", 
-        //     DatatypeConverter.printHexBinary(wkb)));
+        if (parameter.isLatlon()) {
+            var latlon = parameter.latlon();
+            ps.setString(i, String.format("POINT(%f %f)", latlon.lon(), latlon.lat()));
+        } else if (parameter.isCoords()) {
+            var coords = parameter.coords();
+            ps.setString(i, String.format("POINT(%f %f)", coords.get(0), coords.get(1)));
+        } else {
+            throw new SQLException("Unsupported GeoLocation type");
+        }
     }
 
     @Override
     public GeoLocation getNullableResult(ResultSet rs, String columnName) throws SQLException {
-        byte[] bytes = rs.getBytes(columnName);
-        return converter.from(bytes);
+        String point = rs.getString(columnName);
+        return parsePoint(point);
     }
 
     @Override
     public GeoLocation getNullableResult(ResultSet rs, int columnIndex) throws SQLException {
-        byte[] bytes = rs.getBytes(columnIndex);
-        return converter.from(bytes);
+        String point = rs.getString(columnIndex);
+        return parsePoint(point);
     }
 
     @Override
     public GeoLocation getNullableResult(CallableStatement cs, int columnIndex) throws SQLException {
-        byte[] bytes = cs.getBytes(columnIndex);
-        return converter.from(bytes);
+        String point = cs.getString(columnIndex);
+        return parsePoint(point);
+    }
+    
+    private GeoLocation parsePoint(String point) {
+        if (point == null) {
+            return null;
+        }
+        // 格式：POINT(longitude latitude)
+        String[] parts = point.substring(6, point.length() - 1).trim().split(" ");
+        double longitude = Double.parseDouble(parts[0]);
+        double latitude = Double.parseDouble(parts[1]);
+        return GeoLocation.of(b -> b.latlon(l -> l
+                .lat(latitude)
+                .lon(longitude)));
     }
 }
