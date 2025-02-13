@@ -13,15 +13,20 @@ import org.apache.ibatis.annotations.*;
 */
 @Mapper
 public interface EventsMapper extends BaseMapper<Events> {
-    @Insert("INSERT INTO events (title, description, start_time, end_time, location,location_point, organizer_id, status, create_time, update_time, del_flag, poster_url) " +
-            "VALUES (#{title}, #{description}, #{startTime}, #{endTime}, #{location},#{locationPoint,typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, #{organizerId}, #{status}, NOW(), NOW(), 0, #{posterUrl})")
+    @Insert("INSERT INTO events (title, description, start_time, end_time, location, " +
+            "location_point, organizer_id, status, create_time, update_time, del_flag, poster_url) " +
+            "VALUES (#{title}, #{description}, #{startTime}, #{endTime}, #{location}, " +
+            "ST_GeomFromWKB(#{locationPoint,typeHandler=com.starlive.org.handler.GeoPointTypeHandler}), " +
+            "#{organizerId}, #{status}, NOW(), NOW(), 0, #{posterUrl})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insertEvent(Events event);
 
 
 
-    @Select("SELECT id, title, description, start_time, end_time, location, location_point, organizer_id, status, create_time, update_time " +
-            "FROM events WHERE del_flag = 0 and id=#{eventId}")
+    @Select("SELECT id, title, description, start_time, end_time, location, " +
+            "ST_AsWKB(location_point) as location_point, " +  // 修改这里
+            "organizer_id, status, create_time, update_time " +
+            "FROM events WHERE del_flag = 0 and id = #{eventId}")
     @Results({
             @Result(property = "id", column = "id"),
             @Result(property = "title", column = "title"),
