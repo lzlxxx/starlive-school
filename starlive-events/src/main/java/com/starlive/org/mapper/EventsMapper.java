@@ -24,7 +24,7 @@ public interface EventsMapper extends BaseMapper<Events> {
 
 
     @Select("SELECT id, title, description, start_time, end_time, location, " +
-            "ST_AsWKB(location_point) as location_point, " +  // 修改这里
+            "ST_AsText(location_point) as location_point, " +  
             "organizer_id, status, create_time, update_time " +
             "FROM events WHERE del_flag = 0 and id = #{eventId}")
     @Results({

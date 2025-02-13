@@ -33,7 +33,7 @@ public class GeoPointTypeHandler extends BaseTypeHandler<GeoLocation> {
                 throw new SQLException("Longitude must be between -180 and 180 degrees");
             }
             
-            ps.setString(i, String.format("POINT(%f %f)", lat, lon));
+            ps.setString(i, String.format("POINT(%f %f)", lon, lat)); // 注意：MySQL期望经度在前，纬度在后
         } else if (parameter.isCoords()) {
             throw new SQLException("Coords format is not supported");
         } else {
@@ -70,8 +70,8 @@ public class GeoPointTypeHandler extends BaseTypeHandler<GeoLocation> {
         }
 
         try {
-            double lat = Double.parseDouble(matcher.group(1));
-            double lon = Double.parseDouble(matcher.group(2));
+            double lon = Double.parseDouble(matcher.group(1)); // 第一个值是经度
+            double lat = Double.parseDouble(matcher.group(2)); // 第二个值是纬度
             
             // 验证坐标范围
             if (lat < -90 || lat > 90) {
