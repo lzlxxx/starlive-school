@@ -10,13 +10,14 @@ import com.vividsolutions.jts.io.*;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.ByteOrder;
 import java.util.Arrays;
 import java.util.List;
 
 public class GeoPointConverter {
     private static final GeometryFactory geometryFactory = new GeometryFactory();
     private static final int outputDimension = 2;
-    private static final ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    private static final int BYTE_ORDER = ByteOrderValues.BIG_ENDIAN;
 
     /**
      * Convert byte array containing SRID + WKB Geometry into GeoLocation object
@@ -93,11 +94,11 @@ public class GeoPointConverter {
             
             // Write SRID
             byte[] sridBytes = new byte[4];
-            ByteOrderValues.putInt(point.getSRID(), sridBytes, byteOrder);
+            ByteOrderValues.putInt(point.getSRID(), sridBytes, BYTE_ORDER);
             outputStream.write(sridBytes);
             
             // Write Geometry
-            WKBWriter wkbWriter = new WKBWriter(outputDimension, byteOrder);
+            WKBWriter wkbWriter = new WKBWriter(outputDimension, BYTE_ORDER);
             wkbWriter.write(point, new OutputStreamOutStream(outputStream));
             
             return outputStream.toByteArray();
