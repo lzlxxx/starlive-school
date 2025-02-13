@@ -22,13 +22,13 @@ public class EventDocument {
     private Long id;
     
     @JsonProperty("organizerId")
-    private Long organizerId;
-    
-    private String title;
+    private Long organizerId;//    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+
+
+private String title;
     
     private String description;
     
-//    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @JsonProperty("startTime")
     private Date startTime;
     
