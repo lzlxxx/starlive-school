@@ -23,14 +23,18 @@ public interface IUsersService extends IService<Users> {
 
     ExistVo exist(String phone);
 
+    UserVo register(String phone, String password) throws JsonProcessingException;
+
+    UserVo login(String phone, String password) throws JsonProcessingException;
+
 
     Users getUser(Long userId);
 
     UserVo getInfo(String phone) throws JsonProcessingException;
 
-    String changeName(String userId, String newName) throws JsonProcessingException;
+    UserVo changeName(String userId, String newName) throws JsonProcessingException;
 
-    String uploadImage(MultipartFile file,Long userId);
+    UserVo uploadImage(MultipartFile file, Long userId) throws JsonProcessingException;
 
     WorkInfoListVo workInfo(Long id) throws JsonProcessingException;
 }

@@ -1,15 +1,11 @@
 spring:
   application:
     name: starlive-chat
-  cloud:
-    nacos:
-      discovery:
-        server-addr: localhost:8848
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     #window中docker访问宿主机host.docker.internal
     #url: jdbc:mysql://host.docker.internal:3306/StarLive?allowPublicKeyRetrieval=true&useSSL=false?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
-    url: jdbc:mysql://mysql:3306/StarLive?allowPublicKeyRetrieval=true&useSSL=false?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
+    url: jdbc:mysql://192.168.56.1:3306/StarLive?allowPublicKeyRetrieval=true&useSSL=false?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
     username: root
     password: root
     type: com.zaxxer.hikari.HikariDataSource
@@ -43,7 +39,7 @@ app:
   name: starlive-chat
 # 自定义配置3
 minio:
-  endpoint: http://minio:9000
+  endpoint: http://192.168.56.1:9000
   accessKey: minioadmin
   secretKey: minioadmin
   bucketName: chat-images

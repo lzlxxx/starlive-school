@@ -18,13 +18,13 @@ public interface CommentsService extends IService<Comments> {
     public void insertComment(CommentsRequest commentsRequest);
     //删除评论或回复
     public void removeComment(String commentId,String userId);
-    //更新点赞数
-    public void updateLikeCount(String commentId,Integer num,String userId);
     //获取评论列表
     public List<CommentsResult> getComments(String videoId,int limit,int offset);
     //获取评论区评论总数
     public Integer getCommentsCount(String videoId);
     //获取回复列表
     public List<ReplyResult> getReplies(String video, String commentId, int limit, int offset);
+    //置顶评论
+    void pinComment(String commentId, String videoId, String userId);
 
 }

@@ -37,6 +37,21 @@ create  index follower_id_idx on followers(follower_id);
 create  index followed_id_idx on followers(followed_id);
 
 
+CREATE TABLE notice (
+                        id BIGINT AUTO_INCREMENT PRIMARY KEY comment '通知唯一ID',
+                        user_id BIGINT NOT NULL comment '接收通知的用户ID',
+                        actor_id BIGINT NOT NULL comment '触发通知的用户ID',
+                        type VARCHAR(32) NOT NULL comment '通知类型: FOLLOW/MUTUAL_FOLLOW',
+                        read_flag TINYINT DEFAULT 0 comment '是否已读: 0未读 1已读',
+                        create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP comment '创建时间',
+                        FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+                        FOREIGN KEY (actor_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+create index notice_user_id_idx on notice(user_id);
+create index notice_user_read_idx on notice(user_id, read_flag);
+create index notice_create_time_idx on notice(create_time);
+
+
 CREATE TABLE friends (
                          user_id BIGINT comment '用户ID',
                          friend_id BIGINT comment '好友ID',

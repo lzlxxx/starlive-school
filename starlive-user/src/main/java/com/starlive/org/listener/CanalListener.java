@@ -41,7 +41,7 @@ public class CanalListener implements InitializingBean {
     @Override
     public void afterPropertiesSet() {
         // 创建连接
-        connector = CanalConnectors.newSingleConnector(new InetSocketAddress("127.0.0.1", 11111), "example", "root", "root");
+        connector = CanalConnectors.newSingleConnector(new InetSocketAddress("192.168.56.1", 11111), "starlive-school", "root", "root");
         // 开始监听
         executorService.submit(this::startListening);
     }

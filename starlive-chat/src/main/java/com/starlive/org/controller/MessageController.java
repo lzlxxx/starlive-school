@@ -9,13 +9,13 @@ import com.starlive.org.service.impl.MessageFileStorage;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
 
+/**
+ * 
+ */
 @Slf4j
 @RestController
 @RequestMapping("/api/messages/history")
@@ -24,7 +24,7 @@ public class MessageController {
     @Autowired
     private MessageFileStorage messageFileStorage;
     /**
-     * 获取与指定用户的私聊记录
+     * 
      */
     @GetMapping("/private/{userId}/{targetUserId}")
     public WebResult getPrivateMessages(

@@ -17,10 +17,10 @@ import java.util.List;
 public interface CommentsMapper extends BaseMapper<Comments> {
     @Insert("INSERT INTO comments (" +
             "id, father_comment_id, to_user_id, video_id, from_user_id, " +
-            "comment, create_time, update_time) " +
+            "comment, create_time, update_time, likes, replies_count, status) " +
             "VALUES (" +
             "#{id}, #{fatherCommentId}, #{toUserId}, #{videoId}, #{fromUserId}, " +
-            "#{comment}, #{createTime},#{updateTime} " +
+            "#{comment}, #{createTime}, #{updateTime}, 0, 0, 'active' " +
             ")")
     public void insertComment(Comments comments);//增加一条评论或回复
     @Update("UPDATE comments SET replies_count = replies_count + 1 WHERE id = #{fatherCommentId}")
@@ -77,6 +77,8 @@ public interface CommentsMapper extends BaseMapper<Comments> {
     int getCommentsCount(@Param("videoId") String videoId);//获取评论区总数
     @Select("SELECT COUNT(*) FROM comments WHERE video_id = #{videoId} AND father_comment_id= #{commentId}")
     int getRepliesCount(@Param("videoId") String videoId,@Param("commentId") String commentId);//根据评论ID获取其回复数
+    @Delete("DELETE FROM comments WHERE video_id = #{videoId}")
+    void deleteCommentsByVideoId(@Param("videoId") Integer videoId);//删除视频的所有评论
 }
 
 

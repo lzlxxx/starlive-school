@@ -81,6 +81,11 @@ public class VideoTemplateDoc {
     @Field(type = FieldType.Text)
     private String url;
     /**
+     * 视频封面
+     */
+    @Field(type = FieldType.Text, index = false)
+    private String thumbnailPath;
+    /**
      * 视频收藏数
      */
     @Field(type = FieldType.Integer , index = false)

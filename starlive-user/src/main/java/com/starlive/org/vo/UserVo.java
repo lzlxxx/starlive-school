@@ -12,6 +12,6 @@ public class UserVo implements Serializable {
     private String ipAddress;
     private Long followedId;
     private String bio;
-
+    private String avatarUrl;
 
 }

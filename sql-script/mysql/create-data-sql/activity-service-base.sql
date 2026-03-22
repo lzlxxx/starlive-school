@@ -12,14 +12,16 @@ CREATE TABLE events (
     create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     del_flag TINYINT(1) DEFAULT 0 COMMENT '逻辑删除标志，0为未删除，1为已删除',
-    poster_url VARCHAR(255) COMMENT '活动海报'
+    poster_url VARCHAR(255) COMMENT '活动海报',
+    tags VARCHAR(255) COMMENT '活动标签，逗号分隔'
 );
 ALTER TABLE events
     DROP COLUMN location_point;
 
+
 -- 2. 添加新的列，指定SRID
 ALTER TABLE events
-    ADD COLUMN location_point POINT SRID 4326;
+    ADD COLUMN   tags VARCHAR(255) COMMENT '活动标签，逗号分隔';
 CREATE TABLE event_participants (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     event_id BIGINT NOT NULL COMMENT '活动ID',

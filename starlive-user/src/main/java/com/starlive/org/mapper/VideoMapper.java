@@ -24,15 +24,15 @@ import java.util.List;
 @Repository
 public interface VideoMapper extends BaseMapper<Video> {
 
-    @Select("select file_path, thumbnail_path,likes,tags from video where  uploader_id=#{userId}")
+    @Select("SELECT id, file_path, thumbnail_path, likes, total_collections, tags FROM video WHERE uploader_id=#{userId} ORDER BY upload_time DESC")
     @Results({
-
-            @Result(property = "file_path",column = "file_path"),
-            @Result(property = "thumbnail_path",column = "thumbnail_path"),
-            @Result(property = "likes",column = "likes"),
-            @Result(property = "tags",column = "tags")
-    }
-    )
+            @Result(property = "id", column = "id"),
+            @Result(property = "file_path", column = "file_path"),
+            @Result(property = "thumbnail_path", column = "thumbnail_path"),
+            @Result(property = "likes", column = "likes"),
+            @Result(property = "total_collections", column = "total_collections"),
+            @Result(property = "tags", column = "tags")
+    })
     List<WorkInfoVo> getWorkInfo(@Param("userId") Long userId);
 
     @Select("select COUNT(*) as video_count from video where uploader_id=#{userId}")

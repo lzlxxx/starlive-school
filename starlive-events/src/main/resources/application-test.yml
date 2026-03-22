@@ -5,7 +5,7 @@ spring:
       on-profile: test
   datasource:
     name: starLive
-    url: jdbc:mysql://mysql:3306/starLive?characterEncoding=utf8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://192.168.56.1:3306/starLive?characterEncoding=utf8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -13,14 +13,14 @@ spring:
     broker-url:
   elasticsearch:
     port: 9200
-    ip: es
+    ip: 192.168.56.1
     username: elastic
     password: bV1hfVvLspBxv4JGycY1
   data:
     redis:
-      host: redis6
+      host: 192.168.56.1
       port: 6379
-      password: starlive123
+      password: null
       timeout: 60000
       lettuce:
         pool:
@@ -42,4 +42,10 @@ mybatis:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+minio:
+  endpoint: http://192.168.56.1:9000 #ip地址
+  accessKey: minioadmin #  账号
+  secretKey: minioadmin #  密码
+  bucketName: events-cover
 

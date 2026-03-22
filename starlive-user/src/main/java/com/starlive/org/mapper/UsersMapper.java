@@ -22,9 +22,12 @@ public interface UsersMapper extends BaseMapper<Users> {
     @Select("select user_id,username,password,email,avatar_url,location,ip_address,is_test,bio,create_time,update_time,phone from users where user_id=#{userId};")
     Users selectByUserId(@Param("userId") Long userId);
 
-    @Insert("INSERT INTO users (username, location, create_time, update_time, phone) " +
-            "VALUES (#{username}, #{location, typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, NOW(), NOW(), #{phone})")
+    @Insert("INSERT INTO users (username, password, email, location, create_time, update_time, phone) " +
+            "VALUES (#{username}, #{password}, CONCAT(#{phone}, '@starlive.com'), #{location, typeHandler=com.starlive.org.handler.GeoPointTypeHandler}, NOW(), NOW(), #{phone})")
     void addUser(Users users);
+
+    @Update("UPDATE users SET password = #{password}, update_time = NOW() WHERE phone = #{phone}")
+    void updatePasswordByPhone(@Param("phone") String phone, @Param("password") String password);
     @Select("SELECT user_id, username, password, email, phone, avatar_url, location, ip_address, is_test, bio, create_time, update_time " +
             "FROM users WHERE user_id = #{userId}")
     @Results({

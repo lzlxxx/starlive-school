@@ -25,7 +25,7 @@ import static com.starlive.org.errcode.BaseErrorCode.REMOTE_SEARCH_RESULT_NULL_E
  */
 @Slf4j
 @RequiredArgsConstructor
-@Service
+// @Service  // 泛型类无法自动注入，暂时不用
 public class ElasticSearchServiceImpl<T> implements ElasticSearchService<T> {
     private final ElasticsearchTemplate elasticsearchTemplate;
     private final Class<T> entity;

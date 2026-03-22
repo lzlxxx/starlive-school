@@ -2,10 +2,7 @@ package com.starlive.org.mapper;
 
 import com.starlive.org.pojo.Video;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
-import org.apache.ibatis.annotations.Update;
+import org.apache.ibatis.annotations.*;
 
 /**
 * @author nan
@@ -22,6 +19,10 @@ public interface VideoMapper extends BaseMapper<Video> {
     public Video getVideoById(@Param("content") Integer content);
     @Update("update video set total_collections=#{totalCollections} where id=#{content}")
     public void updateTotalCollections(@Param("content") Integer content,@Param("totalCollections") Integer totalCollections);
+
+    @Update("UPDATE video SET likes = likes + #{num} WHERE id = #{id}")
+    void incrementLikes(@Param("id") Integer id, @Param("num") Integer num);
+
 
 }
 

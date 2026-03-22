@@ -39,7 +39,7 @@ public class CollectionFolder implements Serializable {
     /**
      * 收藏夹类型，video 表示仅存视频，live 表示仅存直播
      */
-    private Object folderType;
+    private String folderType;
 
     /**
      * 创建时间

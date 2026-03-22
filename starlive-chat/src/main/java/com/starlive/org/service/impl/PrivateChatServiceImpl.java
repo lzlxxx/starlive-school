@@ -1,23 +1,26 @@
 package com.starlive.org.service.impl;
 
-import com.starlive.org.entity.User;
+import com.starlive.org.entity.Notice;
+import com.starlive.org.mapper.FollowersMapper;
+import com.starlive.org.mapper.NoticeMapper;
 import com.starlive.org.model.ChatMessage;
 import com.starlive.org.service.MessageSender;
 import com.starlive.org.service.PrivateChatService;
-import com.starlive.org.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import io.netty.channel.Channel;
-import io.netty.util.AttributeKey;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
+import java.util.Date;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
+/**
+ * 
+ *
+ * @author [Your Name]
+ * @since [Version]
+ */
 @Slf4j
 @Service
 public class PrivateChatServiceImpl implements PrivateChatService {
@@ -27,6 +30,12 @@ public class PrivateChatServiceImpl implements PrivateChatService {
     
     @Autowired
     private MessageSender messageSender;
+
+    @Autowired
+    private FollowersMapper followersMapper;
+
+    @Autowired
+    private NoticeMapper noticeMapper;
     
     private final ConcurrentMap<String, Boolean> onlineUsers = new ConcurrentHashMap<>();
 
@@ -36,7 +45,27 @@ public class PrivateChatServiceImpl implements PrivateChatService {
         message.setMessageId(UUID.randomUUID().toString());
         message.setType(ChatMessage.MessageType.PRIVATE_CHAT);
 
+        Long fromUserId = Long.parseLong(message.getFromUserId());
+        Long toUserId = Long.parseLong(message.getToUserId());
+        boolean mutual = followersMapper.isFollowing(fromUserId, toUserId)
+                && followersMapper.isFollowing(toUserId, fromUserId);
+        if (!mutual) {
+            throw new IllegalArgumentException("互关后才可以发送私信");
+        }
+
         messageSender.sendToUser(message.getToUserId(), message);
+
+        Date now = new Date();
+        int touched = noticeMapper.touchUnread(toUserId, fromUserId, "PRIVATE_CHAT", now);
+        if (touched == 0) {
+            Notice notice = new Notice();
+            notice.setUserId(toUserId);
+            notice.setActorId(fromUserId);
+            notice.setType("PRIVATE_CHAT");
+            notice.setReadFlag(0);
+            notice.setCreateTime(now);
+            noticeMapper.insert(notice);
+        }
         
         log.debug("Private message sent from {} to {}", 
                 message.getFromUserId(), message.getToUserId());

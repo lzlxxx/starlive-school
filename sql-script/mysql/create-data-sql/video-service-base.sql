@@ -1,6 +1,5 @@
 -- 视频服务表
 CREATE TABLE video (
-
     id INT AUTO_INCREMENT COMMENT '视频唯一标识符',
     uploader_id INT NOT NULL COMMENT '上传者的用户ID',
     title VARCHAR(255) NOT NULL COMMENT '视频标题',
@@ -23,6 +22,30 @@ CREATE TABLE video (
 DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 COMMENT='视频信息表'
 ROW_FORMAT=DYNAMIC;
+
+--minio中视频文件
+CREATE TABLE files (
+                       id               BIGINT AUTO_INCREMENT,
+                       user_id          BIGINT NOT NULL COMMENT '上传者id',
+                       upload_id        VARCHAR(255) COMMENT '文件上传id',
+                       md5              VARCHAR(255) COMMENT '文件计算md5',
+                       url              VARCHAR(255) COMMENT '文件访问地址',
+                       bucket           VARCHAR(64) COMMENT '存储桶',
+                       object           VARCHAR(255) COMMENT 'minio中文件名',
+                       origin_file_name VARCHAR(255) COMMENT '原始文件名',
+                       size             BIGINT COMMENT '文件大小',
+                       type             VARCHAR(64) COMMENT '文件类型',
+                       chunk_size       BIGINT COMMENT '分片大小',
+                       chunk_count      INT COMMENT '分片数量',
+                       is_delete        CHAR DEFAULT '0' COMMENT '是否删除',
+                       created_time     TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                       updated_time     TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+                       PRIMARY KEY (id)
+)ENGINE=InnoDB
+DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+ROW_FORMAT=DYNAMIC
+comment='Minio中的视频文件'
+
 
 -- 视频评论表
 CREATE TABLE comments (
@@ -50,27 +73,4 @@ ROW_FORMAT=DYNAMIC;
 create index id on comments(id);
 create index father_comment_id on comments(father_comment_id);
 create index video_id on comments(video_id);
-
---minio中视频文件
-CREATE TABLE files (
-                       id               BIGINT AUTO_INCREMENT,
-                       user_id          BIGINT NOT NULL COMMENT '上传者id',
-                       upload_id        VARCHAR(255) COMMENT '文件上传id',
-                       md5              VARCHAR(255) COMMENT '文件计算md5',
-                       url              VARCHAR(255) COMMENT '文件访问地址',
-                       bucket           VARCHAR(64) COMMENT '存储桶',
-                       object           VARCHAR(255) COMMENT 'minio中文件名',
-                       origin_file_name VARCHAR(255) COMMENT '原始文件名',
-                       size             BIGINT COMMENT '文件大小',
-                       type             VARCHAR(64) COMMENT '文件类型',
-                       chunk_size       BIGINT COMMENT '分片大小',
-                       chunk_count      INT COMMENT '分片数量',
-                       is_delete        CHAR DEFAULT '0' COMMENT '是否删除',
-                       created_time     TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-                       updated_time     TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
-                       PRIMARY KEY (id)
-)ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
-ROW_FORMAT=DYNAMIC
-comment='Minio中的视频文件'
 

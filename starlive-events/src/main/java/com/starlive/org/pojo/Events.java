@@ -84,6 +84,11 @@ public class Events implements Serializable {
      */
     private String posterUrl;
 
+    /**
+     * 活动标签，逗号分隔
+     */
+    private String tags;
+
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
     public void setLocationPoint(double latitude, double longitude) {

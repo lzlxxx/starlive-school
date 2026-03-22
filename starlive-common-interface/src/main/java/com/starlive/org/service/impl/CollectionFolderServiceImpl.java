@@ -1,6 +1,11 @@
 package com.starlive.org.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.starlive.org.mapper.CollectionMapper;
+import com.starlive.org.mapper.VideoMapper;
+import com.starlive.org.pojo.Collection;
+import com.starlive.org.pojo.Video;
 import com.starlive.org.vo.CollectionFolderInfo;
 
 import com.starlive.org.pojo.CollectionFolder;
@@ -22,6 +27,11 @@ public class CollectionFolderServiceImpl extends ServiceImpl<CollectionFolderMap
     implements CollectionFolderService {
     @Autowired
     private CollectionFolderMapper collectionFolderMapper;
+    @Autowired
+    private CollectionMapper collectionMapper;
+    @Autowired
+    private VideoMapper videoMapper;
+
     @Override
     public List<CollectionFolderInfo> getCollectionFolderList(Long userId) {
         //根据用户id从数据库中查询收藏夹列表
@@ -30,6 +40,34 @@ public class CollectionFolderServiceImpl extends ServiceImpl<CollectionFolderMap
           return null;
         }
         return collectionFolderList;
+    }
+
+    @Override
+    public Object getCollectionDetail(Long folderId, Integer pageNum) {
+        int pageSize = 10;
+        int offset = (pageNum - 1) * pageSize;
+
+        // 查询收藏记录
+        QueryWrapper<Collection> wrapper = new QueryWrapper<>();
+        wrapper.eq("folder_id", folderId)
+               .eq("content_type", "video")
+               .orderByDesc("create_time")
+               .last("LIMIT " + offset + ", " + pageSize);
+
+        List<Collection> collections = collectionMapper.selectList(wrapper);
+
+        if (collections.isEmpty()) {
+            return new java.util.ArrayList<>();
+        }
+
+        // 批量查询视频信息
+        List<Long> videoIds = collections.stream()
+                .map(Collection::getContentId)
+                .collect(java.util.stream.Collectors.toList());
+
+        List<Video> videos = videoMapper.selectBatchIds(videoIds);
+
+        return videos;
     }
 }
 

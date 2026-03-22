@@ -15,5 +15,7 @@ import java.util.List;
 public interface CollectionFolderService extends IService<CollectionFolder> {
     public List<CollectionFolderInfo> getCollectionFolderList(Long userId);
 
+    Object getCollectionDetail(Long folderId, Integer pageNum);
+
 
 }

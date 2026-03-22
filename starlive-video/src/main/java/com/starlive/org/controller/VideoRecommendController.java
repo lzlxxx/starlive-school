@@ -29,5 +29,16 @@ public class VideoRecommendController {
         return WebResultUtil.success(videoRecommendService.getVideoFromRecommend(requestParam));
     }
 
+    @GetMapping("/star-live/video/recommend")
+    public WebResult<List<VideoTemplateRespDTO>> getRecommendByVideoId(@RequestParam("videoId") Integer videoId) {
+        return WebResultUtil.success(videoRecommendService.getRecommendByVideoId(videoId));
+    }
+
+    @GetMapping("/star-live/video/list")
+    public WebResult<List<VideoTemplateRespDTO>> getVideoList(
+            @RequestParam(required = false) Long lastId,
+            @RequestParam(required = false) Long lastTime) {
+        return WebResultUtil.success(videoRecommendService.getVideoList(lastId, lastTime));
+    }
 
 }

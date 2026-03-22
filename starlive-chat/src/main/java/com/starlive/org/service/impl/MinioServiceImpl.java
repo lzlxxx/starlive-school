@@ -69,7 +69,12 @@ public String generatePrivateChatImagePath(String senderId, String receiverId, S
     List<String> sortedIds = Arrays.asList(senderId, receiverId);
     Collections.sort(sortedIds);
     //精确到天
-    Date parsedDate = DateUtil.parse(timestamp, "yyyy-MM-dd HH:mm:ss");
+    Date parsedDate;
+    try {
+        parsedDate = DateUtil.parse(timestamp, "yyyy-MM-dd HH:mm:ss");
+    } catch (Exception e) {
+        parsedDate = new Date();
+    }
     String formattedDate = DateUtil.format(parsedDate, "yyyy-MM-dd");
 
     //生成文件夹路径（按用户ID排序）
@@ -84,7 +89,12 @@ public String generatePrivateChatImagePath(String senderId, String receiverId, S
 public String generateActivityChatImagePath(String activityId, String timestamp) {
 
     //精确到天
-    Date parsedDate = DateUtil.parse(timestamp, "yyyy-MM-dd HH:mm:ss");
+    Date parsedDate;
+    try {
+        parsedDate = DateUtil.parse(timestamp, "yyyy-MM-dd HH:mm:ss");
+    } catch (Exception e) {
+        parsedDate = new Date();
+    }
     String formattedDate = DateUtil.format(parsedDate, "yyyy-MM-dd");
 
     // 生成唯一文件名

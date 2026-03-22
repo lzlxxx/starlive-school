@@ -19,6 +19,8 @@ import com.starlive.org.service.IFilesService;
 import com.starlive.org.util.MinioUtil;
 import com.starlive.org.util.RedisUtil;
 import com.starlive.org.util.StringUtil;
+import com.starlive.org.util.VideoThumbnailUtil;
+import io.minio.MinioClient;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -44,9 +46,24 @@ public class FilesServiceImp implements IFilesService {
     @Resource
     private IFileUploadMapper fileUploadMapper;
 
+    @Resource
+    private VideoThumbnailUtil videoThumbnailUtil;
+
+    @Resource
+    private MinioClient minioClient;
+
     @Override
     public WebResult initMultipartUpload(FileUploadInfo fileUploadInfo) {
-        //1.从缓存中拿出已经初始化过的文件信息
+        // 1. 先查数据库，实现秒传
+        Files existFile = fileUploadMapper.selectByMd5(fileUploadInfo.getMd5());
+        if (existFile != null) {
+            log.info("文件已存在，秒传成功: {}", fileUploadInfo.getMd5());
+            UrlVo quickUploadVo = new UrlVo();
+            quickUploadVo.setUploadId("quick_upload");
+            quickUploadVo.setUrls(null); // 秒传不需要 URL
+            return WebResultUtil.success(quickUploadVo);
+        }
+        // 2. 从缓存中拿出已经初始化过的文件信息
         Object jsonData =  redisUtil.get(fileUploadInfo.getMd5());
         String jsonString = JSON.toJSONString(jsonData);
         FileUploadInfo fileUploadInfoCache = JSONObject.parseObject(jsonString, FileUploadInfo.class);
@@ -123,9 +140,27 @@ public class FilesServiceImp implements IFilesService {
             files.setUrl(minioUrl);
             files.setBucket(minioConfigInfo.getBucket());
             files.setOriginFileName(fileUploadInfoCache.getFileName());
+            files.setType(fileUploadInfoCache.getContentType());
             files.setIsDelete("0");
             //6. 将合并后的信息存入数据库
             fileUploadMapper.insertFile(files);
+
+            //7. 生成视频封面
+            try {
+                String coverObject = "cover_" + fileUploadInfoCache.getMd5() + ".jpg";
+                String coverUrl = videoThumbnailUtil.generateAndUploadThumbnail(
+                    minioClient,
+                    minioConfigInfo.getBucket(),
+                    fileUploadInfoCache.getObject(),
+                    minioConfigInfo.getCoverBucket(),
+                    coverObject,
+                    minioConfigInfo.getEndpoint()
+                );
+                log.info("视频封面生成: {}", coverUrl);
+            } catch (Exception e) {
+                log.error("生成封面失败，但不影响视频上传", e);
+            }
+
             return WebResultUtil.success("文件合并成功！");
         }
         return WebResultUtil.failure(BaseErrorCode.REMOTE_ERROR.code(), "文件合并失败");

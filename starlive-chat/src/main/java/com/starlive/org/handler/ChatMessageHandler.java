@@ -116,6 +116,11 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
             log.warn("Connect message missing user ID");
             return;
         }
+
+        channel.attr(USER_ID_KEY).set(message.getFromUserId());
+        if (message.getFromUserName() != null) {
+            channel.attr(FORM_USER_NAME_KEY).set(message.getFromUserName());
+        }
         if (message.getActivityId() != null) {
             // 活动聊天
             channel.attr(CHAT_TYPE_KEY).set("ACTIVITY");
@@ -147,7 +152,33 @@ public class ChatMessageHandler extends SimpleChannelInboundHandler<TextWebSocke
         log.debug("Sending private message from {} to {}",
                 message.getFromUserId(), message.getToUserId());
 
-        privateChatService.sendMessage(message);
+        try {
+            privateChatService.sendMessage(message);
+        } catch (IllegalArgumentException e) {
+            log.warn("Private chat rejected: {}", e.getMessage());
+            if (message.getFromUserId() != null) {
+                messageSender.sendToUser(message.getFromUserId(), ChatMessage.builder()
+                        .type(ChatMessage.MessageType.SYSTEM)
+                        .fromUserId("0")
+                        .toUserId(message.getFromUserId())
+                        .content(e.getMessage())
+                        .timestamp(LocalDateTime.now().format(DATE_TIME_FORMATTER))
+                        .messageId("sys_" + System.currentTimeMillis())
+                        .build());
+            }
+        } catch (Exception e) {
+            log.error("Error sending private message", e);
+            if (message.getFromUserId() != null) {
+                messageSender.sendToUser(message.getFromUserId(), ChatMessage.builder()
+                        .type(ChatMessage.MessageType.SYSTEM)
+                        .fromUserId("0")
+                        .toUserId(message.getFromUserId())
+                        .content("私信发送失败")
+                        .timestamp(LocalDateTime.now().format(DATE_TIME_FORMATTER))
+                        .messageId("sys_" + System.currentTimeMillis())
+                        .build());
+            }
+        }
     }
 
     public void handleRoomChat(ChatMessage message) {

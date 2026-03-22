@@ -88,7 +88,7 @@ redisTemplate.expire(key, timeout, unit);
     public void rpushAllWithExpiry(String key, List<?> values, long timeout) {
         try {
             redisTemplate.opsForList().rightPushAll(key, values);
-            redisTemplate.expire(key, timeout, TimeUnit.SECONDS);
+            redisTemplate.expire(key, timeout, TimeUnit.MINUTES);
         } catch (Exception e) {
             e.printStackTrace();
 
@@ -111,12 +111,34 @@ redisTemplate.expire(key, timeout, unit);
         }
     }
 
+    public boolean sAdd(String key, Object... values) {
+        try {
+            redisTemplate.opsForSet().add(key, values);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public Set<Object> smembers(String key) {
         return redisTemplate.opsForSet().members(key);
     }
 
     public boolean srem(String key, Object value) {
         return redisTemplate.opsForSet().remove(key, value) > 0;
+    }
+
+    public boolean sRemove(String key, Object... values) {
+        return redisTemplate.opsForSet().remove(key, values) > 0;
+    }
+
+    public boolean sIsMember(String key, Object value) {
+        return Boolean.TRUE.equals(redisTemplate.opsForSet().isMember(key, value));
+    }
+
+    public long decrement(String key, long delta) {
+        return redisTemplate.opsForValue().decrement(key, delta);
     }
 
     // Hash类型操作
@@ -244,4 +266,7 @@ redisTemplate.expire(key, timeout, unit);
         executorService.shutdown();
     }
 
+    public void del(String replyKey) {
+        redisTemplate.delete(replyKey);
+    }
 }

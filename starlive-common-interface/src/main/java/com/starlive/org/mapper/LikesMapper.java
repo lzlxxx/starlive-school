@@ -21,6 +21,8 @@ public interface LikesMapper extends BaseMapper<Likes> {
     public void deleteLikes(@Param("userId") Long userId,@Param("contentId") Long contentId);
     @Insert("insert into likes(user_id,content_id,status,create_time) values(#{userId},#{contentId},#{status},#{createTime})")
     public void insertLikes(@Param("userId") Long userId,@Param("contentId") Long contentId,@Param("status") Integer status,@Param("createTime") Date createTime);
+    @Delete("delete from likes where content_id = #{videoId}")
+    public void deleteByVideoId(@Param("videoId") Integer videoId);//删除视频的所有点赞
 }
 
 

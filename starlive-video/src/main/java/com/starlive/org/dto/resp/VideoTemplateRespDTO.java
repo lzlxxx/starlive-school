@@ -40,6 +40,11 @@ public class VideoTemplateRespDTO {
     @Schema(description = "视频地址")
     private String url;
     /**
+     * 视频封面
+     */
+    @Schema(description = "视频封面")
+    private String thumbnailPath;
+    /**
      * 视频标签
      */
     @Schema(description = "视频标签")
@@ -49,5 +54,10 @@ public class VideoTemplateRespDTO {
      */
     @Schema(description = "视频状态")
     private Integer status;
+    /**
+     * 上传时间戳（用于游标）
+     */
+    @Schema(description = "上传时间戳")
+    private Long uploadTimeStamp;
 
 }

@@ -7,6 +7,7 @@ import com.starlive.org.mapper.VideoMapper;
 import com.starlive.org.util.RedisUtil;
 import com.starlive.org.vo.ExistVo;
 import com.starlive.org.vo.UserVo;
+import com.starlive.org.exception.ServiceException;
 import com.starlive.org.entity.Followers;
 import com.starlive.org.entity.GeoPoint;
 import com.starlive.org.entity.Users;
@@ -21,7 +22,9 @@ import io.minio.errors.MinioException;
 import io.minio.http.Method;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.util.StringUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.InputStream;
@@ -30,6 +33,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 
 /**
@@ -61,238 +67,233 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
     @Value("${minio.bucketName}")
     private String bucketName;
 
+    @Value("${minio.endpoint}")
+    private String minioEndpoint;
+
+    private String normalizeMinioUrl(String url) {
+        if (!StringUtils.hasText(url)) {
+            return url;
+        }
+        if (!StringUtils.hasText(minioEndpoint)) {
+            return url;
+        }
+
+        String trimmedEndpoint = minioEndpoint.endsWith("/") ? minioEndpoint.substring(0, minioEndpoint.length() - 1) : minioEndpoint;
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            if (url.startsWith("/")) {
+                return trimmedEndpoint + url;
+            }
+            return trimmedEndpoint + "/" + url;
+        }
+
+        int schemeIdx = url.indexOf("://");
+        int firstSlash = schemeIdx >= 0 ? url.indexOf('/', schemeIdx + 3) : -1;
+        if (firstSlash < 0) {
+            return url;
+        }
+        String pathAndQuery = url.substring(firstSlash);
+        return trimmedEndpoint + pathAndQuery;
+    }
+
     @Override
     public ExistVo exist(String phone) {
 
-        //0：用户不存在，1：用户存在，4：服务繁忙，请稍等
-        int phoneExist = 0;
-
+        // 0：用户不存在，1：用户存在
         String cacheKey = "user:" + phone;
-        //1.从缓存获取手机号是否存在
         Integer cacheValue = (Integer) redisUtil.get(cacheKey);
-        if (cacheValue != null && cacheValue == 1) {
+        if (cacheValue != null) {
             return new ExistVo(cacheValue);
-        }else {
-            //  2.防止缓存击穿，尝试获取分布式锁
-            String lockKey = "lock:" + phone;
-            String lockValue = UUID.randomUUID().toString();
-            Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey,lockValue,10,TimeUnit.MINUTES); // 10秒锁定
+        }
 
-            try {
-                if (Boolean.TRUE.equals(isLockAcquired)) {
-                    // 3.再次检查缓存，双重检查，防止多个线程等待锁之后重复查询数据库
-                    cacheValue = (Integer) redisUtil.get(cacheKey);
-                    if (cacheValue != null && cacheValue != 0) {
-                        return new ExistVo(cacheValue);
-                    }
-                    //4.从数据库查询
-                    Users u = baseMapper.selectByPhone(phone);
-                    if (u != null) {
-                        phoneExist = 1;
-                        //  5.将结果写入缓存，并设置缓存时间
-                        redisUtil.set(cacheKey, phoneExist, 60, TimeUnit.MINUTES);
-                    }else {
-                        //6.用户不存在，创建用户
-                        Users user = new Users();
-                        user.setPhone(phone);
-                        String name="用户"+random.nextInt(1000);
-                        user.setUsername(name);
-                        double longitude = 116.4074; // 示例经度
-                        double latitude = 39.9042;    // 示例纬度
+        Users u = baseMapper.selectByPhone(phone);
+        int phoneExist = (u != null) ? 1 : 0;
+        redisUtil.set(cacheKey, phoneExist, 60, TimeUnit.MINUTES);
+        return new ExistVo(phoneExist);
+    }
 
-                        GeoPoint geoPoint = new GeoPoint(longitude, latitude);
-                        user.setLocation(geoPoint);
-                        baseMapper.addUser(user);
-                        u=baseMapper.selectByPhone(phone);
-                        Followers followers = new Followers();
-                        followers.setFollowerId(u.getUserId());
-                        followers.setFollowedId(u.getUserId());
-                        followersMapper.insertFollowers(followers);
-                        phoneExist = 1;
-                        redisUtil.set(cacheKey, phoneExist, Time, TimeUnit.MINUTES);
-                    }
-                    return new ExistVo(phoneExist);
-                } else {
-                    //  7.如果获取锁失败，短暂休眠后重试从缓存获取
-                    for (int i = 0; i < 5; i++) {
-                        Thread.sleep(100);
-                        cacheValue = (Integer) redisUtil.get(cacheKey);
-                        if (cacheValue != null && cacheValue == 1) {
-                            return new ExistVo(cacheValue);
-                        }
-                    }
-                    return new ExistVo(4);
-                }
-            }catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            } finally {
-                //8.释放锁，使用 Lua 脚本保证原子性
-                // Lua 脚本
-                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
-                        "return redis.call('del', KEYS[1]) " +
-                        "else return 0 end";
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public UserVo register(String phone, String password) throws JsonProcessingException {
+        if (phone == null || phone.trim().isEmpty()) {
+            throw new ServiceException("手机号不能为空");
+        }
+        if (password == null || password.trim().isEmpty()) {
+            throw new ServiceException("密码不能为空");
+        }
 
-                // 执行 Lua 脚本
-                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
+        Users existing = baseMapper.selectByPhone(phone);
+        String hashed = sha256Hex(password);
+
+        if (existing != null) {
+            // 兼容历史：曾经自动注册过但未设置密码
+            if (existing.getPassword() == null || existing.getPassword().trim().isEmpty()) {
+                baseMapper.updatePasswordByPhone(phone, hashed);
+            } else {
+                throw new ServiceException("手机号已注册");
             }
-            return new ExistVo(phoneExist);
+        } else {
+            Users user = new Users();
+            user.setPhone(phone);
+            user.setPassword(hashed);
+            user.setUsername("用户" + random.nextInt(1000));
+            user.setLocation(new GeoPoint(116.4074, 39.9042));
+            baseMapper.addUser(user);
+
+            Users u = baseMapper.selectByPhone(phone);
+            Followers followers = new Followers();
+            followers.setFollowerId(u.getUserId());
+            followers.setFollowedId(u.getUserId());
+            followersMapper.insertFollowers(followers);
+        }
+
+        redisUtil.delete("user:" + phone);
+        redisUtil.delete("userinfo:" + phone);
+        return getInfo(phone);
+    }
+
+    @Override
+    public UserVo login(String phone, String password) throws JsonProcessingException {
+        if (phone == null || phone.trim().isEmpty()) {
+            throw new ServiceException("手机号不能为空");
+        }
+        if (password == null || password.trim().isEmpty()) {
+            throw new ServiceException("密码不能为空");
+        }
+
+        Users u = baseMapper.selectByPhone(phone);
+        if (u == null) {
+            throw new ServiceException("手机号未注册");
+        }
+        if (u.getPassword() == null || u.getPassword().trim().isEmpty()) {
+            throw new ServiceException("该账号未设置密码，请先注册设置密码");
+        }
+
+        String hashed = sha256Hex(password);
+        if (!hashed.equals(u.getPassword())) {
+            throw new ServiceException("密码错误");
+        }
+
+        return getInfo(phone);
+    }
+
+    private static String sha256Hex(String input) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] digest = md.digest(input.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder(digest.length * 2);
+            for (byte b : digest) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 not available", e);
         }
     }
 
     @Override
     public Users getUser(Long userId) {
-        return baseMapper.getUser(userId);
+        Users user = baseMapper.getUser(userId);
+        if (user != null) {
+            user.setAvatarUrl(normalizeMinioUrl(user.getAvatarUrl()));
+        }
+        return user;
     }
 
     @Override
     public UserVo getInfo(String phone) throws JsonProcessingException {
-
         String cacheKey = "userinfo:" + phone;
         ObjectMapper objectMapper = new ObjectMapper();
-        UserVo userVo=null;
-        //1.从缓存获取
+
         String userVoJson = (String) redisUtil.get(cacheKey);
-        if(userVoJson != null) {
-            userVo = objectMapper.readValue(userVoJson, UserVo.class);
-            if (userVo != null) {
-                return userVo;
+        if (userVoJson != null) {
+            UserVo cached = objectMapper.readValue(userVoJson, UserVo.class);
+            if (cached != null) {
+                cached.setAvatarUrl(normalizeMinioUrl(cached.getAvatarUrl()));
             }
-        }else {
-            //  2.防止缓存击穿，尝试获取分布式锁
-            String lockKey = "lockinfo:" + phone;
-            String lockValue=UUID.randomUUID().toString();
-            try {
-                Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 10, TimeUnit.SECONDS);
-                if (Boolean.TRUE.equals(isLockAcquired)) {
-                    userVoJson= (String) redisUtil.get(cacheKey);
-                    if(userVoJson != null) {
-                        userVo = objectMapper.readValue(userVoJson, UserVo.class);
-                        if (userVo != null) {
-                            return userVo;
-                        }
-                    }
-
-                    //3.从数据库获取
-                    Users u=baseMapper.selectByPhone(phone);
-                    if(u!=null) {
-                        Long id=u.getUserId();
-                        Followers followers=followersMapper.selectFollowers(id);
-                        if(followers != null) {
-                            userVo = new UserVo();
-                            userVo.setUserName(u.getUsername());
-                            userVo.setUserId(u.getUserId());
-                            userVo.setFollowedId(followers.getFollowerId());
-                            userVo.setBio(u.getBio());
-                            userVoJson = objectMapper.writeValueAsString(userVo);
-                            redisUtil.set(cacheKey, userVoJson, Time, TimeUnit.MINUTES);
-                        }
-                        else return null;
-
-                    }
-
-                }else {
-                    for(int i=0;i<5;i++){
-                        Thread.sleep(100);
-                        userVoJson= (String) redisUtil.get(cacheKey);
-                        if(userVoJson == null) {
-                            return null;
-                        }
-                        userVo=objectMapper.readValue(userVoJson, UserVo.class);
-                        if (userVo != null) {
-                            return userVo;
-                        }
-                    }
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
-            } finally {
-                // Lua 脚本
-                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
-                        "return redis.call('del', KEYS[1]) " +
-                        "else return 0 end";
-                // 执行 Lua 脚本
-                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
-            }
+            return cached;
         }
+
+        Users u = baseMapper.selectByPhone(phone);
+        if (u == null) return null;
+
+        UserVo userVo = new UserVo();
+        userVo.setUserName(u.getUsername());
+        userVo.setUserId(u.getUserId());
+        userVo.setBio(u.getBio());
+        userVo.setAvatarUrl(normalizeMinioUrl(u.getAvatarUrl()));
+
+        userVoJson = objectMapper.writeValueAsString(userVo);
+        redisUtil.set(cacheKey, userVoJson, Time, TimeUnit.MINUTES);
+
         return userVo;
     }
 
     @Override
-    public String changeName(String userId, String newName) throws JsonProcessingException {
-        ObjectMapper objectMapper = new ObjectMapper();
+    @Transactional(rollbackFor = Exception.class)
+    public UserVo changeName(String userId, String newName) throws JsonProcessingException {
         Long id = Long.parseLong(userId);
 
-        // 1.查询用户
         Users user = baseMapper.selectByUserId(id);
-        if (user == null) {
-            return "400"; // 用户不存在，直接返回
-        }
+        if (user == null) return null;
 
-        // 2.更新用户名
         baseMapper.updateUserName(newName, id);
-
-        // 通过新名字查询用户
         user = baseMapper.selectByUserId(id);
-        if (user == null) {
-            return "400"; // 更新失败或用户未找到，直接返回
-        }
+        if (user == null) return null;
 
-        // 查询关注者
-        Followers followers = followersMapper.selectFollowers(id);
         UserVo userVo = new UserVo();
-        if (followers == null) {
-            userVo.setFollowedId(0L); ; // 没有找到关注信息，返回0ID
-        }
-
-        // 构造 UserVo 并缓存到 Redis
-
-        userVo.setFollowedId(followers.getFollowerId());
         userVo.setBio(user.getBio());
         userVo.setUserName(user.getUsername());
         userVo.setUserId(user.getUserId());
+        userVo.setAvatarUrl(normalizeMinioUrl(user.getAvatarUrl()));
 
         String cacheKey = "userinfo:" + user.getPhone();
-        String userVoJson = objectMapper.writeValueAsString(userVo);
-        redisUtil.set(cacheKey, userVoJson, Time, TimeUnit.MINUTES);
+        redisUtil.delete(cacheKey);
 
-        return "200";
+        return userVo;
     }
 
 
 
 
     @Override
-    public String uploadImage(MultipartFile file,Long userId) {
+    public UserVo uploadImage(MultipartFile file, Long userId) throws JsonProcessingException {
         try {
-
-            if("image/png".equals(file.getContentType())||"image/jpeg".equals(file.getContentType())||"image/jpg".equals(file.getContentType())){
-                // 1.生成唯一文件名
-                String dateDir = DateUtil.format(new Date(), "yyyyMMdd");
-                String uFileName = dateDir+"/"+UUID.randomUUID().toString().replace("-", "") + "_" + file.getOriginalFilename();
-
-                // 2.获取文件流和文件大小
-                InputStream inputStream = file.getInputStream();
-                long fileSize = file.getSize();
-
-                // 3.上传文件到 MinIO
-                minioClient.putObject(
-                        PutObjectArgs.builder()
-                                .bucket(bucketName)
-                                .object(uFileName)
-                                .stream(inputStream, fileSize, -1)
-                                .contentType(file.getContentType()) // 设置文件内容类型
-                                .build()
-                );
-
-                String url=getObjectURL(bucketName,uFileName);
-                baseMapper.updateUserUrl(userId,url);
-                // 返回文件的 URL
-                return url;
-            }else {
-                return "400";
+            if(!"image/png".equals(file.getContentType()) &&
+               !"image/jpeg".equals(file.getContentType()) &&
+               !"image/jpg".equals(file.getContentType())) {
+                return null;
             }
+
+            String suffix = file.getOriginalFilename().substring(file.getOriginalFilename().lastIndexOf("."));
+            String uFileName = "user_" + userId + suffix;
+
+            InputStream inputStream = file.getInputStream();
+            long fileSize = file.getSize();
+
+            minioClient.putObject(
+                    PutObjectArgs.builder()
+                            .bucket(bucketName)
+                            .object(uFileName)
+                            .stream(inputStream, fileSize, -1)
+                            .contentType(file.getContentType())
+                            .build()
+            );
+
+            String url = String.format("%s/%s/%s?t=%d", minioEndpoint, bucketName, uFileName, System.currentTimeMillis());
+            baseMapper.updateUserUrl(userId, url);
+
+            Users user = baseMapper.selectByUserId(userId);
+            if (user == null) return null;
+
+            redisUtil.delete("userinfo:" + user.getPhone());
+
+            UserVo userVo = new UserVo();
+            userVo.setUserName(user.getUsername());
+            userVo.setUserId(user.getUserId());
+            userVo.setBio(user.getBio());
+            userVo.setAvatarUrl(url);
+
+            return userVo;
 
         } catch (MinioException e) {
             throw new RuntimeException("上传文件到 MinIO 失败: " + e.getMessage());
@@ -317,47 +318,40 @@ public class UsersServiceImpl extends ServiceImpl<UsersMapper, Users> implements
     public WorkInfoListVo workInfo(Long id) throws JsonProcessingException {
         String cacheKey = "workInfo:" + id;
         ObjectMapper objectMapper = new ObjectMapper();
-        String workInfoJson = (String) redisUtil.get(cacheKey);
-        if (workInfoJson == null) {
-            String lockKey = "workInfo:" + id;
-            String lockValue =UUID.randomUUID().toString();
-            Boolean isLockAcquired = redisUtil.setIfAbsent(lockKey, lockValue, 5, TimeUnit.SECONDS);
-            try{
-                //1.防止缓存击穿，尝试获取分布式锁
-                if(Boolean.TRUE.equals(isLockAcquired)) {
-                    WorkInfoListVo workInfoListVo = new WorkInfoListVo();
-                    workInfoListVo.setWorknum(videoMapper.getVideoCount(id));
-                    workInfoListVo.setWorkInfoList(videoMapper.getWorkInfo(id));
-                    workInfoJson=objectMapper.writeValueAsString(workInfoListVo);
-                    //2.设置60秒过期，保证数据一致
-                    redisUtil.set(cacheKey, workInfoJson, Time, TimeUnit.SECONDS);
-                    return workInfoListVo;
 
-                }else {
-                    for(int i=0;i<5;i++){
-                        Thread.sleep(100);
-                        workInfoJson=(String) redisUtil.get(cacheKey);
-                        if (workInfoJson != null) {
-                            return objectMapper.readValue(workInfoJson, WorkInfoListVo.class);
-                        }
-                        return null;
+        String workInfoJson = (String) redisUtil.get(cacheKey);
+        if (workInfoJson != null) {
+            WorkInfoListVo cached = objectMapper.readValue(workInfoJson, WorkInfoListVo.class);
+            if (cached != null && cached.getWorkInfoList() != null) {
+                for (WorkInfoVo vo : cached.getWorkInfoList()) {
+                    if (vo == null) {
+                        continue;
                     }
+                    vo.setFile_path(normalizeMinioUrl(vo.getFile_path()));
+                    vo.setThumbnail_path(normalizeMinioUrl(vo.getThumbnail_path()));
                 }
-            }catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
-            } finally {
-                // Lua 脚本
-                String luaScript = "if redis.call('get', KEYS[1]) == ARGV[1] then " +
-                        "return redis.call('del', KEYS[1]) " +
-                        "else return 0 end";
-                // 执行 Lua 脚本
-                redisUtil.executeLuaScript(luaScript,lockKey,lockValue);
+            }
+            return cached;
+        }
+
+        WorkInfoListVo workInfoListVo = new WorkInfoListVo();
+        workInfoListVo.setWorknum(videoMapper.getVideoCount(id));
+        workInfoListVo.setWorkInfoList(videoMapper.getWorkInfo(id));
+
+        if (workInfoListVo.getWorkInfoList() != null) {
+            for (WorkInfoVo vo : workInfoListVo.getWorkInfoList()) {
+                if (vo == null) {
+                    continue;
+                }
+                vo.setFile_path(normalizeMinioUrl(vo.getFile_path()));
+                vo.setThumbnail_path(normalizeMinioUrl(vo.getThumbnail_path()));
             }
         }
 
-        return objectMapper.readValue(workInfoJson, WorkInfoListVo.class);
+        workInfoJson = objectMapper.writeValueAsString(workInfoListVo);
+        redisUtil.set(cacheKey, workInfoJson, Time, TimeUnit.MINUTES);
+
+        return workInfoListVo;
     }
 
 }

@@ -9,6 +9,7 @@ import com.starlive.org.dto.EventRewardDto;
 import com.starlive.org.elasticrepository.EventDocumentRepository;
 import com.starlive.org.errcode.BaseErrorCode;
 import com.starlive.org.exception.ServiceException;
+import com.starlive.org.config.MinioConfigInfo;
 import com.starlive.org.mapper.*;
 import com.starlive.org.pojo.*;
 import com.starlive.org.service.EventsService;
@@ -27,10 +28,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -48,6 +51,9 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
 
     @Autowired
     private EventsMapper eventMapper;
+
+    @Autowired
+    private EventParticipantsMapper eventParticipantsMapper;
 
     @Autowired
     private EventOrganizersMapper eventOrganizerMapper;
@@ -68,6 +74,49 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
 
     @Autowired
     private RedisUtil redisUtil;
+
+    @Autowired
+    private MinioConfigInfo minioConfigInfo;
+
+    private String normalizeMinioUrl(String url) {
+        if (!StringUtils.hasText(url)) {
+            return url;
+        }
+        String endpoint = minioConfigInfo == null ? null : minioConfigInfo.getEndpoint();
+        if (!StringUtils.hasText(endpoint)) {
+            return url;
+        }
+
+        String trimmedEndpoint = endpoint.endsWith("/") ? endpoint.substring(0, endpoint.length() - 1) : endpoint;
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            if (url.startsWith("/")) {
+                return trimmedEndpoint + url;
+            }
+            return trimmedEndpoint + "/" + url;
+        }
+
+        int schemeIdx = url.indexOf("://");
+        int firstSlash = schemeIdx >= 0 ? url.indexOf('/', schemeIdx + 3) : -1;
+        if (firstSlash < 0) {
+            return url;
+        }
+        String pathAndQuery = url.substring(firstSlash);
+        return trimmedEndpoint + pathAndQuery;
+    }
+
+    private void normalizePosterUrl(Events e) {
+        if (e == null) {
+            return;
+        }
+        e.setPosterUrl(normalizeMinioUrl(e.getPosterUrl()));
+    }
+
+    private void normalizePosterUrl(EventDocument d) {
+        if (d == null) {
+            return;
+        }
+        d.setPosterUrl(normalizeMinioUrl(d.getPosterUrl()));
+    }
 
 
     // 创建活动
@@ -102,7 +151,10 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
     private Events createEventEntity(EventRequest eventDto) {
         Events event = new Events();
         BeanUtils.copyProperties(eventDto, event);
-        event.setStatus("draft");
+        // 如果前端没有传状态，默认为 published（即将开始）
+        if (event.getStatus() == null || event.getStatus().toString().isEmpty()) {
+            event.setStatus("published");
+        }
         return event;
     }
 
@@ -205,10 +257,22 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.asc("id")));
             //2. 如果关键字为空，则分页返回所有活动
             if(keyword==null||keyword.isEmpty()){
-                return eventDocumentRepository.findAllWithPagination(pageable);
+                Page<EventDocument> p = eventDocumentRepository.findAllWithPagination(pageable);
+                if (p != null && p.getContent() != null) {
+                    for (EventDocument d : p.getContent()) {
+                        normalizePosterUrl(d);
+                    }
+                }
+                return p;
             }
             //3. 如果关键字不为空，则根据关键字分页返回活动
-            return eventDocumentRepository.findEvent(keyword,pageable);
+            Page<EventDocument> p = eventDocumentRepository.findEvent(keyword,pageable);
+            if (p != null && p.getContent() != null) {
+                for (EventDocument d : p.getContent()) {
+                    normalizePosterUrl(d);
+                }
+            }
+            return p;
         } catch (Exception e) {
             log.error("根据关键字获取活动失败", e);
             return null;
@@ -226,6 +290,11 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
             log.info("--------"+ListEventsJson);
             eventsList=objectMapper.readValue(ListEventsJson,new TypeReference<List<EventDocument>>(){});
             log.info("8888");
+            if (eventsList != null) {
+                for (EventDocument d : eventsList) {
+                    normalizePosterUrl(d);
+                }
+            }
             if(eventsList.isEmpty()){
                 Page<EventDocument> page1=new PageImpl<>(eventsList,PageRequest.of(page, size), eventsList.size());
                 log.info("88888"+page1.toString());
@@ -240,6 +309,11 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                     ListEventsJson= (String) redisUtil.get(cacheKey);
                     if(ListEventsJson!=null){
                         eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<EventDocument>>() {});
+                        if (eventsList != null) {
+                            for (EventDocument d : eventsList) {
+                                normalizePosterUrl(d);
+                            }
+                        }
                         if(!eventsList.isEmpty()){
                             return new PageImpl<>(eventsList, PageRequest.of(page, size), eventsList.size());
                         }
@@ -247,6 +321,11 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                         //从es获取
                         Pageable pageRequest = PageRequest.of(page, size);
                         eventsList=eventDocumentRepository.findEventsByGeoLocation(latitude,longitude,radius,pageRequest).getContent();
+                        if (eventsList != null) {
+                            for (EventDocument d : eventsList) {
+                                normalizePosterUrl(d);
+                            }
+                        }
                         if(!eventsList.isEmpty()){
                             ListEventsJson= objectMapper.writeValueAsString(eventsList);
                             log.info("++++"+ListEventsJson);
@@ -260,6 +339,11 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                         ListEventsJson = (String) redisUtil.get(cacheKey);
                         if (ListEventsJson != null) {
                             eventsList=objectMapper.readValue(ListEventsJson, new TypeReference<List<EventDocument>>() {});
+                            if (eventsList != null) {
+                                for (EventDocument d : eventsList) {
+                                    normalizePosterUrl(d);
+                                }
+                            }
                             return new PageImpl<>(eventsList, PageRequest.of(page, size), eventsList.size());
                         }
                     }
@@ -328,6 +412,7 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
                         //2.Stream流将video和event重新封装成集合EventVideoVo
                         videoVoList = eventsList.stream().map(eventDocument -> {
                             System.out.println(eventDocument.getId());
+                            normalizePosterUrl(eventDocument);
                             List<Video> videos = videoMapper.selectVideoList(eventDocument.getId());
                             EventResult eventResult=new EventResult();
                             BeanUtils.copyProperties(eventDocument,eventResult);
@@ -385,6 +470,190 @@ public class EventsServiceImpl extends ServiceImpl<EventsMapper, Events> impleme
         //将活动ID绑定到视频表
         videoMapper.updateEventId(eventId,video.getVideoId());
         return "200";
+    }
+
+    @Override
+    public List<Events> getEventList(String status, int page, int size) {
+        try {
+            int offset = (page - 1) * size;
+            if (status != null && !status.isEmpty()) {
+                List<Events> list = eventMapper.selectEventsByStatus(status, size, offset);
+                if (list != null) {
+                    for (Events e : list) {
+                        normalizePosterUrl(e);
+                    }
+                }
+                return list;
+            }
+            List<Events> list = eventMapper.selectAllEvents(size, offset);
+            if (list != null) {
+                for (Events e : list) {
+                    normalizePosterUrl(e);
+                }
+            }
+            return list;
+        } catch (Exception e) {
+            log.error("获取活动列表失败", e);
+            throw new ServiceException("获取活动列表失败");
+        }
+    }
+
+    @Override
+    public Events getEventById(Long eventId) {
+        try {
+            Events e = eventMapper.selectById(eventId);
+            normalizePosterUrl(e);
+            return e;
+        } catch (Exception e) {
+            log.error("获取活动详情失败", e);
+            throw new ServiceException("获取活动详情失败");
+        }
+    }
+
+    @Override
+    public List<Events> recommendEventsByTags(String tags, int limit) {
+        try {
+            if (tags == null || tags.isEmpty()) {
+                // 没有标签，返回最新的活动
+                List<Events> list = eventMapper.selectLatestEvents(limit);
+                if (list != null) {
+                    for (Events e : list) {
+                        normalizePosterUrl(e);
+                    }
+                }
+                return list;
+            }
+
+            // 将标签字符串分割成列表
+            List<String> tagList = Arrays.stream(tags.split(","))
+                    .map(String::trim)
+                    .filter(tag -> !tag.isEmpty())
+                    .collect(Collectors.toList());
+
+            log.info("搜索标签: {}, 标签列表: {}", tags, tagList);
+
+            if (tagList.isEmpty()) {
+                List<Events> list = eventMapper.selectLatestEvents(limit);
+                if (list != null) {
+                    for (Events e : list) {
+                        normalizePosterUrl(e);
+                    }
+                }
+                return list;
+            }
+
+            // 根据标签推荐（匹配任意一个标签即可）
+            List<Events> recommendedEvents = eventMapper.selectEventsByTags(tags, tagList, limit);
+
+            if (recommendedEvents != null) {
+                for (Events e : recommendedEvents) {
+                    normalizePosterUrl(e);
+                }
+            }
+
+            log.info("根据标签 {} 推荐了 {} 个活动", tags, recommendedEvents.size());
+            return recommendedEvents;
+        } catch (Exception e) {
+            log.error("推荐活动失败", e);
+            throw new ServiceException("推荐活动失败");
+        }
+    }
+
+    @Override
+    public void updateEventStatus(Long eventId, String status, Long userId) {
+        try {
+            // 1. 查询活动
+            Events event = eventMapper.selectById(eventId);
+            if (event == null) {
+                throw new ServiceException("活动不存在");
+            }
+
+            // 2. 校验权限：只有活动组织者可以修改状态
+            if (!event.getOrganizerId().equals(userId)) {
+                throw new ServiceException("无权限修改活动状态");
+            }
+
+            // 3. 验证状态值
+            if (!isValidStatus(status)) {
+                throw new ServiceException("无效的活动状态");
+            }
+
+            // 4. 更新状态
+            event.setStatus(status);
+            eventMapper.updateById(event);
+
+            log.info("活动状态更新成功，活动ID: {}, 新状态: {}", eventId, status);
+        } catch (ServiceException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("更新活动状态失败", e);
+            throw new ServiceException("更新活动状态失败");
+        }
+    }
+
+    private boolean isValidStatus(String status) {
+        return "draft".equals(status) || "published".equals(status) ||
+               "ongoing".equals(status) || "finished".equals(status) ||
+               "cancelled".equals(status);
+    }
+
+    @Override
+    public void joinEvent(Long eventId, Long userId) {
+        try {
+            // 1. 查询活动是否存在
+            Events event = eventMapper.selectById(eventId);
+            if (event == null) {
+                throw new ServiceException("活动不存在");
+            }
+
+            // 2. 检查活动状态
+            if ("finished".equals(event.getStatus()) || "cancelled".equals(event.getStatus())) {
+                throw new ServiceException("活动已结束或已取消，无法报名");
+            }
+
+            // 3. 检查是否已报名
+            int count = eventParticipantsMapper.checkParticipant(eventId, userId);
+            if (count > 0) {
+                throw new ServiceException("您已报名该活动");
+            }
+
+            // 4. 添加报名记录
+            eventParticipantsMapper.insertParticipant(eventId, userId);
+
+            log.info("用户 {} 报名活动 {} 成功", userId, eventId);
+        } catch (ServiceException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("报名活动失败", e);
+            throw new ServiceException("报名活动失败");
+        }
+    }
+
+    @Override
+    public List<Events> getMyEvents(Long userId) {
+        try {
+            List<Events> list = eventParticipantsMapper.selectMyEvents(userId);
+            if (list != null) {
+                for (Events e : list) {
+                    normalizePosterUrl(e);
+                }
+            }
+            return list;
+        } catch (Exception e) {
+            log.error("获取我的活动失败", e);
+            throw new ServiceException("获取我的活动失败");
+        }
+    }
+
+    @Override
+    public boolean checkJoined(Long eventId, Long userId) {
+        try {
+            int count = eventParticipantsMapper.checkParticipant(eventId, userId);
+            return count > 0;
+        } catch (Exception e) {
+            log.error("检查报名状态失败", e);
+            return false;
+        }
     }
 }
 

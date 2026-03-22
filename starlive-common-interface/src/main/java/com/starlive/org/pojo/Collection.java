@@ -34,10 +34,10 @@ public class Collection implements Serializable {
     private Long contentId;
 
     /**
-     * 
+     *
      */
     @TableField("content_type")
-    private Object contentType;
+    private String contentType;
 
     /**
      * ID

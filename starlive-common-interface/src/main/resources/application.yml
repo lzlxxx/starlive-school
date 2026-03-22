@@ -8,7 +8,7 @@ spring:
     name: common-interface-service
   datasource:
     name: Starlive
-    url: jdbc:mysql://localhost:8888/Starlive?characterEncoding=utf8&useSSL=false&serverTimezone=UTC
+    url: jdbc:mysql://192.168.56.1:3306/Starlive?characterEncoding=utf8&useSSL=false&serverTimezone=UTC
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -17,9 +17,9 @@ spring:
 
   data:
     redis:
-      host: localhost
+      host: 192.168.56.1
       port: 6379
-      password: starlive123
+      password: null
       timeout: 60000
       lettuce:
         pool:
@@ -34,6 +34,9 @@ spring:
 springdoc:
     swagger-ui:
       path: /swagger-ui.html
+
+minio:
+  endpoint: http://192.168.56.1:9000
 
 
 

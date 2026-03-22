@@ -12,4 +12,8 @@ import java.util.List;
 @Service
 public interface VideoRecommendService {
    List<VideoTemplateRespDTO> getVideoFromRecommend(VideoTemplateReqDTO requestParam);
+
+   List<VideoTemplateRespDTO> getRecommendByVideoId(Integer videoId);
+
+   List<VideoTemplateRespDTO> getVideoList(Long lastId, Long lastTime);
 }

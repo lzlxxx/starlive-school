@@ -20,15 +20,18 @@ import java.util.List;
 public interface EventsService extends IService<Events> {
     EventResult createEvent(EventRequest events);
     Page<EventDocument> findEvent(String keyword, int page, int size);
-
-
     Page<EventDocument> findEventsNearby(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
-
-
-
     Page<EventVideoVo> getVideos(double latitude, double longitude, int radius, int page, int size) throws JsonProcessingException;
-
     String bindVideo(Long eventId, int videoId);
+
+    // 新增方法
+    List<Events> getEventList(String status, int page, int size);
+    Events getEventById(Long eventId);
+    List<Events> recommendEventsByTags(String tags, int limit);
+    void updateEventStatus(Long eventId, String status, Long userId);
+    void joinEvent(Long eventId, Long userId);
+    List<Events> getMyEvents(Long userId);
+    boolean checkJoined(Long eventId, Long userId);
 }
 
 

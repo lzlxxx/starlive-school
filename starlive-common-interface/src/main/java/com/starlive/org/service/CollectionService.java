@@ -14,5 +14,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 public interface CollectionService extends IService<Collection> {
     public FavoriteResult Collection(FavoriteRequest favoriteRequest);
 
+    boolean isCollected(Long userId, Long videoId);
+
 
 }

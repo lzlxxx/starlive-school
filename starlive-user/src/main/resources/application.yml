@@ -62,9 +62,9 @@ knife4j:
 
 # 自定义配置
 minio:
-  endpoint: http://localhost:9000
-  accessKey: DCWFbmBbDZIKmWhQUa1X
-  secretKey: LKc4ctZ4THnRjNuYk2G0h9kuIaFaeLN26vmMbET2
-  bucketName: test
+  endpoint: http://192.168.56.1:9000
+  accessKey: minioadmin
+  secretKey: minioadmin
+  bucketName: user-images
 
 

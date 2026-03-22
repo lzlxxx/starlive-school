@@ -32,13 +32,14 @@ public class  EventRequest {
     private Date endTime;
     @NotBlank
     private String location;
-    @NotNull
     @JsonSerialize(using = GeoLocationJsonSerializer.class)
     @JsonDeserialize(using = GeoLocationJsonDeserializer.class)
     private GeoLocation locationPoint;
     @NotNull
     private Long organizerId;
     private String posterUrl;
+    private String tags;
+    private String status;
     private List<EventRewardDto> rewards;
 
     public void setLocationPoint(double latitude, double longitude) {

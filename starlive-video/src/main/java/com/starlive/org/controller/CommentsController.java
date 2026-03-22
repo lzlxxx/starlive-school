@@ -46,38 +46,39 @@ public class CommentsController {
         }
        return WebResultUtil.success();
     }
-    @PostMapping("/updateLikesCount")//增加或减少点赞数    减少时num只能为1
-    public WebResult<Void> updateRepliesCount(@RequestParam("id")String id,@RequestParam("num") Integer num,@RequestParam("type") String type) {
-        try{
-            commentsService.updateLikeCount(id,num,type);
-        }catch (ServiceException e){
-            return WebResultUtil.failure(e);
-        }
-        return WebResultUtil.success();
-    }
-    @GetMapping("/{videoId}")//获取顶级评论
-    public WebResult<List<CommentsResult>> getComments(@PathVariable String videoId,@RequestParam("limit") int limit,@RequestParam("offset") int offset) {
-        List<CommentsResult> comments=null;
-        try{
-             comments = commentsService.getComments(videoId,limit,offset);
-        }catch (ServiceException e){
-            return WebResultUtil.failure(e);
-        }
-        return WebResultUtil.success(comments);
-    }
-    @GetMapping("/{videoId}/{commentId}")//获取回复
-    public WebResult<List<ReplyResult>> getReplies(@PathVariable String videoId, @PathVariable String commentId, @RequestParam("limit") int limit, @RequestParam("offset") int offset) {
-        List<ReplyResult> replies=null;
-        try{
-            replies = commentsService.getReplies(videoId,commentId,limit,offset);
-        }catch (ServiceException e){
-            return WebResultUtil.failure(e);
-        }
-        return WebResultUtil.success(replies);
 
+    @GetMapping("/{videoId}")//获取顶级评论列表
+    public WebResult<List<CommentsResult>> getComments(@PathVariable String videoId, @RequestParam("limit") int limit, @RequestParam("offset") int offset) {
+        try {
+            List<CommentsResult> comments = commentsService.getComments(videoId, limit, offset);
+            return WebResultUtil.success(comments);
+        } catch (ServiceException e) {
+            return WebResultUtil.failure(e);
+        }
     }
+
+    @GetMapping("/{videoId}/{commentId}")//获取回复列表
+    public WebResult<List<ReplyResult>> getReplies(@PathVariable String videoId, @PathVariable String commentId, @RequestParam("limit") int limit, @RequestParam("offset") int offset) {
+        try {
+            List<ReplyResult> replies = commentsService.getReplies(videoId, commentId, limit, offset);
+            return WebResultUtil.success(replies);
+        } catch (ServiceException e) {
+            return WebResultUtil.failure(e);
+        }
+    }
+
     @GetMapping("/{videoId}/getComments")//获取评论区评论数
     public WebResult<Integer>getCommentsCount(@PathVariable String videoId) {
         return   WebResultUtil.success( commentsService.getCommentsCount(videoId));
+    }
+
+    @PostMapping("/pinComment")//置顶评论
+    public WebResult<Void> pinComment(@RequestParam("id") String id, @RequestParam("videoId") String videoId, @RequestParam("userId") String userId) {
+        try {
+            commentsService.pinComment(id, videoId, userId);
+        } catch (ServiceException e) {
+            return WebResultUtil.failure(e);
+        }
+        return WebResultUtil.success();
     }
 }

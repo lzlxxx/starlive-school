@@ -110,13 +110,13 @@ public class MessageSenderImpl implements MessageSender {
                     message.setFromUserName(userName);
                 }
             }
-            
-            String messageJson = objectMapper.writeValueAsString(message);
-            Set<Channel> channels = privateChannels.get(userId);
 
             minioService.handleImageMessage(message, false); // 处理私聊图片消息
             //存储私聊消息
             messageStorage.savePrivateMessage(message);
+
+            String messageJson = objectMapper.writeValueAsString(message);
+            Set<Channel> channels = privateChannels.get(userId);
             if (channels != null) {
                 channels.forEach(channel -> {
                     if (channel.isActive()) {

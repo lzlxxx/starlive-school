@@ -47,11 +47,15 @@
             <version>7.2.0</version>
         </dependency>
 
-<!--        redisson-->
+        <!-- JavaCV for video processing -->
         <dependency>
-            <groupId>org.redisson</groupId>
-            <artifactId>redisson-spring-boot-starter</artifactId>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>javacv-platform</artifactId>
+            <version>1.5.8</version>
         </dependency>
+
+<!--        redisson-->
+
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -202,8 +206,26 @@
             <version>7.15.2</version>
             <scope>compile</scope>
         </dependency>
+        <dependency>
+            <groupId>com.starlive.org</groupId>
+            <artifactId>starlive-common-interface</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
 
 
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>9</source>
+                    <target>9</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
