@@ -1,0 +1,8 @@
+com\starlive\org\service\LiveService.class
+com\starlive\org\controller\LiveController.class
+com\starlive\org\config\Swagger2Config.class
+com\starlive\org\repository\LiveRepository.class
+com\starlive\org\Application.class
+com\starlive\org\model\LiveStreamRequest.class
+com\starlive\org\model\Live.class
+com\starlive\org\model\ResponseMessage.class

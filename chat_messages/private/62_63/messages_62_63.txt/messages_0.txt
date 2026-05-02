@@ -1,0 +1,1 @@
+{"messageId":"03d8118f-1952-4a73-827a-40e0b24365f2","fromUserId":"62","fromUserName":"","toUserId":"63","roomId":null,"activityId":null,"content":"\u4F60\u597D","type":"PRIVATE_CHAT","imageUrl":null,"timestamp":"2026-01-30 09:50:17","syncStartTime":null,"syncEndTime":null,"page":0,"imageData":null}

@@ -47,3 +47,34 @@ export const getRecommendVideos = (lastId, lastTime) => {
   })
 }
 
+export const getReviewVideoList = (reviewerId, status = 'pending', pageNum = 1, pageSize = 10) => {
+  return request({
+    url: '/video/admin/reviews',
+    method: 'get',
+    params: { reviewerId, status, pageNum, pageSize }
+  })
+}
+
+export const getReviewVideoDetail = (videoId, reviewerId) => {
+  return request({
+    url: `/video/admin/reviews/${videoId}`,
+    method: 'get',
+    params: { reviewerId }
+  })
+}
+
+export const approveReviewVideo = (videoId, reviewerId, reason = '审核通过') => {
+  return request({
+    url: `/video/admin/reviews/${videoId}/approve`,
+    method: 'post',
+    data: { reviewerId, reason }
+  })
+}
+
+export const rejectReviewVideo = (videoId, reviewerId, reason) => {
+  return request({
+    url: `/video/admin/reviews/${videoId}/reject`,
+    method: 'post',
+    data: { reviewerId, reason }
+  })
+}

@@ -25,4 +25,8 @@ public class Video implements Serializable {
     private String status;              // 视频状态，如待审核、已通过、已拒绝
     private String privacy;             // 视频隐私设置
     private Integer pv;                 // 页面访问量
+    private Date submitTime;            // 提审时间
+    private Date reviewTime;            // 审核时间
+    private Long reviewerId;            // 审核人
+    private String reviewReason;        // 审核备注/驳回原因
 }

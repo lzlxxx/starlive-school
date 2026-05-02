@@ -1,0 +1,64 @@
+server:
+  port: 10087
+
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/Starlive?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  data:
+    redis:
+      port: 6379
+      host: localhost
+      password: null
+      timeout: 60000
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  elasticsearch:
+    uris: http://192.168.56.1:9200  # 注意这里是 uris，且在 spring 下
+    username: elastic
+    password: bV1hfVvLspBxv4JGycY1
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+  global-config:
+    db-config:
+      update-strategy: not_null
+
+minio:
+    endpoint: http://192.168.56.1:9000 #ip地址
+    accessKey: minioadmin #  账号
+    secretKey: minioadmin #  密码
+    bucketName: video-data
+    coverBucketName: video-covers
+    expiry: 1
+    breakpointTime: 1
+
+page:
+  size: 10
+
+video:
+  review:
+    admin-user-ids: 65
+
+
+

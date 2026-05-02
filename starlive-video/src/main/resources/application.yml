@@ -56,5 +56,9 @@ minio:
 page:
   size: 10
 
+video:
+  review:
+    admin-user-ids: 65
+
 
 

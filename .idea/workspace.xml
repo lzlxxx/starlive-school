@@ -5,136 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d8369810-30af-44c8-9e32-6cebbcbc9c40" name="Changes" comment="新增收藏夹，收藏，点赞表&#10;新增user表粉丝字段，video表总收藏字段">
-      <change afterPath="$PROJECT_DIR$/.augment/rules/starlive.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/AugmentWebviewStateStore.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/StarLive_big_test_2.13.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/editorJumperProjectSettings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/FRONTEND_COMPLETION_REPORT.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/chat_messages/activity/1/messages_0.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/chat_messages/private/1/2/messages_1_2.txt/messages_0.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/chat_messages/private/1_3/messages_1_3.txt/messages_0.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/chat_messages/private/61_62/messages_61_62.txt/messages_0.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/chat_messages/private/62_64/messages_62_64.txt/messages_0.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/chat_messages/xxx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logs/application.log.2025-03-01.0.gz" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/entity/Notice.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/mapper/FollowersMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/mapper/NoticeMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/LikeQueryController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/NoticeController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/NoticeMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Notice.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/NoticeService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/NoticeServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/vo/NoticeVo.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/config/MinioConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/config/MinioConfigInfo.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/mapper/EventParticipantsMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/pojo/EventParticipants.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/App.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/api/event.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/api/function.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/api/notice.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/api/user.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/api/video.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/components/Comments.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/main.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/router/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/utils/request.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/Collection.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/CreateEvent.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/Discover.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/EventDetail.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/EventList.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/Home.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/Notice.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/Profile.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/Upload.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/UserHome.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/VideoDetail.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-frontend/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/util/VideoThumbnailUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sql-script/mysql/create-data-sql/video-review-base.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-frontend/src/views/AdminVideoReview.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/VideoReviewController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/dto/VideoReviewActionDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/enity/VideoReviewLog.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/VideoReviewLogMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/application.log.2025-02-03.0.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/application.log.2025-02-07.0.gz" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/create-data-sql/activity-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/create-data-sql/activity-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/create-data-sql/user-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/create-data-sql/user-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/mysql/create-data-sql/video-service-base.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql-script/mysql/create-data-sql/video-service-base.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/test_data/events" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/test_data/phone" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/sql-script/test_data/userdata" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/controller/MessageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/controller/MessageController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/handler/ChatMessageHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/handler/ChatMessageHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageFileStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageFileStorage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSenderImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSenderImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSyncServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MessageSyncServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MinioServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/MinioServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/PrivateChatServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/java/com/starlive/org/service/impl/PrivateChatServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-chat/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-chat/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/controller/FunctionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/FollowRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/dto/FollowRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionFolderMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionFolderMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/CollectionMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/FollowersMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/FollowersMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LikesMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/LikesMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/VideoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/mapper/VideoMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Collection.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/Collection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/CollectionFolder.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/pojo/CollectionFolder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionFolderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionFolderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/CollectionService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionFolderServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionFolderServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/CollectionServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/FollowersServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/FollowersServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoLikeStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/java/com/starlive/org/service/impl/VideoLikeStrategy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common-interface/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/RedisUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-common/src/main/java/com/starlive/org/util/RedisUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/controller/EventController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/controller/EventController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/dto/EventRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/dto/EventRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/mapper/EventsMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/mapper/EventsMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/pojo/Events.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/pojo/Events.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/service/EventsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/service/EventsService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/service/impl/EventsServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/src/main/java/com/starlive/org/service/impl/EventsServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-events/src/main/resources/application-test.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-events/src/main/resources/application-test.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-gateway/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-gateway/src/main/java/com/starlive/org/StarliveGatewayApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-gateway/src/main/java/com/starlive/org/StarliveGatewayApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-gateway/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-gateway/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/controller/UsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/controller/UsersController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/listener/CanalListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/listener/CanalListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/FollowersMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/FollowersMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/UsersMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/UsersMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/VideoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/mapper/VideoMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/IUsersService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/IUsersService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/impl/UsersServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/service/impl/UsersServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/vo/UserVo.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/vo/UserVo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/vo/WorkInfoVo.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/java/com/starlive/org/vo/WorkInfoVo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-user/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-user/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/config/MinioConfigInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/config/MinioConfigInfo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/CommentsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/CommentsController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/VideoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/VideoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/VideoRecommendController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/controller/VideoRecommendController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/dto/resp/VideoTemplateRespDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/dto/resp/VideoTemplateRespDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/enity/VideoTemplateDoc.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/enity/VideoTemplateDoc.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/CommentsMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/CommentsMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/IFileUploadMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/IFileUploadMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/chat_messages/private/61_62/messages_61_62.txt/messages_0.txt" beforeDir="false" afterPath="$PROJECT_DIR$/chat_messages/private/61_62/messages_61_62.txt/messages_0.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-frontend/src/api/video.js" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-frontend/src/api/video.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-frontend/src/router/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-frontend/src/router/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/enity/Video.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/enity/Video.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/VideoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/mapper/VideoMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/CommentsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/CommentsService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/VideoRecommendService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/VideoRecommendService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/imp/FilesServiceImp.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/imp/FilesServiceImp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/CommentsServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/CommentsServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/ElasticSearchServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/ElasticSearchServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/VideoRecommendServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/VideoRecommendServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/VideoServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/java/com/starlive/org/service/impl/VideoServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starlive-video/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/starlive-video/src/main/resources/application.yml" afterDir="false" />
     </list>
@@ -416,7 +298,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.StarliveUserApplication (1)">
+  <component name="RunManager" selected="Spring Boot.StarliveVideoApplication">
     <configuration default="true" type="PythonConfigurationType" factoryName="Python">
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -713,8 +595,6 @@
       <item itemvalue="Spring Boot.StarliveChatApplication (1)" />
       <item itemvalue="Spring Boot.StarliveChatApplication (2)" />
       <item itemvalue="Spring Boot.StarliveChatApplication" />
-      <item itemvalue="Spring Boot.StarliveCommonInterfaceApplication" />
-      <item itemvalue="Spring Boot.StarliveEventsApplication" />
       <item itemvalue="Spring Boot.StarliveFrameworkApplication" />
       <item itemvalue="Spring Boot.StarliveGatewayApplication (1)" />
       <item itemvalue="Spring Boot.StarliveGatewayApplication (2)" />
@@ -731,11 +611,13 @@
       <item itemvalue="Spring Boot.StarliveUserApplication (1)" />
       <item itemvalue="Spring Boot.StarliveUserApplication" />
       <item itemvalue="Spring Boot.StarliveVideoApplication" />
+      <item itemvalue="Spring Boot.StarliveCommonInterfaceApplication" />
+      <item itemvalue="Spring Boot.StarliveEventsApplication" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.StarliveEventsApplication" />
         <item itemvalue="Spring Boot.StarliveCommonInterfaceApplication" />
+        <item itemvalue="Spring Boot.StarliveEventsApplication" />
         <item itemvalue="JUnit.StarliveUserTests.test" />
         <item itemvalue="HTTP Request.StarliveChatApplication (2) | #1" />
         <item itemvalue="Database Script.activity-service-base.sql" />
@@ -940,6 +822,15 @@
       <workItem from="1769736999110" duration="1171000" />
       <workItem from="1773927069352" duration="1434000" />
       <workItem from="1774016641869" duration="8000" />
+      <workItem from="1774148624328" duration="904000" />
+      <workItem from="1774194475222" duration="87000" />
+      <workItem from="1774881697850" duration="12000" />
+      <workItem from="1775045095106" duration="4048000" />
+      <workItem from="1775133387310" duration="488000" />
+      <workItem from="1775195233800" duration="1717000" />
+      <workItem from="1776037583258" duration="19000" />
+      <workItem from="1777633388700" duration="66000" />
+      <workItem from="1777695256801" duration="757000" />
     </task>
     <task id="LOCAL-00001" summary="feature:初始化项目架构">
       <option name="closed" value="true" />
@@ -1076,7 +967,15 @@
       <option name="project" value="LOCAL" />
       <updated>1739449625319</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="新增收藏夹，收藏，点赞表&#10;新增user表粉丝字段，video表总收藏字段">
+      <option name="closed" value="true" />
+      <created>1774148642306</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1774148642306</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -1153,9 +1052,9 @@
     <MESSAGE value="修改经纬度" />
     <MESSAGE value="修改日期格式" />
     <MESSAGE value="更正视频id" />
-    <MESSAGE value="新增收藏夹，收藏，点赞表&#10;新增user表粉丝字段，video表总收藏字段" />
     <MESSAGE value="配置文件适配docker" />
-    <option name="LAST_COMMIT_MESSAGE" value="配置文件适配docker" />
+    <MESSAGE value="新增收藏夹，收藏，点赞表&#10;新增user表粉丝字段，video表总收藏字段" />
+    <option name="LAST_COMMIT_MESSAGE" value="新增收藏夹，收藏，点赞表&#10;新增user表粉丝字段，video表总收藏字段" />
   </component>
   <component name="XDebuggerManager">
     <watches-manager>

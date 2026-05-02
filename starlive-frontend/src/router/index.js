@@ -1,17 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import AdminVideoReview from '../views/AdminVideoReview.vue'
 
 const routes = [
   {
     path: '/',
     name: 'Home',
     component: () => import('../views/Home.vue'),
-    meta: { title: '首页' }
+    meta: { title: 'StarLive Home' }
   },
   {
     path: '/notice',
     name: 'Notice',
     component: () => import('../views/Notice.vue'),
-    meta: { title: '通知' }
+    meta: { title: 'Notice' }
   },
   {
     path: '/discover',
@@ -21,61 +22,67 @@ const routes = [
     path: '/upload',
     name: 'Upload',
     component: () => import('../views/Upload.vue'),
-    meta: { title: '上传视频' }
+    meta: { title: 'Upload Video' }
   },
   {
     path: '/profile',
     name: 'Profile',
     component: () => import('../views/Profile.vue'),
-    meta: { title: '个人中心' }
+    meta: { title: 'Profile' }
   },
   {
     path: '/video/:id',
     name: 'VideoPlayer',
     component: () => import('../views/VideoPlayer.vue'),
-    meta: { title: '视频播放' }
+    meta: { title: 'Video Player' }
   },
   {
     path: '/events',
     name: 'EventList',
     component: () => import('../views/EventList.vue'),
-    meta: { title: '活动广场' }
+    meta: { title: 'Events' }
   },
   {
     path: '/event/create',
     name: 'CreateEvent',
     component: () => import('../views/CreateEvent.vue'),
-    meta: { title: '创建活动' }
+    meta: { title: 'Create Event' }
   },
   {
     path: '/event/:id',
     name: 'EventDetail',
     component: () => import('../views/EventDetail.vue'),
-    meta: { title: '活动详情' }
+    meta: { title: 'Event Detail' }
   },
   {
     path: '/user/:id',
     name: 'UserHome',
     component: () => import('../views/UserHome.vue'),
-    meta: { title: '用户主页' }
+    meta: { title: 'User Home' }
   },
   {
     path: '/collection',
     name: 'Collection',
     component: () => import('../views/Collection.vue'),
-    meta: { title: '我的收藏' }
+    meta: { title: 'Collection' }
   },
   {
     path: '/collection/detail',
     name: 'CollectionDetail',
     component: () => import('../views/CollectionDetail.vue'),
-    meta: { title: '收藏夹详情' }
+    meta: { title: 'Collection Detail' }
   },
   {
     path: '/chat/:targetId',
     name: 'PrivateChat',
     component: () => import('../views/PrivateChat.vue'),
-    meta: { title: '私信' }
+    meta: { title: 'Private Chat' }
+  },
+  {
+    path: '/admin/video-review',
+    name: 'AdminVideoReview',
+    component: AdminVideoReview,
+    meta: { title: 'Video Review' }
   }
 ]
 
@@ -90,4 +97,3 @@ router.beforeEach((to, from, next) => {
 })
 
 export default router
-
